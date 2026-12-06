@@ -11,7 +11,10 @@ import { L2_PLANS, USE_PICKS, planIndex, peso } from '../../data/landing3';
     <div class="mx-auto w-full max-w-7xl px-5 sm:px-8">
       <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h2 class="l2-h2 l2-reveal max-w-[20ch]">Not sure which speed? Start with what you do online.</h2>
+          <h2 class="l2-h2 l2-reveal max-w-[20ch]">
+            Not sure which speed? Start with{' '}
+            <span class="l2-title-accent l2-title-accent-dark">what you do online.</span>
+          </h2>
           <!-- Clickable quick-jump tabs for all 4 lifestyles -->
           <div class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Jump to lifestyle">
             {USE_CASES.map((u, idx) => (

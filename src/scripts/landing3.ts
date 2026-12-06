@@ -576,6 +576,21 @@ function initReveals() {
     }),
   );
 
+  // Draw section title swooshes cleanly on scroll
+  $$<SVGPathElement>('.l2-title-swoosh path').forEach((path) => {
+    gsap.fromTo(
+      path,
+      { strokeDashoffset: 100 },
+      {
+        strokeDashoffset: 0,
+        duration: 0.9,
+        delay: 0.2,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: path.closest('h2') ?? path, start: 'top 90%', once: true },
+      },
+    );
+  });
+
   // Clean upright lift-in for benefits (no awkward stuck card tilt)
   gsap.from('.l2-benefit', {
     y: 36,

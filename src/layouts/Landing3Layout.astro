@@ -5,11 +5,13 @@ import { SITE } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  classicTitles?: boolean;
 }
 
 const {
   title = `${SITE.product} | Fiber internet for every home in ${SITE.location}`,
-  description = `Unlimited fiber internet in ${SITE.location} from ${SITE.companyFull}. Plans from 10 to 300 Mbps starting at â‚±499 a month, with free installation and no lock-in.`,
+  description = `Unlimited fiber internet in ${SITE.location} from ${SITE.companyFull}. Plans from 10 to 300 Mbps starting at ₱499 a month, with free installation and no lock-in.`,
+  classicTitles = false,
 } = Astro.props;
 ---
 
@@ -36,7 +38,7 @@ const {
     <title>{title}</title>
     <slot name="head" />
   </head>
-  <body class="l2 overflow-x-hidden">
+  <body class:list={['l2 overflow-x-hidden', classicTitles && 'l2-classic-titles']}>
     <a
       href="#main"
       class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-sun focus:px-5 focus:py-3 focus:font-bold focus:text-night"

@@ -52,11 +52,83 @@
   line-height: 0.98;
 }
 .l2-h2 {
+  font-stretch: 118%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.02;
+  font-size: clamp(2.05rem, 1.2rem + 2.65vw, 3.25rem);
+}
+.l2-title-accent {
+  display: inline;
+  padding-right: 0.12em;
+  font-style: italic;
+  font-weight: 900;
+  font-stretch: 125%;
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  color: transparent;
+  animation: l2-gradflow 6s linear infinite;
+}
+.l2-title-accent-dark {
+  background-image: linear-gradient(95deg, #FFE27A 0%, #FFC21A 25%, #FF8A00 55%, #FFC21A 80%, #FFE27A 100%);
+  filter: drop-shadow(0 6px 22px rgba(255, 138, 0, 0.34));
+}
+.l2-title-accent-light {
+  background-image: linear-gradient(95deg, #0A1A4A 0%, #1D4ED8 32%, #EA580C 64%, #1D4ED8 90%, #0A1A4A 100%);
+  filter: drop-shadow(0 4px 14px rgba(29, 78, 216, 0.16));
+}
+.l2-title-swoosh-wrap {
+  position: relative;
+  display: inline-block;
+}
+.l2-title-swoosh {
+  pointer-events: none;
+  position: absolute;
+  bottom: -0.18em;
+  left: 0;
+  height: 0.28em;
+  width: 100%;
+  overflow: visible;
+}
+.l2-title-swoosh path {
+  stroke: #FF8A00;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+/* Backup classic section titles mode (used on /landing-classic) */
+.l2-classic-titles .l2-h2 {
   font-stretch: 115%;
   font-weight: 800;
   letter-spacing: -0.01em;
   line-height: 1.06;
   font-size: clamp(1.85rem, 1.15rem + 2.3vw, 2.9rem);
+}
+.l2-classic-titles .l2-title-accent,
+.l2-classic-titles .l2-title-accent-dark,
+.l2-classic-titles .l2-title-accent-light {
+  display: inline;
+  padding-right: 0;
+  font-style: normal;
+  font-weight: inherit;
+  font-stretch: inherit;
+  background: none;
+  -webkit-background-clip: border-box;
+  background-clip: border-box;
+  color: inherit;
+  filter: none;
+  animation: none;
+}
+.l2-classic-titles .l2-title-swoosh-wrap {
+  display: inline;
+}
+.l2-classic-titles .l2-title-swoosh {
+  display: none !important;
 }
 .l2-speed {
   font-stretch: 125%;
