@@ -1,0 +1,50 @@
+---
+import { FAQS, SITE } from '../data/site';
+---
+
+<section id="faqs" class="border-b border-border bg-surface-subtle py-20 sm:py-24 lg:py-28">
+  <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="font-mono text-xs font-semibold tracking-widest text-brand-700 uppercase">
+        Frequently Asked Questions
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        Everything you need to know.
+      </h2>
+      <p class="mt-3 text-base text-ink-muted">
+        Have another question? Message us anytime on{' '}
+        <a
+          href={SITE.facebook.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-brand-700 underline decoration-brand-200 underline-offset-4 transition-colors hover:text-brand-900"
+        >
+          Facebook
+        </a>{' '}
+        or call <a href={SITE.phones[0].href} class="font-mono font-semibold text-ink hover:text-brand-700">{SITE.phones[0].display}</a>.
+      </p>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-2">
+      {FAQS.map((faq) => (
+        <details class="reveal group rounded-2xl border border-border bg-surface transition-colors duration-150 open:border-brand-100 open:shadow-xs">
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-4 p-5 text-left font-display text-base font-semibold text-ink select-none sm:p-6">
+            <span>{faq.question}</span>
+            <span
+              class="faq-chevron flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-border bg-surface-subtle text-ink-muted transition-transform duration-200 group-open:border-brand-100 group-open:bg-brand-50 group-open:text-brand-800"
+              aria-hidden="true"
+            >
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14" />
+                <path d="M5 12h14" />
+              </svg>
+            </span>
+          </summary>
+          <div class="px-5 pt-0 pb-5 text-sm leading-relaxed text-ink-muted sm:px-6 sm:pb-6">
+            {faq.answer}
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

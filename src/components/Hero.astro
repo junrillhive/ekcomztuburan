@@ -1,0 +1,131 @@
+---
+import { Image } from 'astro:assets';
+import heroImage from '../assets/hero-fiber-home.jpg';
+import { SITE } from '../data/site';
+
+const heroStats = [
+  { value: '10–300', unit: 'Mbps', label: 'Flexible Fiber Tiers' },
+  { value: '₱499', unit: '/mo', label: 'Plans Starting At' },
+  { value: '0', unit: 'Lock-In', label: 'No Contracts' },
+  { value: 'Free', unit: 'Install', label: 'Zero Setup Fee' },
+];
+---
+
+<section
+  id="top"
+  class="relative overflow-hidden border-b border-border bg-surface"
+>
+  <!-- Subtle architectural grid & top radial wash -->
+  <div
+    class="bg-architectural-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_10%,#000_35%,transparent_100%)]"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-brand-100/55 blur-3xl"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 pt-12 pb-16 sm:px-6 sm:pt-16 sm:pb-24 lg:px-8 lg:pt-20 lg:pb-28">
+    <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+      <!-- Left Editorial Column -->
+      <div class="lg:col-span-6">
+        <!-- Live Service Pill -->
+        <div class="inline-flex items-center gap-2.5 rounded-full border border-brand-100 bg-brand-50/80 px-3.5 py-1.5 text-xs font-semibold text-brand-900">
+          <span class="relative flex h-2 w-2" aria-hidden="true">
+            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-500 opacity-75"></span>
+            <span class="relative inline-flex h-2 w-2 rounded-full bg-amber-600"></span>
+          </span>
+          <span>Serving {SITE.location} &amp; Nearby Barangays</span>
+          <span class="text-brand-700/50" aria-hidden="true">•</span>
+          <span class="font-mono text-brand-700">Free Installation</span>
+        </div>
+
+        <h1 class="mt-6 font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[3.5rem] lg:leading-[1.06]">
+          Fast, unlimited fiber for <span class="text-brand-800">every home.</span>
+        </h1>
+
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-ink-muted sm:text-lg">
+          <strong class="font-semibold text-ink">{SITE.product}</strong> by {SITE.company} delivers pure, reliable fiber connectivity for streaming, gaming, online classes, remote work, and local businesses—with zero data caps and no lock-in period.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="mt-8 flex flex-wrap items-center gap-3.5">
+          <a
+            href="#availability"
+            class="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-900 px-7 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-brand-800 active:scale-[0.99]"
+          >
+            <span>Check Availability</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="m12 5 7 7-7 7" />
+            </svg>
+          </a>
+          <a
+            href="#plans"
+            class="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-border bg-surface px-7 text-sm font-semibold text-ink transition-colors duration-150 hover:border-slate-300 hover:bg-surface-subtle"
+          >
+            <span>Explore Fiber Plans</span>
+          </a>
+        </div>
+
+        <!-- Clean Trust Strip -->
+        <div class="mt-10 grid grid-cols-2 gap-4 border-t border-border pt-7 sm:grid-cols-4 sm:gap-6">
+          {heroStats.map((stat) => (
+            <div>
+              <div class="flex items-baseline gap-1">
+                <span class="font-display text-2xl font-bold tracking-tight text-ink tabular-nums">
+                  {stat.value}
+                </span>
+                <span class="font-mono text-xs font-medium text-brand-700">
+                  {stat.unit}
+                </span>
+              </div>
+              <p class="mt-1 text-xs font-medium text-ink-subtle">{stat.label}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- Right Hero Visual Column -->
+      <div class="lg:col-span-6">
+        <div class="relative">
+          <!-- Crisp framed editorial photograph -->
+          <div class="overflow-hidden rounded-3xl border border-border/90 bg-surface-subtle shadow-[0_24px_60px_-24px_rgba(15,23,42,0.18)]">
+            <Image
+              src={heroImage}
+              alt="Sunlit modern home workspace connected with Express Home Fiber by EKCOMZ"
+              width={1200}
+              height={900}
+              loading="eager"
+              fetchpriority="high"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+
+          <!-- Understated Floating Fiber Telemetry Card -->
+          <div class="mt-4 flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface/95 p-4 shadow-sm backdrop-blur-md sm:absolute sm:right-5 sm:bottom-5 sm:left-5 sm:mt-0">
+            <div class="flex items-center gap-3.5">
+              <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-50 text-brand-700">
+                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
+                </svg>
+              </div>
+              <div>
+                <p class="font-display text-sm font-bold text-ink">
+                  Pure Fiber. Truly Unlimited.
+                </p>
+                <p class="text-xs text-ink-muted">
+                  Consistent upload &amp; download with local {SITE.company} support.
+                </p>
+              </div>
+            </div>
+            <div class="hidden shrink-0 border-l border-border pl-4 text-right sm:block">
+              <span class="block font-mono text-xs font-semibold text-brand-800">UP TO 300 Mbps</span>
+              <span class="block text-[11px] text-ink-subtle">No throttling</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

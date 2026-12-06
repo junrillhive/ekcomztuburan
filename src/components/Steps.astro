@@ -1,0 +1,43 @@
+---
+import { STEPS } from '../data/site';
+---
+
+<section id="steps" class="border-b border-border bg-surface py-20 sm:py-24 lg:py-28">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="font-mono text-xs font-semibold tracking-widest text-brand-700 uppercase">
+        Simple Onboarding
+      </p>
+      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
+        Get connected in 4 easy steps.
+      </h2>
+      <p class="mt-3 text-base text-ink-muted">
+        No complicated paperwork or long waitlists. From checking your barangay to going live on fiber, our local team handles the heavy lifting.
+      </p>
+    </div>
+
+    <ol class="relative mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <!-- Connecting hairline on desktop -->
+      <div
+        class="pointer-events-none absolute top-7 right-16 left-16 hidden h-px bg-border lg:block"
+        aria-hidden="true"
+      ></div>
+
+      {STEPS.map((step) => (
+        <li class="reveal relative flex flex-col rounded-2xl border border-border bg-surface p-6 transition-colors duration-150 hover:border-brand-100 hover:bg-surface-subtle/40">
+          <div class="flex items-center justify-between">
+            <span class="relative z-10 inline-flex h-12 w-12 items-center justify-center rounded-full border border-brand-100 bg-brand-50 font-mono text-sm font-bold text-brand-900">
+              {step.number}
+            </span>
+          </div>
+          <h3 class="mt-6 font-display text-lg font-bold text-ink">
+            {step.title}
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
+            {step.description}
+          </p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

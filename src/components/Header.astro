@@ -1,0 +1,152 @@
+---
+import { NAV_LINKS, SITE } from '../data/site';
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-40 border-b border-border/80 bg-surface/90 backdrop-blur-md transition-shadow duration-200"
+>
+  <div class="mx-auto flex h-18 max-w-7xl items-center justify-between gap-6 px-4 sm:px-6 lg:px-8">
+    <!-- Brand Wordmark -->
+    <a
+      href="#top"
+      class="group flex items-center gap-3 rounded-lg py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-600"
+      aria-label={`${SITE.product} by ${SITE.company} — Home`}
+    >
+      <span
+        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-900 text-white shadow-xs transition-transform duration-200 group-hover:scale-[1.03]"
+        aria-hidden="true"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+          <circle cx="12" cy="19.5" r="1.2" fill="#F97316" stroke="none" />
+        </svg>
+      </span>
+      <span class="flex flex-col leading-none">
+        <span class="font-display text-base font-bold tracking-tight text-ink sm:text-lg">
+          Express Home <span class="text-brand-700">Fiber</span>
+        </span>
+        <span class="mt-0.5 font-mono text-[11px] font-medium tracking-wider text-ink-subtle uppercase">
+          by {SITE.company}
+        </span>
+      </span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav aria-label="Primary" class="hidden items-center gap-1 lg:flex">
+      {NAV_LINKS.map((link) => (
+        <a
+          href={link.href}
+          class="rounded-lg px-3.5 py-2 text-sm font-medium text-ink-muted transition-colors duration-150 hover:bg-surface-muted hover:text-ink"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <!-- Desktop Actions -->
+    <div class="hidden items-center gap-3 lg:flex">
+      <a
+        href={SITE.phones[0].href}
+        class="inline-flex items-center gap-2 rounded-lg px-3 py-2 font-mono text-xs font-medium text-ink-muted transition-colors duration-150 hover:bg-surface-muted hover:text-ink"
+      >
+        <svg class="h-4 w-4 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        <span>{SITE.phones[0].display}</span>
+      </a>
+      <a
+        href="#availability"
+        class="inline-flex h-10 cursor-pointer items-center justify-center rounded-full bg-brand-900 px-5 text-sm font-semibold text-white shadow-xs transition-all duration-150 hover:bg-brand-800 active:scale-[0.99]"
+      >
+        Check Availability
+      </a>
+    </div>
+
+    <!-- Mobile Menu Button -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-xl border border-border bg-surface text-ink transition-colors hover:bg-surface-muted lg:hidden"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      aria-label="Open navigation menu"
+    >
+      <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="4" x2="20" y1="6" y2="6" />
+        <line x1="4" x2="20" y1="12" y2="12" />
+        <line x1="4" x2="20" y1="18" y2="18" />
+      </svg>
+      <svg id="menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div
+    id="mobile-menu"
+    class="hidden border-t border-border bg-surface px-4 pt-3 pb-6 shadow-lg lg:hidden"
+  >
+    <nav aria-label="Mobile" class="flex flex-col gap-1">
+      {NAV_LINKS.map((link) => (
+        <a
+          href={link.href}
+          data-mobile-link
+          class="flex h-11 items-center rounded-lg px-3 text-base font-medium text-ink-muted transition-colors hover:bg-surface-muted hover:text-ink"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+    <div class="mt-4 flex flex-col gap-2.5 border-t border-border pt-4">
+      <a
+        href="#availability"
+        data-mobile-link
+        class="inline-flex h-11 w-full items-center justify-center rounded-full bg-brand-900 px-5 text-sm font-semibold text-white transition-colors hover:bg-brand-800"
+      >
+        Check Availability
+      </a>
+      <a
+        href={SITE.phones[0].href}
+        class="inline-flex h-11 w-full items-center justify-center gap-2 rounded-full border border-border bg-surface-subtle px-5 font-mono text-sm font-medium text-ink transition-colors hover:bg-surface-muted"
+      >
+        <svg class="h-4 w-4 text-brand-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+        </svg>
+        Call {SITE.phones[0].display}
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggleBtn = document.getElementById('mobile-menu-toggle');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('menu-icon-open');
+  const iconClose = document.getElementById('menu-icon-close');
+
+  const setOpen = (open: boolean) => {
+    if (!toggleBtn || !mobileMenu || !iconOpen || !iconClose) return;
+    toggleBtn.setAttribute('aria-expanded', String(open));
+    toggleBtn.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
+    mobileMenu.classList.toggle('hidden', !open);
+    iconOpen.classList.toggle('hidden', open);
+    iconClose.classList.toggle('hidden', !open);
+  };
+
+  toggleBtn?.addEventListener('click', () => {
+    const isExpanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+    setOpen(!isExpanded);
+  });
+
+  document.querySelectorAll('[data-mobile-link]').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+</script>
