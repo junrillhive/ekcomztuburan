@@ -1,116 +1,231 @@
 ﻿---
 import { COVERAGE_NODES, SITE } from '../../data/site';
 import { L2_PLANS, DEFAULT_INDEX, peso } from '../../data/landing3';
+
+const defaultPlan = L2_PLANS[DEFAULT_INDEX];
 ---
 
-<section id="availability" class="border-t border-line bg-mist py-16 sm:py-24">
-  <div class="mx-auto grid max-w-7xl items-start gap-10 px-5 sm:px-8 lg:grid-cols-12">
-    <div class="lg:col-span-5">
-      <p class="text-xs font-extrabold tracking-widest text-express uppercase">Free Availability Check</p>
-      <h2 class="l2-h2 l2-reveal mt-2">
-        Is <span class="l2-title-accent l2-title-accent-light">fiber available</span> at your address?
-      </h2>
-      <p class="mt-4 max-w-[34rem] text-base leading-relaxed text-slate2 sm:text-lg">
-        Send us your barangay and address. Our team in {SITE.location} checks fiber readiness and replies with your free installation schedule.
-      </p>
+<section id="availability" class="l2-cov-bg relative isolate overflow-hidden border-t border-line bg-mist py-16 sm:py-24">
+  <!-- Subtle architectural coverage blueprint + soft ambient fiber washes -->
+  <div class="l2-cov-grid pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+  <div class="l2-cov-orb l2-cov-orb-a pointer-events-none absolute -top-28 -left-24 -z-10 h-[28rem] w-[28rem] rounded-full" aria-hidden="true"></div>
+  <div class="l2-cov-orb l2-cov-orb-b pointer-events-none absolute -right-24 -bottom-32 -z-10 h-[30rem] w-[30rem] rounded-full" aria-hidden="true"></div>
+  <svg
+    class="pointer-events-none absolute inset-0 -z-10 h-full w-full"
+    viewBox="0 0 1440 820"
+    preserveAspectRatio="xMidYMid slice"
+    fill="none"
+    aria-hidden="true"
+  >
+    <!-- Whisper-subtle topographic coverage rings radiating from left directory -->
+    <g stroke="#1D4ED8" stroke-opacity="0.065" stroke-width="1.25">
+      <circle cx="190" cy="460" r="240" />
+      <circle cx="190" cy="460" r="410" stroke-dasharray="6 10" />
+      <circle cx="190" cy="460" r="590" />
+    </g>
+    <!-- Delicate curved fiber lines with a slow ambient signal pulse -->
+    <path d="M-40 690 C 280 560, 560 760, 940 640 S 1300 470, 1500 540" stroke="#1D4ED8" stroke-opacity="0.08" stroke-width="1.5" />
+    <path d="M-40 690 C 280 560, 560 760, 940 640 S 1300 470, 1500 540" class="l2-cov-pulse" pathLength="1000" />
+    <path d="M-40 160 C 340 240, 680 90, 1080 190 S 1340 260, 1500 180" stroke="#FF8A00" stroke-opacity="0.075" stroke-width="1.5" />
+    <path d="M-40 160 C 340 240, 680 90, 1080 190 S 1340 260, 1500 180" class="l2-cov-pulse l2-cov-pulse-warm" pathLength="1000" />
+  </svg>
 
-      <!-- Interactive Tuburan Barangay Quick-Selector -->
-      <div class="mt-7 rounded-[1.5rem] border border-line bg-white p-5 shadow-[0_14px_34px_-22px_rgba(10,26,74,.3)]">
-        <div class="flex items-center justify-between gap-2">
-          <span class="inline-flex items-center gap-2 text-xs font-extrabold tracking-wider text-night uppercase">
-            <span class="h-2 w-2 rounded-full bg-[#15803D]"></span>
-            Active Areas ({COVERAGE_NODES.length})
+  <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+    <!-- Balanced Editorial Header (2-line headline + inline direct hotlines) -->
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-3xl">
+        <p class="text-xs font-extrabold tracking-widest text-express uppercase">Free Availability Check · {SITE.location}</p>
+        <h2 class="l2-h2 l2-reveal mt-2">
+          <span class="lg:whitespace-nowrap">
+            Check{' '}
+            <span class="l2-title-swoosh-wrap">
+              <span class="l2-title-accent l2-title-accent-light">fiber coverage</span>
+              <svg class="l2-title-swoosh" viewBox="0 0 300 30" preserveAspectRatio="none" fill="none" aria-hidden="true">
+                <path d="M4 22 C 70 6, 160 4, 296 14" pathLength="100" />
+              </svg>
+            </span>
           </span>
-          <span class="text-xs font-medium text-slate2">Tap to fill barangay</span>
-        </div>
-        <div class="mt-3.5 flex flex-wrap gap-1.5">
-          {COVERAGE_NODES.map((node) => (
-            <button
-              type="button"
-              data-l2-brgy={node.name}
-              class="l2-brgy-chip cursor-pointer rounded-full border border-line bg-mist px-3 py-1.5 text-[13px] font-semibold text-night transition-colors hover:border-express hover:bg-express hover:text-white"
+          <br />
+          at your address.
+        </h2>
+      </div>
+
+      <div class="l2-reveal max-w-md lg:text-right">
+        <p class="text-base leading-relaxed text-slate2">
+          Pick your barangay and send your details. Our Tuburan crew confirms line readiness and your free install schedule.
+        </p>
+        <div class="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-2 lg:justify-end">
+          {SITE.phones.map((ph) => (
+            <a
+              href={ph.href}
+              class="group inline-flex items-center gap-1.5 text-sm font-extrabold text-night transition-colors hover:text-express"
             >
-              {node.name}
-            </button>
+              <svg class="h-3.5 w-3.5 text-express transition-transform duration-200 group-hover:rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+              <span>{ph.display}</span>
+            </a>
           ))}
         </div>
       </div>
-
-      <div class="mt-5 grid gap-3 sm:grid-cols-2">
-        {SITE.phones.map((ph) => (
-          <a href={ph.href} class="rounded-2xl border border-line bg-white px-5 py-4 transition-colors hover:border-express hover:bg-white">
-            <span class="block text-xs font-semibold text-slate2 uppercase">Call or text</span>
-            <span class="mt-0.5 block text-lg font-extrabold text-night">{ph.display}</span>
-          </a>
-        ))}
-      </div>
     </div>
 
-    <div class="lg:col-span-7 lg:pl-6">
-      <form id="l2-form" novalidate class="rounded-[2rem] border border-line bg-white p-6 shadow-[0_24px_60px_-32px_rgba(10,26,74,.38)] sm:p-9">
-        <div class="grid gap-5 sm:grid-cols-2">
-          <div>
-            <label for="f-name" class="mb-2 block text-sm font-bold">Full name</label>
-            <input id="f-name" name="name" class="l2-input" autocomplete="name" placeholder="Juan Dela Cruz" required />
-            <p class="mt-1.5 hidden text-sm text-[#B91C1C]" data-error-for="f-name">Enter your full name.</p>
+    <!-- Unified Architectural 12-Column Service Dispatch Frame -->
+    <div id="l2-coverage-stage" class="mt-10 grid overflow-hidden rounded-[2rem] border border-line bg-white shadow-[0_30px_70px_-34px_rgba(10,26,74,.38)] lg:grid-cols-12">
+      <!-- LEFT (5 cols): Deep Navy Tuburan Barangay Coverage Directory -->
+      <aside class="relative flex flex-col justify-between bg-night p-6 text-white sm:p-8 lg:col-span-5">
+        <!-- Subtle top fiber accent line -->
+        <div class="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-sun via-signal to-express" aria-hidden="true"></div>
+
+        <div>
+          <div class="flex items-center justify-between gap-3">
+            <span class="inline-flex items-center gap-2 text-xs font-extrabold tracking-widest text-sun uppercase">
+              <span class="l2-live relative h-2 w-2 rounded-full bg-[#4ADE80]" aria-hidden="true"></span>
+              Active Areas · {COVERAGE_NODES.length}
+            </span>
+            <span id="l2-selected-brgy" class="rounded-full bg-white/10 px-2.5 py-0.5 text-[11px] font-bold text-white/80">
+              Tap to select
+            </span>
           </div>
-          <div>
-            <label for="f-mobile" class="mb-2 block text-sm font-bold">Mobile number</label>
-            <input id="f-mobile" name="mobile" class="l2-input" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required />
-            <p class="mt-1.5 hidden text-sm text-[#B91C1C]" data-error-for="f-mobile">Enter an 11-digit mobile number starting with 09.</p>
-          </div>
-          <div>
-            <label for="f-barangay" class="mb-2 block text-sm font-bold">Barangay</label>
-            <input id="f-barangay" name="barangay" class="l2-input" placeholder="e.g., Poblacion, Tuburan" required />
-            <p class="mt-1.5 hidden text-sm text-[#B91C1C]" data-error-for="f-barangay">Enter your barangay.</p>
-          </div>
-          <div>
-            <label for="l2-plan" class="mb-2 block text-sm font-bold">Plan</label>
-            <div class="relative">
-              <select
-                id="l2-plan"
-                name="plan"
-                style="appearance: none; -webkit-appearance: none; -moz-appearance: none; background-image: none;"
-                class="l2-input cursor-pointer overflow-hidden pr-10 text-ellipsis whitespace-nowrap"
+
+          <h3 class="mt-3 text-xl font-extrabold tracking-tight text-white [font-stretch:115%] sm:text-2xl">
+            Tuburan Fiber Directory
+          </h3>
+          <p class="mt-1.5 text-sm leading-relaxed text-white/70">
+            Select your barangay below to auto-fill the dispatch slip.
+          </p>
+
+          <!-- Clean 3x6 Exact Grid (18 items = zero ragged orphan row!) -->
+          <div class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3" role="group" aria-label="Active Tuburan barangays">
+            {COVERAGE_NODES.map((node) => (
+              <button
+                type="button"
+                data-l2-brgy={node.name}
+                aria-pressed="false"
+                class="l2-brgy-cell"
               >
-                {L2_PLANS.map((p, i) => (
-                  <option value={p.id} selected={i === DEFAULT_INDEX}>
-                    {p.name} · {p.speed} Mbps ({peso(p.price)}/mo)
-                  </option>
-                ))}
-                <option value="unsure">Not sure yet, help me choose</option>
-              </select>
-              <svg class="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-slate2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="m6 9 6 6 6-6" />
-              </svg>
+                <span class="l2-brgy-dot" aria-hidden="true"></span>
+                <span class="truncate">{node.name}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Bottom Directory Footer -->
+        <div class="mt-7 flex flex-wrap items-center justify-between gap-3 border-t border-white/12 pt-5 text-xs text-white/70">
+          <span>
+            Not listed?{' '}
+            <a
+              href={SITE.facebook.messengerUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="font-bold text-sun underline decoration-sun/60 underline-offset-4 hover:text-white"
+            >
+              Ask our crew on Messenger
+            </a>
+          </span>
+          <span class="font-semibold text-white/85">Install: 1–3 days · ₱0 fee</span>
+        </div>
+      </aside>
+
+      <!-- RIGHT (7 cols): Crisp Service Dispatch Form -->
+      <div class="flex flex-col bg-white lg:col-span-7">
+        <!-- Live Service Ticket Summary Header -->
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-[#F6F9FE] px-6 py-4 sm:px-9">
+          <div class="min-w-0">
+            <span class="block text-[11px] font-extrabold tracking-widest text-slate2 uppercase">Selected Plan</span>
+            <p id="l2-ticket-plan" class="truncate text-base font-extrabold text-night [font-stretch:112%]">
+              {defaultPlan.name} · {defaultPlan.speed} Mbps ({peso(defaultPlan.price)}/mo)
+            </p>
+          </div>
+          <span class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-extrabold text-express ring-1 ring-line">
+            <span class="h-1.5 w-1.5 rounded-full bg-signal" aria-hidden="true"></span>
+            Free Install · No Lock-In
+          </span>
+        </div>
+
+        <form id="l2-form" novalidate class="flex flex-1 flex-col justify-between p-6 sm:p-9">
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="f-name" class="mb-2 block text-xs font-extrabold tracking-wider text-night/80 uppercase">Full name</label>
+              <input id="f-name" name="name" class="l2-input" autocomplete="name" placeholder="Juan Dela Cruz" required />
+              <p class="mt-1.5 hidden text-sm text-[#B91C1C]" data-error-for="f-name">Enter your full name.</p>
+            </div>
+
+            <div>
+              <label for="f-mobile" class="mb-2 block text-xs font-extrabold tracking-wider text-night/80 uppercase">Mobile number</label>
+              <input id="f-mobile" name="mobile" class="l2-input" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required />
+              <p class="mt-1.5 hidden text-sm text-[#B91C1C]" data-error-for="f-mobile">Enter an 11-digit mobile number starting with 09.</p>
+            </div>
+
+            <div>
+              <div class="mb-2 flex items-center justify-between gap-2">
+                <label for="f-barangay" class="block text-xs font-extrabold tracking-wider text-night/80 uppercase">Barangay</label>
+                <span id="l2-brgy-badge" hidden class="inline-flex items-center gap-1 text-[11px] font-extrabold text-[#15803D]">
+                  <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+                  Active area
+                </span>
+              </div>
+              <input id="f-barangay" name="barangay" class="l2-input" placeholder="Tap left or type barangay" required />
+              <p class="mt-1.5 hidden text-sm text-[#B91C1C]" data-error-for="f-barangay">Enter your barangay.</p>
+            </div>
+
+            <div>
+              <label for="l2-plan" class="mb-2 block text-xs font-extrabold tracking-wider text-night/80 uppercase">Fiber plan</label>
+              <div class="relative">
+                <select
+                  id="l2-plan"
+                  name="plan"
+                  style="appearance: none; -webkit-appearance: none; -moz-appearance: none; background-image: none;"
+                  class="l2-input cursor-pointer overflow-hidden pr-10 text-ellipsis whitespace-nowrap"
+                >
+                  {L2_PLANS.map((p, i) => (
+                    <option value={p.id} selected={i === DEFAULT_INDEX}>
+                      {p.name} · {p.speed} Mbps ({peso(p.price)}/mo)
+                    </option>
+                  ))}
+                  <option value="unsure">Not sure yet, help me choose</option>
+                </select>
+                <svg class="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-slate2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="sm:col-span-2">
+              <label for="f-address" class="mb-2 block text-xs font-extrabold tracking-wider text-night/80 uppercase">Street, sitio or landmark</label>
+              <input id="f-address" name="address" class="l2-input" autocomplete="street-address" placeholder="House #, street/purok, nearest landmark" required />
+              <p class="mt-1.5 hidden text-sm text-[#B91C1C]" data-error-for="f-address">Add your street, sitio or a nearby landmark.</p>
             </div>
           </div>
-          <div class="sm:col-span-2">
-            <label for="f-address" class="mb-2 block text-sm font-bold">Street, sitio or landmark</label>
-            <input id="f-address" name="address" class="l2-input" autocomplete="street-address" placeholder="House #, street/purok, nearest landmark" required />
-            <p class="mt-1.5 hidden text-sm text-[#B91C1C]" data-error-for="f-address">Add your street, sitio or a nearby landmark.</p>
-          </div>
-        </div>
 
-        <div class="mt-7 flex flex-wrap items-center gap-4">
-          <button type="submit" class="l2-btn l2-btn-night">Prepare my request</button>
-          <p class="text-sm text-slate2">Zero payment today — send via SMS or Messenger next.</p>
-        </div>
-        <p id="l2-form-status" class="mt-4 text-sm font-semibold text-[#B91C1C] empty:hidden" role="alert"></p>
+          <div class="mt-7 border-t border-line pt-6">
+            <div class="flex flex-wrap items-center justify-between gap-4">
+              <button type="submit" class="l2-btn l2-btn-night !px-7">
+                <span>Prepare my request</span>
+                <svg class="h-4 w-4 text-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+              <p class="text-sm font-medium text-slate2">₱0 due today · Sends via SMS or Messenger</p>
+            </div>
+            <p id="l2-form-status" class="mt-4 text-sm font-semibold text-[#B91C1C] empty:hidden" role="alert"></p>
 
-        <div id="l2-form-done" hidden class="mt-7 rounded-[1.5rem] border border-line bg-mist p-6" tabindex="-1">
-          <p class="text-xl font-bold [font-stretch:112%]">Your request is ready. Send it to our team:</p>
-          <pre id="l2-summary" class="mt-4 rounded-xl bg-white p-4 [font-family:inherit] text-[0.95rem] leading-relaxed whitespace-pre-wrap text-night"></pre>
-          <div class="mt-5 flex flex-wrap gap-3">
-            <a id="l2-send-sms" href="#" class="l2-btn l2-btn-night">Send by SMS</a>
-            <a id="l2-send-fb" href={SITE.facebook.messengerUrl} target="_blank" rel="noopener noreferrer" class="l2-btn bg-express text-white hover:bg-[#1E40AF]">Open Messenger</a>
-            <button id="l2-copy" type="button" class="l2-btn bg-white text-night ring-2 ring-night/20 ring-inset hover:ring-night/50">Copy details</button>
+            <div id="l2-form-done" hidden class="mt-6 rounded-2xl border border-line bg-mist p-6" tabindex="-1">
+              <p class="text-lg font-extrabold text-night [font-stretch:112%]">Your request is ready. Send it to our team:</p>
+              <pre id="l2-summary" class="mt-3 rounded-xl border border-line bg-white p-4 [font-family:inherit] text-[0.95rem] leading-relaxed whitespace-pre-wrap text-night"></pre>
+              <div class="mt-4 flex flex-wrap gap-3">
+                <a id="l2-send-sms" href="#" class="l2-btn l2-btn-night !min-h-11 text-sm">Send by SMS</a>
+                <a id="l2-send-fb" href={SITE.facebook.messengerUrl} target="_blank" rel="noopener noreferrer" class="l2-btn !min-h-11 bg-express text-sm text-white hover:bg-[#1E40AF]">Open Messenger</a>
+                <button id="l2-copy" type="button" class="l2-btn !min-h-11 bg-white text-sm text-night ring-1 ring-night/20 ring-inset hover:ring-night/50">Copy details</button>
+              </div>
+              <p class="mt-3.5 text-xs text-slate2">
+                On a computer? Copy the details, then paste them into Messenger. Or call {SITE.phones[0].display} / {SITE.phones[1].display}.
+              </p>
+            </div>
           </div>
-          <p class="mt-4 text-sm text-slate2">
-            On a computer? Copy the details, then paste them into Messenger. You can also call {SITE.phones[0].display} or {SITE.phones[1].display}.
-          </p>
-        </div>
-      </form>
+        </form>
+      </div>
     </div>
   </div>
 </section>

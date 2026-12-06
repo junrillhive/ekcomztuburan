@@ -32,8 +32,17 @@ const links = [
         </svg>
         <span>{SITE.phones[0].display}</span>
       </a>
-      <a href="#availability" class="l2-btn l2-btn-sun !min-h-10 !px-4 text-sm whitespace-nowrap sm:!min-h-11 sm:!px-5">
-        Check coverage
+      <a
+        href={SITE.portalUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="l2-btn l2-btn-sun !min-h-10 !px-4 text-sm whitespace-nowrap sm:!min-h-11 sm:!px-5"
+      >
+        <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+        <span>Customer Portal</span>
       </a>
 
       <details id="l2-mobile-nav" class="relative lg:hidden">

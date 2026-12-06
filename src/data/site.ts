@@ -29,6 +29,7 @@ export const SITE = {
     url: 'https://www.facebook.com/ekcomztuburan',
     messengerUrl: 'https://m.me/ekcomztuburan',
   },
+  portalUrl: 'https://portal.ekcomztuburan.com/',
 } as const;
 
 export const NAV_LINKS = [

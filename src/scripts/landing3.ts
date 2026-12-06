@@ -387,6 +387,7 @@ function initPicker() {
     }
     if (target.closest('[data-apply]') && planSelect) {
       planSelect.value = plans[current].id;
+      planSelect.dispatchEvent(new Event('change'));
     }
   });
 
@@ -621,14 +622,14 @@ function initReveals() {
     scrollTrigger: { trigger: '#l2-steps', start: 'top 88%', once: true },
   });
 
-  // Straight, crisp form reveal (ZERO 3D trapezoidal skew!)
-  gsap.from('#l2-form', {
+  // Straight, crisp coverage dispatch stage reveal (ZERO 3D trapezoidal skew!)
+  gsap.from('#l2-coverage-stage', {
     y: 28,
     opacity: 0,
     duration: 0.75,
     ease: 'power3.out',
     clearProps: 'transform',
-    scrollTrigger: { trigger: '#l2-form', start: 'top 90%', once: true },
+    scrollTrigger: { trigger: '#l2-coverage-stage', start: 'top 90%', once: true },
   });
 
   $$('.l2-streaks').forEach((el) =>
@@ -645,26 +646,50 @@ function initForm() {
   const form = document.getElementById('l2-form') as HTMLFormElement | null;
   const status = document.getElementById('l2-form-status');
   const barangayInput = document.getElementById('f-barangay') as HTMLInputElement | null;
+  const brgyBadge = document.getElementById('l2-brgy-badge');
+  const selectedBrgyLabel = document.getElementById('l2-selected-brgy');
+  const planSelect = document.getElementById('l2-plan') as HTMLSelectElement | null;
+  const ticketPlan = document.getElementById('l2-ticket-plan');
+  const brgyButtons = $$<HTMLButtonElement>('[data-l2-brgy]');
 
-  // Quick-fill Tuburan barangays
-  $$<HTMLButtonElement>('[data-l2-brgy]').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const name = chip.dataset.l2Brgy;
+  const syncPlanSummary = () => {
+    if (!planSelect || !ticketPlan) return;
+    const text = planSelect.selectedOptions[0]?.textContent?.trim();
+    if (text) ticketPlan.textContent = text;
+  };
+  planSelect?.addEventListener('change', syncPlanSummary);
+  syncPlanSummary();
+
+  const syncBrgyHighlight = (value: string) => {
+    const normalized = value.trim().toLowerCase();
+    let matchedName = '';
+    brgyButtons.forEach((btn) => {
+      const name = btn.dataset.l2Brgy || '';
+      const on = Boolean(name) && normalized.includes(name.toLowerCase());
+      btn.toggleAttribute('data-selected', on);
+      btn.setAttribute('aria-pressed', String(on));
+      if (on) matchedName = name;
+    });
+    if (brgyBadge) brgyBadge.hidden = !matchedName;
+    if (selectedBrgyLabel) {
+      selectedBrgyLabel.textContent = matchedName ? `${matchedName} selected` : 'Tap to select';
+    }
+  };
+
+  // Quick-fill Tuburan barangays from dark directory
+  brgyButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const name = btn.dataset.l2Brgy;
       if (!name || !barangayInput) return;
       barangayInput.value = `${name}, Tuburan`;
       barangayInput.setAttribute('aria-invalid', 'false');
       form?.querySelector('[data-error-for="f-barangay"]')?.classList.add('hidden');
-      $$<HTMLButtonElement>('[data-l2-brgy]').forEach((c) => {
-        const on = c === chip;
-        c.classList.toggle('bg-express', on);
-        c.classList.toggle('text-white', on);
-        c.classList.toggle('border-express', on);
-        c.classList.toggle('bg-mist', !on);
-        c.classList.toggle('text-night', !on);
-      });
+      syncBrgyHighlight(barangayInput.value);
       barangayInput.focus({ preventScroll: true });
     });
   });
+
+  barangayInput?.addEventListener('input', () => syncBrgyHighlight(barangayInput.value));
 
   if (!form) return;
 

@@ -242,20 +242,108 @@
 .l2-faq .l2-plus { transition: transform 220ms ease, background-color 200ms ease, color 200ms ease; }
 .l2-faq[open] .l2-plus { transform: rotate(45deg); background-color: var(--color-night); color: #fff; }
 
-/* ---------- Form ---------- */
+/* ---------- Form & Coverage Directory ---------- */
 .l2-input {
   width: 100%;
   min-height: 3.15rem;
   padding: 0.7rem 1rem;
   border-radius: 0.85rem;
   border: 1.5px solid var(--color-line);
-  background: #fff;
+  background: #F7F9FD;
   color: var(--color-night);
-  font-size: 1rem;
-  transition: border-color 160ms ease, box-shadow 160ms ease;
+  font-size: 0.98rem;
+  font-weight: 500;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
-.l2-input:focus { outline: none; border-color: var(--color-express); box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.16); }
-.l2-input[aria-invalid="true"] { border-color: #B91C1C; }
+.l2-input::placeholder { color: #8391B0; font-weight: 400; }
+.l2-input:hover { border-color: color-mix(in srgb, var(--color-express) 45%, var(--color-line)); }
+.l2-input:focus { outline: none; background: #fff; border-color: var(--color-express); box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.14); }
+.l2-input[aria-invalid="true"] { border-color: #B91C1C; background: #FEF2F2; }
+
+.l2-brgy-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.58rem 0.7rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 140ms ease;
+}
+.l2-brgy-cell:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 194, 26, 0.55);
+  color: #fff;
+}
+.l2-brgy-cell:active { transform: translateY(1px); }
+.l2-brgy-dot {
+  flex: none;
+  width: 0.38rem;
+  height: 0.38rem;
+  border-radius: 999px;
+  background: #4ADE80;
+  opacity: 0.8;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+.l2-brgy-cell[data-selected] {
+  background: var(--color-sun);
+  border-color: var(--color-sun);
+  color: var(--color-night);
+  font-weight: 800;
+  box-shadow: 0 10px 24px -10px rgba(255, 194, 26, 0.65);
+}
+.l2-brgy-cell[data-selected] .l2-brgy-dot {
+  background: var(--color-night);
+  opacity: 1;
+  transform: scale(1.25);
+}
+
+/* ---------- Subtle coverage section backdrop ---------- */
+.l2-cov-grid {
+  background-image:
+    linear-gradient(to right, rgba(10, 26, 74, 0.038) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 26, 74, 0.038) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 82% 76% at 50% 50%, #000 35%, transparent 100%);
+  mask-image: radial-gradient(ellipse 82% 76% at 50% 50%, #000 35%, transparent 100%);
+}
+.l2-cov-orb-a {
+  background: radial-gradient(closest-side, rgba(29, 78, 216, 0.075), transparent 72%);
+  animation: l2-cov-drift 18s ease-in-out infinite alternate;
+}
+.l2-cov-orb-b {
+  background: radial-gradient(closest-side, rgba(255, 194, 26, 0.095), rgba(255, 138, 0, 0.04) 45%, transparent 74%);
+  animation: l2-cov-drift 22s ease-in-out infinite alternate-reverse;
+}
+.l2-cov-pulse {
+  stroke: #1D4ED8;
+  stroke-opacity: 0.22;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 90 910;
+  animation: l2-cov-signal 11s linear infinite;
+}
+.l2-cov-pulse-warm {
+  stroke: #FF8A00;
+  stroke-opacity: 0.2;
+  stroke-dasharray: 70 930;
+  animation-duration: 14s;
+  animation-delay: -5s;
+}
+@keyframes l2-cov-signal {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes l2-cov-drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(26px, -18px, 0) scale(1.06); }
+}
 
 /* ================= Motion layer ================= */
 
