@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import brandLogo from '../assets/express-home-fiber-logo.png';
+import AnimatedLogo from './AnimatedLogo.astro';
 import { NAV_LINKS, SITE } from '../data/site';
 ---
 
@@ -28,14 +27,12 @@ import { NAV_LINKS, SITE } from '../data/site';
       class="group flex shrink-0 items-center rounded-xl py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-cyan"
       aria-label={`${SITE.product} — Home`}
     >
-      <Image
-        src={brandLogo}
+      <AnimatedLogo
         alt={SITE.product}
-        width={420}
-        height={138}
+        width={480}
         loading="eager"
         fetchpriority="high"
-        class="h-12 w-auto object-contain drop-shadow-[0_0_14px_rgba(37,99,235,0.45)] transition-transform duration-300 group-hover:scale-[1.04] group-hover:drop-shadow-[0_0_20px_rgba(0,212,255,0.65)] sm:h-13"
+        class="h-12 w-auto transition-transform duration-300 group-hover:scale-[1.04] sm:h-13"
       />
     </a>
 

@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logo from '../../assets/express-home-fiber-logo.png';
+import AnimatedLogo from '../AnimatedLogo.astro';
 import { SITE } from '../../data/site';
 
 const links = [
@@ -15,7 +14,7 @@ const links = [
 <header id="l2-header" class="fixed inset-x-0 top-0 z-40 text-white transition-[background-color,box-shadow] duration-300 data-[scrolled]:bg-night/95 data-[scrolled]:shadow-[0_10px_30px_-12px_rgba(0,0,0,.6)] data-[scrolled]:backdrop-blur">
   <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:py-4 sm:px-8">
     <a href="#top" class="shrink-0" aria-label={`${SITE.product} home`}>
-      <Image src={logo} alt={SITE.product} width={200} class="h-auto w-[122px] sm:w-[190px]" loading="eager" />
+      <AnimatedLogo alt={SITE.product} width={440} class="h-auto w-[122px] sm:w-[190px]" loading="eager" fetchpriority="high" />
     </a>
 
     <nav aria-label="Main" class="hidden lg:block">

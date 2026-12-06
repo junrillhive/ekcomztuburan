@@ -1,6 +1,5 @@
 ﻿---
-import { Image } from 'astro:assets';
-import logo from '../../assets/express-home-fiber-logo.png';
+import AnimatedLogo from '../AnimatedLogo.astro';
 import { FAQS, SITE, TESTIMONIALS } from '../../data/site';
 ---
 
@@ -93,7 +92,7 @@ import { FAQS, SITE, TESTIMONIALS } from '../../data/site';
 
     <div class="mt-14 grid gap-10 border-t border-white/15 pt-10 md:grid-cols-3">
       <div>
-        <Image src={logo} alt={SITE.product} width={220} class="h-auto w-[184px]" />
+        <AnimatedLogo alt={SITE.product} width={440} class="h-auto w-[184px]" loading="lazy" />
         <p class="mt-4 text-sm text-white/75">
           Powered by <strong class="font-bold text-white">{SITE.companyFull}</strong> · {SITE.location}.
         </p>
