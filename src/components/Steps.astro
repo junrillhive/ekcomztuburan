@@ -2,42 +2,63 @@
 import { STEPS } from '../data/site';
 ---
 
-<section id="steps" class="border-b border-border bg-surface py-20 sm:py-24 lg:py-28">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<section id="steps" class="relative overflow-hidden border-t border-white/10 bg-cosmos-900 py-20 sm:py-28">
+  <div
+    class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_0%,rgba(47,128,255,0.2),transparent_65%)]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-2xl text-center">
-      <p class="font-mono text-xs font-semibold tracking-widest text-brand-700 uppercase">
-        Simple Onboarding
+      <p class="scroll-reveal inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.2em] text-electric-gold uppercase">
+        <span class="h-1.5 w-1.5 rounded-full bg-electric-gold shadow-[0_0_8px_#FACC15]"></span>
+        Fast Local Activation
       </p>
-      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-        Get connected in 4 easy steps.
+      <h2 class="scroll-reveal mt-3 font-display text-4xl font-black tracking-tight text-white uppercase sm:text-5xl">
+        Get connected in <span class="text-fiber-cyan">4 easy steps.</span>
       </h2>
-      <p class="mt-3 text-base text-ink-muted">
-        No complicated paperwork or long waitlists. From checking your barangay to going live on fiber, our local team handles the heavy lifting.
+      <p class="scroll-reveal mt-3 text-base text-slate-300/90">
+        From coverage check to full fiber speed at your home—guided directly by our local Tuburan crew.
       </p>
     </div>
 
-    <ol class="relative mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-      <!-- Connecting hairline on desktop -->
+    <!-- Laser Fiber Conduit Timeline -->
+    <div id="steps-timeline" class="relative mt-16">
+      <!-- Desktop Glowing Laser Rail -->
       <div
-        class="pointer-events-none absolute top-7 right-16 left-16 hidden h-px bg-border lg:block"
+        class="pointer-events-none absolute top-9 right-16 left-16 hidden h-1 overflow-hidden rounded-full bg-white/10 lg:block"
         aria-hidden="true"
-      ></div>
+      >
+        <div
+          id="steps-laser-beam"
+          class="h-full w-full origin-left scale-x-0 rounded-full bg-gradient-to-r from-electric-cyan via-electric-blue via-electric-magenta to-electric-gold shadow-[0_0_18px_rgba(0,212,255,0.85)]"
+        ></div>
+      </div>
 
-      {STEPS.map((step) => (
-        <li class="reveal relative flex flex-col rounded-2xl border border-border bg-surface p-6 transition-colors duration-150 hover:border-brand-100 hover:bg-surface-subtle/40">
-          <div class="flex items-center justify-between">
-            <span class="relative z-10 inline-flex h-12 w-12 items-center justify-center rounded-full border border-brand-100 bg-brand-50 font-mono text-sm font-bold text-brand-900">
-              {step.number}
-            </span>
-          </div>
-          <h3 class="mt-6 font-display text-lg font-bold text-ink">
-            {step.title}
-          </h3>
-          <p class="mt-2 text-sm leading-relaxed text-ink-muted">
-            {step.description}
-          </p>
-        </li>
-      ))}
-    </ol>
+      <ol class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {STEPS.map((step, i) => (
+          <li class="step-card group relative flex flex-col items-start rounded-3xl border border-white/12 bg-cosmos-950/75 p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-electric-cyan/55 hover:shadow-[0_20px_44px_-16px_rgba(0,212,255,0.3)] sm:p-7">
+            <!-- Glowing Node Orb -->
+            <div class="relative mb-6 flex items-center gap-3">
+              <span
+                class="step-orb relative z-10 inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-electric-cyan/45 bg-gradient-to-br from-cosmos-800 to-cosmos-950 font-mono text-lg font-black text-white shadow-[0_0_24px_rgba(0,212,255,0.35)] transition-transform duration-300 group-hover:scale-110"
+              >
+                {step.number}
+              </span>
+              <span class="font-mono text-[11px] font-semibold tracking-widest text-sky-300/70 uppercase lg:hidden">
+                Step {i + 1} of 4
+              </span>
+            </div>
+
+            <h3 class="font-display text-xl font-bold text-white">
+              {step.title}
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300/90">
+              {step.description}
+            </p>
+          </li>
+        ))}
+      </ol>
+    </div>
   </div>
 </section>

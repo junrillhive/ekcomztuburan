@@ -1,0 +1,86 @@
+---
+import { L2_PLANS, DEFAULT_INDEX, peso } from '../../data/landing2';
+import { PLAN_INCLUSIONS } from '../../data/site';
+---
+
+<section id="plans" class="relative overflow-hidden bg-night py-20 text-white sm:py-24">
+  <div class="pointer-events-none absolute top-1/2 left-1/2 h-[40rem] w-[60rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(29,78,216,.45),transparent)]" aria-hidden="true"></div>
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+      <h2 class="l2-h2 l2-reveal lg:col-span-7">Choose your perfect speed.</h2>
+      <p class="l2-reveal max-w-[36rem] text-lg leading-relaxed text-white/75 lg:col-span-5">
+        Swipe or drag through all eight plans. Every one comes with unlimited data, free installation and no lock-in.
+      </p>
+    </div>
+  </div>
+
+  <!-- 3D coverflow -->
+  <div
+    id="l2-coverflow"
+    class="l2-cf relative mx-auto mt-12 h-[35rem] max-w-[90rem] select-none sm:h-[37rem]"
+    role="region"
+    aria-roledescription="carousel"
+    aria-label="Fiber plans. Use left and right arrow keys to browse."
+    tabindex="0"
+  >
+    {L2_PLANS.map((t, i) => (
+      <article
+        class="l2-cf-card"
+        data-cf={i}
+        aria-roledescription="slide"
+        aria-label={`${i + 1} of ${L2_PLANS.length}: ${t.name}`}
+        style={`--c:${t.bg};--on:${t.on}`}
+      >
+        <div class="l2-cf-face">
+          <span class="l2-cf-wifi" aria-hidden="true">
+            <svg width="34" height="26" viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M2 7a16 16 0 0 1 22 0M6.5 11.5a9.5 9.5 0 0 1 13 0" /><circle cx="13" cy="16" r="1.8" fill="currentColor" /></svg>
+          </span>
+          {t.popular && <span class="absolute top-5 right-5 rounded-full bg-sun px-3 py-1 text-xs font-bold text-night">Most popular</span>}
+          <p class="mx-auto mt-6 w-fit rounded-full bg-black/15 px-5 py-1.5 text-lg font-extrabold italic [font-stretch:120%]">{t.name}</p>
+          <p class="mt-2 text-center">
+            <span class="l2-speed block text-[6rem] [text-shadow:0_8px_24px_rgba(0,0,0,.3)]">{t.speed}</span>
+            <span class="text-2xl font-extrabold [font-stretch:115%]">Mbps</span>
+          </p>
+          <div class="l2-cf-price">
+            <p class="text-center">
+              <span class="text-[2.3rem] leading-none font-black [font-stretch:115%]">{peso(t.price)}</span>
+              <span class="block text-sm font-semibold text-slate2">per month</span>
+            </p>
+            <ul class="l2-checks mt-3 space-y-1.5 text-[0.9rem] text-night">
+              {t.features.map((f) => <li>{f}</li>)}
+            </ul>
+            <a href="#availability" data-apply data-select={i} class="l2-btn mt-4 w-full !min-h-11 text-[0.95rem]" style={`background:${t.bg};color:${t.on}`}>
+              Apply for {t.name}
+            </a>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="relative mt-4 flex items-center justify-center gap-5">
+    <button type="button" class="l2-cf-arrow" data-cf-prev aria-label="Previous plan">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+    </button>
+    <div class="flex items-center gap-2">
+      {L2_PLANS.map((t, i) => (
+        <button
+          type="button"
+          class="l2-cf-dot"
+          data-select={i}
+          aria-label={`Show ${t.name}, ${t.speed} Mbps`}
+          aria-current={i === DEFAULT_INDEX ? 'true' : undefined}
+          style={`--c:${t.bg}`}
+        ></button>
+      ))}
+    </div>
+    <button type="button" class="l2-cf-arrow" data-cf-next aria-label="Next plan">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+    </button>
+  </div>
+
+  <ul class="l2-checks relative mx-auto mt-12 flex max-w-5xl flex-wrap justify-center gap-x-8 gap-y-3 px-5 text-white/80">
+    {PLAN_INCLUSIONS.map((i) => <li>{i}</li>)}
+  </ul>
+</section>

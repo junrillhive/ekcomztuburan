@@ -1,0 +1,53 @@
+---
+import Landing3Layout from '../layouts/Landing3Layout.astro';
+import Header from '../components/landing3/Header.astro';
+import Hero from '../components/landing3/Hero.astro';
+import Plans from '../components/landing3/Plans.astro';
+import Uses from '../components/landing3/Uses.astro';
+import Included from '../components/landing3/Included.astro';
+import Coverage from '../components/landing3/Coverage.astro';
+import Closing from '../components/landing3/Closing.astro';
+import { L2_PLANS } from '../data/landing3';
+import { SITE } from '../data/site';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: `${SITE.product} by ${SITE.companyFull}`,
+  description: `Unlimited fiber internet for homes and businesses in ${SITE.location}.`,
+  telephone: SITE.phones.map((p) => p.href.replace('tel:', '')),
+  address: { '@type': 'PostalAddress', addressLocality: 'Tuburan', addressRegion: 'Cebu', addressCountry: 'PH' },
+  areaServed: SITE.location,
+  sameAs: [SITE.facebook.url],
+  priceRange: '₱499–₱2,499 per month',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Fiber internet plans',
+    itemListElement: L2_PLANS.map((p) => ({
+      '@type': 'Offer',
+      name: `${p.name} ${p.speed} Mbps`,
+      price: p.price,
+      priceCurrency: 'PHP',
+      description: `${p.speed} Mbps unlimited fiber internet, billed monthly`,
+    })),
+  },
+};
+---
+
+<Landing3Layout>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Plans />
+    <Uses />
+    <Included />
+    <Coverage />
+  </main>
+  <Closing />
+  <script is:inline type="application/json" id="l2-plans" set:html={JSON.stringify(L2_PLANS)}></script>
+</Landing3Layout>
+
+<script>
+  import '../scripts/landing3.ts';
+</script>

@@ -1,104 +1,178 @@
 ---
-import { PLANS, SITE } from '../data/site';
+import { COVERAGE_NODES, DEFAULT_PLAN_INDEX, PLANS, SITE } from '../data/site';
+
+const defaultPlan = PLANS[DEFAULT_PLAN_INDEX];
 ---
 
-<section id="availability" class="border-b border-border bg-surface-subtle py-20 sm:py-24 lg:py-28">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
-      <!-- Left Info & Direct Contact Column -->
+<section id="availability" class="relative overflow-hidden border-t border-white/10 bg-cosmos-950 py-20 sm:py-28">
+  <!-- Ambient Glows -->
+  <div
+    class="pointer-events-none absolute top-1/4 -left-32 h-[420px] w-[420px] rounded-full bg-electric-cyan/15 blur-[130px]"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute -right-24 bottom-0 h-[440px] w-[440px] rounded-full bg-electric-magenta/15 blur-[140px]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-10">
+      <!-- LEFT: Interactive Tuburan Fiber Radar + Direct Contacts -->
       <div class="lg:col-span-5">
-        <p class="font-mono text-xs font-semibold tracking-widest text-brand-700 uppercase">
-          Coverage &amp; Application
+        <p class="scroll-reveal inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.2em] text-electric-cyan uppercase">
+          <span class="h-1.5 w-1.5 rounded-full bg-electric-cyan shadow-[0_0_8px_#00D4FF]"></span>
+          Coverage &amp; Fast Application
         </p>
-        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-          Is Express Home Fiber available in your area?
+        <h2 class="scroll-reveal mt-3 font-display text-4xl leading-[1.04] font-black tracking-tight text-white uppercase sm:text-5xl">
+          Is fiber live <span class="text-fiber-gold">in your area?</span>
         </h2>
-        <p class="mt-4 text-base leading-relaxed text-ink-muted">
-          Enter your details and barangay to verify fiber coverage in <strong class="font-semibold text-ink">{SITE.location}</strong> or reserve your free installation slot right away.
+        <p class="scroll-reveal mt-3 text-base text-slate-300/90">
+          Tap any barangay node on our <strong class="text-white">{SITE.location}</strong> radar to quick-fill your area, or enter your exact address to check line availability for free.
         </p>
 
-        <!-- Reassurance Bullets -->
-        <ul class="mt-6 space-y-3">
-          {[
-            'Quick coverage confirmation from our local team',
-            'Zero upfront installation fee on standard setup',
-            'No lock-in contract — flexible monthly plans',
-          ].map((line) => (
-            <li class="flex items-center gap-3 text-sm text-ink-muted">
-              <span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand-700" aria-hidden="true">
-                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5" />
-                </svg>
-              </span>
-              <span>{line}</span>
-            </li>
-          ))}
-        </ul>
-
-        <!-- Direct Local Contact Cards -->
-        <div class="mt-8 space-y-3 border-t border-border pt-7">
-          <p class="font-mono text-xs font-semibold tracking-wider text-ink-subtle uppercase">
-            Prefer to talk directly?
-          </p>
-
-          <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
-            <a
-              href={SITE.phones[0].href}
-              class="flex items-center gap-3.5 rounded-xl border border-border bg-surface p-4 transition-colors duration-150 hover:border-brand-600/40 hover:bg-brand-50/40"
-            >
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-800" aria-hidden="true">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg>
-              </span>
-              <div>
-                <span class="block text-xs font-medium text-ink-subtle">Call or SMS Hotline</span>
-                <span class="font-mono text-sm font-semibold text-ink">
-                  {SITE.phones[0].display} / {SITE.phones[1].display}
-                </span>
-              </div>
-            </a>
-
-            <a
-              href={SITE.facebook.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center gap-3.5 rounded-xl border border-border bg-surface p-4 transition-colors duration-150 hover:border-brand-600/40 hover:bg-brand-50/40"
-            >
-              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand-800" aria-hidden="true">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                </svg>
-              </span>
-              <div>
-                <span class="block text-xs font-medium text-ink-subtle">Facebook Page &amp; Messenger</span>
-                <span class="text-sm font-semibold text-ink">{SITE.facebook.label}</span>
-              </div>
-            </a>
+        <!-- INTERACTIVE TUBURAN FIBER RADAR STAGE -->
+        <div class="scroll-reveal relative mt-7 overflow-hidden rounded-3xl border border-electric-cyan/25 bg-cosmos-900/80 p-5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)] backdrop-blur-xl">
+          <div class="flex items-center justify-between text-xs">
+            <span class="inline-flex items-center gap-2 font-mono font-bold text-electric-cyan">
+              <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
+              TUBURAN FIBER GRID
+            </span>
+            <span class="font-mono text-[10px] text-slate-400 uppercase">Click a node to select</span>
           </div>
+
+          <!-- Radar Circle Visualization -->
+          <div class="relative mx-auto my-4 aspect-square max-w-[300px] overflow-hidden rounded-full border border-electric-cyan/30 bg-cosmos-950/90 shadow-[0_0_40px_rgba(0,212,255,0.16)_inset]">
+            <!-- Concentric sonar rings -->
+            <div class="pointer-events-none absolute inset-[16%] rounded-full border border-electric-cyan/20" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute inset-[34%] rounded-full border border-electric-cyan/20" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute inset-[52%] rounded-full border border-electric-cyan/15" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute top-0 bottom-0 left-1/2 w-px bg-electric-cyan/15" aria-hidden="true"></div>
+            <div class="pointer-events-none absolute right-0 left-0 top-1/2 h-px bg-electric-cyan/15" aria-hidden="true"></div>
+
+            <!-- Rotating Neon Radar Sweep -->
+            <div class="radar-sweep pointer-events-none absolute inset-0 rounded-full" aria-hidden="true"></div>
+
+            <!-- Interactive Clickable Barangay Nodes -->
+            {COVERAGE_NODES.map((node) => (
+              <button
+                type="button"
+                data-radar-barangay={node.name}
+                style={`left: ${node.x}%; top: ${node.y}%;`}
+                class="group absolute -translate-x-1/2 -translate-y-1/2 cursor-pointer focus-visible:outline-none"
+                title={`Select ${node.name}, Tuburan`}
+              >
+                <span
+                  class:list={[
+                    'radar-ping absolute -inset-1.5 rounded-full',
+                    node.primary ? 'bg-electric-gold/60' : 'bg-electric-cyan/50',
+                  ]}
+                  aria-hidden="true"
+                ></span>
+                <span
+                  class:list={[
+                    'relative block rounded-full ring-2 ring-cosmos-950 transition-transform duration-200 group-hover:scale-150',
+                    node.primary
+                      ? 'h-3.5 w-3.5 bg-electric-gold shadow-[0_0_14px_#FACC15]'
+                      : 'h-2.5 w-2.5 bg-electric-cyan shadow-[0_0_12px_#00D4FF]',
+                  ]}
+                ></span>
+                <span class="pointer-events-none absolute top-full left-1/2 mt-1 -translate-x-1/2 whitespace-nowrap rounded-md bg-cosmos-950/90 px-1.5 py-0.5 font-mono text-[9px] font-bold text-sky-100 ring-1 ring-white/10 transition-colors group-hover:bg-electric-cyan group-hover:text-cosmos-950">
+                  {node.name}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          <!-- Quick-Select Barangay Pill Buttons -->
+          <div class="flex flex-wrap justify-center gap-1.5">
+            {COVERAGE_NODES.map((node) => (
+              <button
+                type="button"
+                data-radar-barangay={node.name}
+                class="radar-chip cursor-pointer rounded-full border border-white/12 bg-white/[0.04] px-2.5 py-1 font-mono text-[10px] font-semibold text-slate-200 transition-all hover:border-electric-cyan hover:bg-electric-cyan/15 hover:text-white"
+              >
+                {node.name}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <!-- Direct Contact Cards -->
+        <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
+          <a
+            href={SITE.phones[0].href}
+            class="holo-card flex items-center gap-3.5 rounded-2xl p-4"
+          >
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-electric-cyan/15 text-electric-cyan ring-1 ring-electric-cyan/30" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+              </svg>
+            </span>
+            <div class="relative z-10">
+              <span class="block font-mono text-[10px] font-semibold tracking-wider text-slate-400 uppercase">Direct Call / SMS Hotline</span>
+              <span class="font-mono text-sm font-bold text-white">
+                {SITE.phones[0].display} / {SITE.phones[1].display}
+              </span>
+            </div>
+          </a>
+
+          <a
+            href={SITE.facebook.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="holo-card flex items-center gap-3.5 rounded-2xl p-4"
+          >
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-electric-magenta/15 text-electric-pink ring-1 ring-electric-magenta/35" aria-hidden="true">
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+              </svg>
+            </span>
+            <div class="relative z-10">
+              <span class="block font-mono text-[10px] font-semibold tracking-wider text-slate-400 uppercase">Facebook &amp; Messenger</span>
+              <span class="text-sm font-bold text-white">{SITE.facebook.label}</span>
+            </div>
+          </a>
         </div>
       </div>
 
-      <!-- Right Availability / Application Card -->
-      <div class="lg:col-span-7">
-        <div class="rounded-3xl border border-border bg-surface p-6 shadow-sm sm:p-8 lg:p-10">
-          <div id="availability-form-container">
-            <div class="flex items-center justify-between gap-4 border-b border-border pb-5">
+      <!-- RIGHT: 3D Holographic Application Console -->
+      <div class="perspective-stage lg:col-span-7">
+        <div
+          id="coverage-console"
+          class="relative overflow-hidden rounded-[2rem] border border-white/15 bg-gradient-to-b from-cosmos-900/95 to-cosmos-950/98 p-6 shadow-[0_32px_90px_-24px_rgba(0,0,0,0.9)] backdrop-blur-2xl sm:p-8 lg:p-10"
+        >
+          <!-- Top Glowing Accent Line -->
+          <div
+            id="form-top-accent"
+            class="absolute top-0 right-0 left-0 h-1.5 transition-all duration-500"
+            style={`background: ${defaultPlan.gradient};`}
+            aria-hidden="true"
+          ></div>
+
+          <!-- Celebration Spark Container -->
+          <div id="spark-layer" class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true"></div>
+
+          <div id="availability-form-container" class="relative z-10">
+            <!-- Live Synced Selected Plan Banner -->
+            <div class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/12 bg-white/[0.04] px-4 py-3.5">
               <div>
-                <h3 class="font-display text-xl font-bold text-ink">
-                  Check Availability &amp; Apply
-                </h3>
-                <p class="mt-1 text-sm text-ink-muted">
-                  Takes less than a minute. We’ll prepare your inquiry for instant confirmation.
+                <span class="block font-mono text-[10px] font-bold tracking-wider text-sky-300 uppercase">
+                  Currently Selected Plan
+                </span>
+                <p class="font-display text-lg font-extrabold text-white" id="form-selected-banner">
+                  {defaultPlan.name} — {defaultPlan.speed} Mbps · ₱{defaultPlan.price.toLocaleString('en-PH')}/mo
                 </p>
               </div>
+              <span class="rounded-full bg-emerald-400/15 px-3 py-1 font-mono text-[10px] font-bold text-emerald-300 uppercase">
+                Free Install · No Lock-In
+              </span>
             </div>
 
             <form id="availability-form" class="mt-6 space-y-5" novalidate>
               <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label for="full-name" class="block text-sm font-medium text-ink">
-                    Full Name <span class="text-amber-600" aria-hidden="true">*</span>
+                  <label for="full-name" class="block text-sm font-semibold text-slate-200">
+                    Full Name <span class="text-electric-pink" aria-hidden="true">*</span>
                   </label>
                   <input
                     id="full-name"
@@ -107,16 +181,16 @@ import { PLANS, SITE } from '../data/site';
                     required
                     autocomplete="name"
                     placeholder="e.g., Juan Dela Cruz"
-                    class="mt-1.5 block h-11 w-full rounded-xl border border-border bg-surface px-3.5 text-sm text-ink placeholder:text-ink-subtle/70 transition-colors focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none"
+                    class="mt-1.5 block h-12 w-full rounded-xl border border-white/15 bg-cosmos-950/80 px-4 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-electric-cyan focus:ring-2 focus:ring-electric-cyan/25 focus:outline-none"
                   />
-                  <p class="mt-1 hidden text-xs text-red-600" data-error-for="full-name">
+                  <p class="mt-1 hidden text-xs text-rose-400" data-error-for="full-name">
                     Please enter your full name.
                   </p>
                 </div>
 
                 <div>
-                  <label for="mobile-number" class="block text-sm font-medium text-ink">
-                    Mobile Number <span class="text-amber-600" aria-hidden="true">*</span>
+                  <label for="mobile-number" class="block text-sm font-semibold text-slate-200">
+                    Mobile Number <span class="text-electric-pink" aria-hidden="true">*</span>
                   </label>
                   <input
                     id="mobile-number"
@@ -125,18 +199,18 @@ import { PLANS, SITE } from '../data/site';
                     required
                     autocomplete="tel"
                     placeholder="e.g., 0917 123 4567"
-                    class="mt-1.5 block h-11 w-full rounded-xl border border-border bg-surface px-3.5 font-mono text-sm text-ink placeholder:font-sans placeholder:text-ink-subtle/70 transition-colors focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none"
+                    class="mt-1.5 block h-12 w-full rounded-xl border border-white/15 bg-cosmos-950/80 px-4 font-mono text-sm text-white placeholder:font-sans placeholder:text-slate-500 transition-colors focus:border-electric-cyan focus:ring-2 focus:ring-electric-cyan/25 focus:outline-none"
                   />
-                  <p class="mt-1 hidden text-xs text-red-600" data-error-for="mobile-number">
-                    Please enter a valid mobile number.
+                  <p class="mt-1 hidden text-xs text-rose-400" data-error-for="mobile-number">
+                    Please enter a valid Philippine mobile number.
                   </p>
                 </div>
               </div>
 
               <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                 <div>
-                  <label for="barangay" class="block text-sm font-medium text-ink">
-                    Barangay / Area <span class="text-amber-600" aria-hidden="true">*</span>
+                  <label for="barangay" class="block text-sm font-semibold text-slate-200">
+                    Barangay / Area <span class="text-electric-pink" aria-hidden="true">*</span>
                   </label>
                   <input
                     id="barangay"
@@ -144,91 +218,110 @@ import { PLANS, SITE } from '../data/site';
                     type="text"
                     required
                     placeholder="e.g., Poblacion, Tuburan"
-                    class="mt-1.5 block h-11 w-full rounded-xl border border-border bg-surface px-3.5 text-sm text-ink placeholder:text-ink-subtle/70 transition-colors focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none"
+                    class="mt-1.5 block h-12 w-full rounded-xl border border-white/15 bg-cosmos-950/80 px-4 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-electric-cyan focus:ring-2 focus:ring-electric-cyan/25 focus:outline-none"
                   />
-                  <p class="mt-1 hidden text-xs text-red-600" data-error-for="barangay">
-                    Please enter your barangay or area.
+                  <p class="mt-1 hidden text-xs text-rose-400" data-error-for="barangay">
+                    Please enter or tap your barangay on the radar.
                   </p>
                 </div>
 
                 <div>
-                  <label for="preferred-plan" class="block text-sm font-medium text-ink">
+                  <label for="preferred-plan" class="block text-sm font-semibold text-slate-200">
                     Preferred Fiber Plan
                   </label>
-                  <select
-                    id="preferred-plan"
-                    name="plan"
-                    class="mt-1.5 block h-11 w-full cursor-pointer rounded-xl border border-border bg-surface px-3.5 text-sm text-ink transition-colors focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none"
-                  >
-                    <option value="Not sure yet — help me choose">Not sure yet — help me choose</option>
-                    {PLANS.map((plan) => (
-                      <option
-                        value={`${plan.name} — ${plan.speed} Mbps (₱${plan.price.toLocaleString('en-PH')}/mo)`}
-                        selected={plan.popular}
-                      >
-                        {plan.name} — {plan.speed} Mbps (₱{plan.price.toLocaleString('en-PH')}/mo){plan.popular ? ' ★ Most Popular' : ''}
+                  <div class="relative mt-1.5">
+                    <select
+                      id="preferred-plan"
+                      name="plan"
+                      style="appearance: none; -webkit-appearance: none; -moz-appearance: none; background-image: none;"
+                      class="block h-12 w-full cursor-pointer overflow-hidden text-ellipsis whitespace-nowrap rounded-xl border border-white/15 bg-cosmos-950/90 pr-10 pl-4 text-sm text-white transition-colors focus:border-electric-cyan focus:ring-2 focus:ring-electric-cyan/25 focus:outline-none"
+                    >
+                      {PLANS.map((plan, idx) => (
+                        <option
+                          value={`${plan.name} — ${plan.speed} Mbps (₱${plan.price.toLocaleString('en-PH')}/mo)`}
+                          data-plan-idx={idx}
+                          selected={idx === DEFAULT_PLAN_INDEX}
+                          class="bg-cosmos-950 text-white"
+                        >
+                          {plan.name} · {plan.speed} Mbps (₱{plan.price.toLocaleString('en-PH')}/mo){plan.popular ? ' ★' : ''}
+                        </option>
+                      ))}
+                      <option value="Not sure yet — help me choose" class="bg-cosmos-950 text-white">
+                        Not sure yet — help me choose
                       </option>
-                    ))}
-                  </select>
+                    </select>
+                    <svg
+                      class="pointer-events-none absolute top-1/2 right-3.5 h-4 w-4 -translate-y-1/2 text-electric-cyan"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      aria-hidden="true"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </div>
                 </div>
               </div>
 
               <div>
-                <label for="complete-address" class="block text-sm font-medium text-ink">
-                  Complete Address / Landmark <span class="text-amber-600" aria-hidden="true">*</span>
+                <label for="complete-address" class="block text-sm font-semibold text-slate-200">
+                  Complete Address / Landmark <span class="text-electric-pink" aria-hidden="true">*</span>
                 </label>
                 <textarea
                   id="complete-address"
                   name="address"
                   rows="3"
                   required
-                  placeholder="House number, street, sitio/purok, and nearest landmark for faster fiber line verification"
-                  class="mt-1.5 block w-full rounded-xl border border-border bg-surface p-3.5 text-sm text-ink placeholder:text-ink-subtle/70 transition-colors focus:border-brand-600 focus:ring-2 focus:ring-brand-100 focus:outline-none"
+                  placeholder="House number, street, sitio/purok, and nearest landmark for quick fiber line verification"
+                  class="mt-1.5 block w-full rounded-xl border border-white/15 bg-cosmos-950/80 p-4 text-sm text-white placeholder:text-slate-500 transition-colors focus:border-electric-cyan focus:ring-2 focus:ring-electric-cyan/25 focus:outline-none"
                 ></textarea>
-                <p class="mt-1 hidden text-xs text-red-600" data-error-for="complete-address">
+                <p class="mt-1 hidden text-xs text-rose-400" data-error-for="complete-address">
                   Please include your street, sitio/purok, or nearest landmark.
                 </p>
               </div>
 
               <div class="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center sm:justify-between">
-                <p class="text-xs text-ink-subtle">
-                  No payment required today. Checking availability is 100% free.
+                <p class="text-xs text-slate-400">
+                  Zero payment required today. Availability check is 100% free.
                 </p>
                 <button
                   type="submit"
-                  class="inline-flex h-12 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-900 px-7 text-sm font-semibold text-white shadow-sm transition-all duration-150 hover:bg-brand-800 active:scale-[0.99]"
+                  data-magnetic
+                  class="btn-electric-magenta inline-flex h-13 shrink-0 cursor-pointer items-center justify-center gap-2.5 rounded-full px-8 font-display text-sm font-extrabold tracking-wider text-white uppercase"
                 >
                   <span>Check Availability</span>
-                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M5 12h14" />
-                    <path d="m12 5 7 7-7 7" />
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m9 18 6-6-6-6" />
                   </svg>
                 </button>
               </div>
             </form>
           </div>
 
-          <!-- Instant Confirmation & Quick Dispatch State -->
-          <div id="availability-success" class="hidden" aria-live="polite">
+          <!-- Instant Dispatch Confirmation State -->
+          <div id="availability-success" class="relative z-10 hidden" aria-live="polite">
             <div class="flex items-start gap-4">
-              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700" aria-hidden="true">
-                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-400/20 text-emerald-300 ring-1 ring-emerald-400/40" aria-hidden="true">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M20 6 9 17l-5-5" />
                 </svg>
               </span>
               <div>
-                <h3 class="font-display text-xl font-bold text-ink">
-                  Your fiber request is ready to send!
+                <h3 class="font-display text-2xl font-black text-white">
+                  Your fiber request is ready!
                 </h3>
-                <p class="mt-1 text-sm text-ink-muted">
-                  Send your pre-filled coverage check directly to the EKCOMZ Tuburan team via Messenger or SMS for the fastest response.
+                <p class="mt-1 text-sm text-slate-300">
+                  Dispatch your pre-filled inquiry directly to our Tuburan team on Messenger or SMS for instant scheduling.
                 </p>
               </div>
             </div>
 
             <pre
               id="inquiry-summary"
-              class="mt-6 overflow-x-auto rounded-2xl border border-border bg-surface-subtle p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-ink"
+              class="mt-6 overflow-x-auto rounded-2xl border border-electric-cyan/25 bg-cosmos-950/90 p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-sky-100"
             ></pre>
 
             <div class="mt-6 flex flex-wrap gap-3">
@@ -237,21 +330,21 @@ import { PLANS, SITE } from '../data/site';
                 href={SITE.facebook.messengerUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full bg-brand-900 px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-800"
+                class="btn-electric-magenta inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-6 font-display text-xs font-extrabold tracking-wider text-white uppercase"
               >
-                <span>Open Facebook Messenger</span>
+                Open Facebook Messenger
               </a>
               <a
                 id="send-sms-btn"
                 href={SITE.phones[0].sms}
-                class="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-border bg-surface px-5 text-sm font-semibold text-ink transition-colors hover:bg-surface-subtle"
+                class="btn-cyber-glass inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-5 font-display text-xs font-bold tracking-wider text-white uppercase"
               >
-                <span>Send via SMS</span>
+                Send via SMS
               </a>
               <button
                 id="copy-summary-btn"
                 type="button"
-                class="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-border bg-surface px-5 text-sm font-semibold text-ink-muted transition-colors hover:bg-surface-subtle hover:text-ink"
+                class="inline-flex h-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.05] px-5 font-mono text-xs font-semibold text-slate-200 transition-colors hover:border-electric-cyan hover:text-white"
               >
                 Copy Details
               </button>
@@ -260,7 +353,7 @@ import { PLANS, SITE } from '../data/site';
             <button
               id="reset-form-btn"
               type="button"
-              class="mt-5 inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-brand-700 hover:text-brand-900"
+              class="mt-5 inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs font-semibold text-electric-cyan hover:text-white"
             >
               ← Edit or submit another address
             </button>
@@ -270,98 +363,3 @@ import { PLANS, SITE } from '../data/site';
     </div>
   </div>
 </section>
-
-<script>
-  const form = document.getElementById('availability-form') as HTMLFormElement | null;
-  const formContainer = document.getElementById('availability-form-container');
-  const successBox = document.getElementById('availability-success');
-  const summaryPre = document.getElementById('inquiry-summary');
-  const smsBtn = document.getElementById('send-sms-btn') as HTMLAnchorElement | null;
-  const copyBtn = document.getElementById('copy-summary-btn') as HTMLButtonElement | null;
-  const resetBtn = document.getElementById('reset-form-btn');
-
-  let latestSummary = '';
-
-  const showFieldError = (id: string, show: boolean) => {
-    const input = document.getElementById(id);
-    const err = document.querySelector(`[data-error-for="${id}"]`);
-    if (input) {
-      input.classList.toggle('border-red-500', show);
-      input.setAttribute('aria-invalid', String(show));
-    }
-    if (err) {
-      err.classList.toggle('hidden', !show);
-    }
-  };
-
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const nameInput = document.getElementById('full-name') as HTMLInputElement;
-    const mobileInput = document.getElementById('mobile-number') as HTMLInputElement;
-    const barangayInput = document.getElementById('barangay') as HTMLInputElement;
-    const addressInput = document.getElementById('complete-address') as HTMLTextAreaElement;
-    const planInput = document.getElementById('preferred-plan') as HTMLSelectElement;
-
-    const nameVal = nameInput.value.trim();
-    const mobileVal = mobileInput.value.trim();
-    const barangayVal = barangayInput.value.trim();
-    const addressVal = addressInput.value.trim();
-    const planVal = planInput.value;
-
-    let valid = true;
-    showFieldError('full-name', !nameVal);
-    if (!nameVal) valid = false;
-
-    const cleanDigits = mobileVal.replace(/\D/g, '');
-    const mobileOk = cleanDigits.length >= 10;
-    showFieldError('mobile-number', !mobileOk);
-    if (!mobileOk) valid = false;
-
-    showFieldError('barangay', !barangayVal);
-    if (!barangayVal) valid = false;
-
-    showFieldError('complete-address', !addressVal);
-    if (!addressVal) valid = false;
-
-    if (!valid) {
-      const firstInvalid = form.querySelector<HTMLElement>('[aria-invalid="true"]');
-      firstInvalid?.focus();
-      return;
-    }
-
-    latestSummary = [
-      'Hi EKCOMZ! I would like to check Express Home Fiber availability:',
-      `• Name: ${nameVal}`,
-      `• Mobile: ${mobileVal}`,
-      `• Barangay / Area: ${barangayVal}`,
-      `• Address / Landmark: ${addressVal}`,
-      `• Preferred Plan: ${planVal}`,
-    ].join('\n');
-
-    if (summaryPre) summaryPre.textContent = latestSummary;
-    if (smsBtn) smsBtn.href = `sms:+639662482651?body=${encodeURIComponent(latestSummary)}`;
-
-    // Copy automatically on Messenger click so user can paste cleanly
-    formContainer?.classList.add('hidden');
-    successBox?.classList.remove('hidden');
-  });
-
-  copyBtn?.addEventListener('click', async () => {
-    if (!latestSummary || !copyBtn) return;
-    try {
-      await navigator.clipboard.writeText(latestSummary);
-      const original = copyBtn.textContent;
-      copyBtn.textContent = 'Copied!';
-      setTimeout(() => {
-        copyBtn.textContent = original;
-      }, 2000);
-    } catch {
-      // Clipboard API fallback ignored gracefully
-    }
-  });
-
-  resetBtn?.addEventListener('click', () => {
-    successBox?.classList.add('hidden');
-    formContainer?.classList.remove('hidden');
-  });
-</script>

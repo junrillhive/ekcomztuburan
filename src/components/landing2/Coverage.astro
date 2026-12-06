@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import home from '../../assets/hero-fiber-home.jpg';
+import { SITE } from '../../data/site';
+import { L2_PLANS, DEFAULT_INDEX, peso } from '../../data/landing2';
+---
+
+<section id="availability" class="bg-white py-20 sm:py-28">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <h2 class="l2-h2 l2-reveal">Is fiber available at your address?</h2>
+      <p class="mt-5 max-w-[34rem] text-lg leading-relaxed text-slate2">
+        Send us your barangay and address. Our team in {SITE.location} checks coverage and replies with your installation schedule.
+      </p>
+      <Image
+        src={home}
+        alt="A bright home office with a fiber modem beside the sofa"
+        widths={[500, 800]}
+        sizes="(min-width: 1024px) 40vw, 100vw"
+        class="mt-10 aspect-[16/10] w-full rounded-[1.75rem] object-cover"
+      />
+      <div class="mt-8 grid gap-4 sm:grid-cols-2">
+        {SITE.phones.map((ph) => (
+          <a href={ph.href} class="rounded-2xl bg-mist px-5 py-4 hover:bg-line/60">
+            <span class="block text-sm text-slate2">Call or text</span>
+            <span class="text-lg font-bold">{ph.display}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 lg:pl-8">
+      <form id="l2-form" novalidate class="rounded-[2rem] bg-mist p-6 sm:p-10">
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label for="f-name" class="mb-2 block font-semibold">Full name</label>
+            <input id="f-name" name="name" class="l2-input" autocomplete="name" required />
+            <p class="mt-1.5 hidden text-sm text-[#B91C1C]" data-error-for="f-name">Enter your full name.</p>
+          </div>
+          <div>
+            <label for="f-mobile" class="mb-2 block font-semibold">Mobile number</label>
+            <input id="f-mobile" name="mobile" class="l2-input" inputmode="tel" autocomplete="tel" placeholder="09XX XXX XXXX" required />
+            <p class="mt-1.5 hidden text-sm text-[#B91C1C]" data-error-for="f-mobile">Enter an 11-digit mobile number starting with 09.</p>
+          </div>
+          <div>
+            <label for="f-barangay" class="mb-2 block font-semibold">Barangay</label>
+            <input id="f-barangay" name="barangay" class="l2-input" required />
+            <p class="mt-1.5 hidden text-sm text-[#B91C1C]" data-error-for="f-barangay">Enter your barangay.</p>
+          </div>
+          <div>
+            <label for="l2-plan" class="mb-2 block font-semibold">Plan</label>
+            <select id="l2-plan" name="plan" class="l2-input">
+              {L2_PLANS.map((p, i) => (
+                <option value={p.id} selected={i === DEFAULT_INDEX}>
+                  {p.name}, {p.speed} Mbps, {peso(p.price)}/mo
+                </option>
+              ))}
+              <option value="unsure">Not sure yet, help me choose</option>
+            </select>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="f-address" class="mb-2 block font-semibold">Street, sitio or landmark</label>
+            <input id="f-address" name="address" class="l2-input" autocomplete="street-address" required />
+            <p class="mt-1.5 hidden text-sm text-[#B91C1C]" data-error-for="f-address">Add your street, sitio or a nearby landmark.</p>
+          </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <button type="submit" class="l2-btn l2-btn-night">Prepare my request</button>
+          <p class="text-slate2">You choose how to send it next: SMS or Messenger.</p>
+        </div>
+        <p id="l2-form-status" class="mt-4 text-[#B91C1C] empty:hidden" role="alert"></p>
+
+        <div id="l2-form-done" hidden class="mt-8 rounded-[1.5rem] bg-white p-6 sm:p-7" tabindex="-1">
+          <p class="text-xl font-bold [font-stretch:112%]">Your request is ready. Send it to our team:</p>
+          <pre id="l2-summary" class="mt-4 rounded-xl bg-mist p-4 [font-family:inherit] text-[0.95rem] leading-relaxed whitespace-pre-wrap text-night"></pre>
+          <div class="mt-5 flex flex-wrap gap-3">
+            <a id="l2-send-sms" href="#" class="l2-btn l2-btn-night">Send by SMS</a>
+            <a id="l2-send-fb" href={SITE.facebook.messengerUrl} target="_blank" rel="noopener noreferrer" class="l2-btn bg-express text-white hover:bg-[#1E40AF]">Open Messenger</a>
+            <button id="l2-copy" type="button" class="l2-btn ring-2 ring-night/20 ring-inset hover:ring-night/50">Copy details</button>
+          </div>
+          <p class="mt-4 text-sm text-slate2">
+            On a computer? Copy the details, then paste them into Messenger. You can also call {SITE.phones[0].display} or {SITE.phones[1].display}.
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>

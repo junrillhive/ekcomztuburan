@@ -1,46 +1,61 @@
 ---
-import { TESTIMONIALS, SITE } from '../data/site';
+import { SITE, TESTIMONIALS } from '../data/site';
 ---
 
-<section aria-labelledby="testimonials-heading" class="border-b border-border bg-surface py-20 sm:py-24">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+<section aria-labelledby="testimonials-heading" class="relative overflow-hidden border-t border-white/10 bg-cosmos-900 py-20 sm:py-24">
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
     <div class="mx-auto max-w-2xl text-center">
-      <p class="font-mono text-xs font-semibold tracking-widest text-brand-700 uppercase">
-        Community Feedback
+      <p class="scroll-reveal inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.2em] text-electric-gold uppercase">
+        <span class="h-1.5 w-1.5 rounded-full bg-electric-gold shadow-[0_0_8px_#FACC15]"></span>
+        What Our Subscribers Say
       </p>
-      <h2 id="testimonials-heading" class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-        Trusted by homes and businesses across {SITE.location}.
+      <h2 id="testimonials-heading" class="scroll-reveal mt-3 font-display text-4xl font-black tracking-tight text-white uppercase sm:text-5xl">
+        Loved across <span class="text-fiber-cyan">{SITE.location}.</span>
       </h2>
     </div>
 
-    <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+    <div class="perspective-stage mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
       {TESTIMONIALS.map((t) => (
-        <figure class="reveal flex flex-col justify-between rounded-2xl border border-border bg-surface-subtle/50 p-7">
-          <div>
-            <!-- 5-star SVG rating -->
-            <div class="flex items-center gap-1 text-amber-500" aria-label="5 out of 5 stars">
-              {Array.from({ length: 5 }).map(() => (
-                <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-                </svg>
-              ))}
+        <figure
+          data-tilt-card
+          data-spotlight-tile
+          style={`--card-spot: ${t.accent}2E; --card-border-hover: ${t.accent}; --card-glow: ${t.accent}33;`}
+          class="testimonial-card holo-card flex flex-col justify-between rounded-3xl p-7"
+        >
+          <div class="relative z-10">
+            <div class="flex items-center justify-between gap-2">
+              <!-- 5 Radiant Gold SVG Stars -->
+              <div class="flex items-center gap-1 text-electric-gold" aria-label="5 out of 5 stars">
+                {Array.from({ length: 5 }).map(() => (
+                  <svg class="h-4 w-4 fill-current drop-shadow-[0_0_8px_rgba(250,204,21,0.55)]" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
+                  </svg>
+                ))}
+              </div>
+              <span
+                class="rounded-full px-2.5 py-0.5 font-mono text-[10px] font-bold"
+                style={`background: ${t.accent}20; color: ${t.accent};`}
+              >
+                {t.planTag}
+              </span>
             </div>
 
-            <blockquote class="mt-5 font-display text-lg leading-snug font-medium text-ink">
+            <blockquote class="mt-5 font-display text-xl leading-snug font-bold text-white">
               “{t.quote}”
             </blockquote>
           </div>
 
-          <figcaption class="mt-6 flex items-center gap-3.5 border-t border-border/80 pt-5">
+          <figcaption class="relative z-10 mt-7 flex items-center gap-3.5 border-t border-white/10 pt-5">
             <span
-              class="flex h-10 w-10 items-center justify-center rounded-full bg-brand-900 font-mono text-xs font-semibold text-white"
+              class="flex h-11 w-11 items-center justify-center rounded-full font-mono text-xs font-black text-cosmos-950"
+              style={`background: ${t.accent}; box-shadow: 0 0 18px ${t.accent}66;`}
               aria-hidden="true"
             >
               {t.initials}
             </span>
             <div>
-              <p class="text-sm font-semibold text-ink">{t.name}</p>
-              <p class="text-xs text-ink-subtle">{t.role}</p>
+              <p class="text-sm font-bold text-white">{t.name}</p>
+              <p class="font-mono text-xs text-slate-400">{t.role}</p>
             </div>
           </figcaption>
         </figure>

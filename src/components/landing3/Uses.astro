@@ -1,0 +1,189 @@
+﻿---
+import { Image } from 'astro:assets';
+import family from '../../assets/hero-family-fiber.jpg';
+import home from '../../assets/hero-fiber-home.jpg';
+import { USE_CASES } from '../../data/site';
+import { L2_PLANS, USE_PICKS, planIndex, peso } from '../../data/landing3';
+---
+
+<section id="uses" class="relative overflow-hidden bg-[#071338] text-white">
+  <div class="l2-hs-pin flex min-h-[100svh] flex-col justify-center py-20 sm:py-24">
+    <div class="mx-auto w-full max-w-7xl px-5 sm:px-8">
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <h2 class="l2-h2 l2-reveal max-w-[20ch]">Not sure which speed? Start with what you do online.</h2>
+          <!-- Clickable quick-jump tabs for all 4 lifestyles -->
+          <div class="mt-5 flex flex-wrap gap-2" role="tablist" aria-label="Jump to lifestyle">
+            {USE_CASES.map((u, idx) => (
+              <button
+                type="button"
+                class="l2-use-tab"
+                data-use-tab={idx}
+                aria-current={idx === 0 ? 'true' : undefined}
+              >
+                0{idx + 1} · {u.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 text-sm text-white/75">
+          <span class="hidden md:inline">Scroll or pick a tab</span>
+          <span class="md:hidden">Swipe sideways</span>
+          <span class="relative block h-1.5 w-36 overflow-hidden rounded-full bg-white/15">
+            <span id="l2-hs-progress" class="absolute inset-y-0 left-0 w-full origin-left scale-x-[.25] rounded-full bg-gradient-to-r from-sun to-signal"></span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div id="l2-hs-track" class="l2-hs-track mt-8 flex gap-6 px-5 sm:px-8 md:px-[max(2rem,calc((100vw-80rem)/2+2rem))]">
+      {USE_CASES.map((u, i) => {
+        const pickIdx = planIndex(USE_PICKS[u.id]);
+        const pick = L2_PLANS[pickIdx >= 0 ? pickIdx : 0];
+        return (
+          <article class="l2-hs-panel relative grid shrink-0 overflow-hidden rounded-[2rem] border border-white/15 bg-gradient-to-br from-[#0B1D52] to-[#061030] shadow-[0_28px_70px_-24px_rgba(0,0,0,.75)] md:grid-cols-12">
+            <!-- Left: Crisp High-Contrast Copy Column (zero muddy text over busy photos) -->
+            <div class="flex flex-col justify-between p-6 sm:p-9 md:col-span-6 lg:p-10">
+              <div>
+                <p class="text-sm font-bold tracking-wide text-sun uppercase">
+                  0{i + 1} of 0{USE_CASES.length} · {u.label}
+                </p>
+                <h3 class="mt-3 text-[clamp(1.6rem,1.1rem+1.6vw,2.35rem)] leading-tight font-extrabold [font-stretch:115%]">
+                  {u.title}
+                </h3>
+                <p class="mt-3.5 text-base leading-relaxed text-white/80">
+                  {u.description}
+                </p>
+                <ul class="l2-checks mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/90 sm:text-base">
+                  {u.highlights.map((h) => <li>{h}</li>)}
+                </ul>
+              </div>
+
+              <div class="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-5">
+                <div>
+                  <span class="block text-xs font-semibold text-white/60 uppercase">Recommended Plan</span>
+                  <span class="text-lg font-extrabold text-white">
+                    {pick.name} · {pick.speed} Mbps <span class="text-sun">{peso(pick.price)}/mo</span>
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  class="l2-btn !min-h-11 !px-5 text-sm"
+                  style={`background:${pick.bg};color:${pick.on}`}
+                  data-select={pickIdx}
+                  data-scroll="#plans"
+                >
+                  See {pick.name}
+                </button>
+              </div>
+            </div>
+
+            <!-- Right: 4 Completely Distinct Visual Scenes (zero repeated crops & zero covered faces!) -->
+            <div class="relative flex flex-col justify-center border-t border-white/10 bg-[#050D2B]/65 p-5 sm:p-7 md:col-span-6 md:border-t-0 md:border-l">
+              {u.id === 'gaming' && (
+                <div class="space-y-4">
+                  <div class="flex items-center justify-between text-xs font-bold tracking-wider uppercase">
+                    <span class="text-[#38BDF8]">● Low-Latency Fiber Routing</span>
+                    <span class="rounded-full bg-emerald-400/15 px-2.5 py-0.5 text-emerald-300">0% Packet Loss</span>
+                  </div>
+                  <div class="rounded-2xl border border-white/12 bg-night/90 p-5">
+                    <div class="flex items-baseline justify-between">
+                      <div>
+                        <span class="text-xs text-white/60 uppercase">Typical Fiber Ping</span>
+                        <p class="l2-speed mt-1 text-5xl text-white">11 <span class="text-lg not-italic text-sun">ms</span></p>
+                      </div>
+                      <div class="text-right">
+                        <span class="text-xs text-white/60 uppercase">Jitter</span>
+                        <p class="text-xl font-extrabold text-emerald-400">±1 ms</p>
+                      </div>
+                    </div>
+                    <svg class="mt-3 h-16 w-full overflow-visible" viewBox="0 0 360 64" fill="none" aria-hidden="true">
+                      <path d="M0 44 Q35 40, 70 42 T140 38 T210 41 T280 36 T360 39" stroke="#38BDF8" stroke-width="3" stroke-linecap="round" />
+                      <circle cx="280" cy="36" r="5" fill="#FFC21A" />
+                    </svg>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2.5 text-center">
+                    <div class="rounded-xl bg-white/[0.06] p-3">
+                      <span class="block text-[11px] text-white/60">Speed</span>
+                      <span class="font-extrabold text-white">200 Mbps</span>
+                    </div>
+                    <div class="rounded-xl bg-white/[0.06] p-3">
+                      <span class="block text-[11px] text-white/60">Stream</span>
+                      <span class="font-extrabold text-sun">4K Live</span>
+                    </div>
+                    <div class="rounded-xl bg-white/[0.06] p-3">
+                      <span class="block text-[11px] text-white/60">Caps</span>
+                      <span class="font-extrabold text-emerald-400">Zero</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {u.id === 'wfh' && (
+                <div class="overflow-hidden rounded-2xl border border-white/15 bg-night">
+                  <Image
+                    src={home}
+                    alt="Bright modern home workspace connected to Express Home Fiber"
+                    widths={[500, 800]}
+                    sizes="(min-width: 768px) 38vw, 90vw"
+                    class="aspect-[16/10] w-full object-cover"
+                  />
+                  <div class="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+                    <span class="font-bold text-white">Smooth HD Meetings &amp; Cloud Sync</span>
+                    <span class="shrink-0 rounded-full px-3 py-0.5 text-xs font-extrabold" style={`background:${pick.bg};color:${pick.on}`}>
+                      {pick.speed} Mbps
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {u.id === 'students' && (
+                <div class="overflow-hidden rounded-2xl border border-white/15 bg-night">
+                  <Image
+                    src={family}
+                    alt="Filipino family enjoying online classes, tablets, and home fiber together"
+                    widths={[500, 800]}
+                    sizes="(min-width: 768px) 38vw, 90vw"
+                    class="aspect-[16/10] w-full object-cover object-top"
+                  />
+                  <div class="flex items-center justify-between gap-3 px-4 py-3 text-sm">
+                    <span class="font-bold text-white">Uninterrupted Classes &amp; Homework</span>
+                    <span class="shrink-0 rounded-full px-3 py-0.5 text-xs font-extrabold" style={`background:${pick.bg};color:${pick.on}`}>
+                      {pick.speed} Mbps
+                    </span>
+                  </div>
+                </div>
+              )}
+
+              {u.id === 'business' && (
+                <div class="space-y-3.5">
+                  <div class="flex items-center justify-between text-xs font-bold tracking-wider uppercase">
+                    <span class="text-sun">● Business Operations Stack</span>
+                    <span class="rounded-full bg-sun/15 px-2.5 py-0.5 text-sun">30+ Devices</span>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3">
+                    {[
+                      { title: 'Cloud POS', desc: 'Fast checkout & receipts', tag: 'ONLINE' },
+                      { title: 'HD CCTV', desc: '24/7 live camera feeds', tag: 'LIVE' },
+                      { title: 'Team Wi-Fi', desc: 'High multi-device load', tag: '150–300 Mbps' },
+                      { title: 'Local Support', desc: 'Tuburan technical crew', tag: 'DIRECT' },
+                    ].map((card) => (
+                      <div class="rounded-xl border border-white/12 bg-night/90 p-3.5">
+                        <span class="inline-block rounded bg-white/10 px-2 py-0.5 text-[10px] font-extrabold text-sun">
+                          {card.tag}
+                        </span>
+                        <p class="mt-2 font-extrabold text-white">{card.title}</p>
+                        <p class="mt-0.5 text-xs text-white/65">{card.desc}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </div>
+</section>

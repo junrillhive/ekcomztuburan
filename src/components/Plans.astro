@@ -1,215 +1,418 @@
 ---
-import { PLANS, PLAN_INCLUSIONS } from '../data/site';
+import { DEFAULT_PLAN_INDEX, PLANS, PLAN_INCLUSIONS } from '../data/site';
+
+const initialPlan = PLANS[DEFAULT_PLAN_INDEX];
 ---
 
-<section id="plans" class="border-b border-border bg-surface-subtle py-20 sm:py-24 lg:py-28">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <!-- Section Header + Tier Filter -->
-    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+<section
+  id="plans"
+  data-active-plan-root
+  style={`--active-tier: ${initialPlan.accent}; --active-glow: ${initialPlan.glow};`}
+  class="relative overflow-hidden border-t border-white/10 bg-cosmos-950 py-20 sm:py-28"
+>
+  <!-- Dynamic Tier-Reactive Atmospheric Aurora -->
+  <div
+    id="plans-aura"
+    class="pointer-events-none absolute top-1/3 left-1/2 h-[38rem] w-[58rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-45 blur-[130px] transition-colors duration-700"
+    style={`background: radial-gradient(circle, ${initialPlan.accent}, transparent 68%);`}
+    aria-hidden="true"
+  ></div>
+  <div
+    class="bg-fiber-grid pointer-events-none absolute inset-0 opacity-65 [mask-image:radial-gradient(ellipse_75%_65%_at_50%_40%,#000_25%,transparent_100%)]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <!-- Section Heading + View Switcher -->
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
       <div class="max-w-2xl">
-        <p class="font-mono text-xs font-semibold tracking-widest text-brand-700 uppercase">
-          Transparent Monthly Plans
+        <p class="scroll-reveal inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.2em] text-electric-cyan uppercase">
+          <span class="h-1.5 w-1.5 rounded-full bg-electric-cyan shadow-[0_0_8px_#00D4FF]"></span>
+          8 Unlimited Fiber Tiers · ₱499 – ₱2,499/mo
         </p>
-        <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-          Choose your perfect fiber speed.
+        <h2 class="scroll-reveal mt-3 font-display text-4xl leading-[1.02] font-black tracking-tight text-white uppercase sm:text-5xl">
+          Choose your <span class="text-fiber-gold">perfect speed.</span>
         </h2>
-        <p class="mt-3 text-base text-ink-muted">
-          Eight straightforward speed tiers for every budget—from light daily browsing to power households and local businesses. Same fast, reliable fiber connection.
+        <p class="scroll-reveal mt-3 text-base text-slate-300/90 sm:text-lg">
+          Drag, click, or scrub the 3D holographic deck—or switch to the full 8-plan grid to compare every tier side by side.
         </p>
       </div>
 
-      <!-- Segmented Tier Filter -->
+      <!-- Mode Switcher: 3D Holographic Deck vs All 8 Grid -->
       <div
+        class="scroll-reveal inline-flex self-start rounded-full border border-white/15 bg-cosmos-900/80 p-1.5 backdrop-blur-xl"
         role="tablist"
-        aria-label="Filter fiber plans by category"
-        class="inline-flex self-start rounded-full border border-border bg-surface p-1 shadow-2xs"
+        aria-label="Choose plans display view"
       >
         <button
           type="button"
           role="tab"
           aria-selected="true"
-          data-plan-filter="all"
-          class="plan-filter-btn cursor-pointer rounded-full bg-brand-900 px-4 py-2 text-xs font-semibold text-white transition-colors duration-150 sm:text-sm"
+          data-plans-view-btn="deck"
+          class="cursor-pointer rounded-full bg-gradient-to-r from-electric-blue to-electric-magenta px-4 py-2 font-mono text-xs font-bold tracking-wider text-white uppercase shadow-[0_0_20px_rgba(236,34,184,0.45)] transition-all"
         >
-          All Plans (8)
+          3D Stage
         </button>
         <button
           type="button"
           role="tab"
           aria-selected="false"
-          data-plan-filter="home"
-          class="plan-filter-btn cursor-pointer rounded-full px-4 py-2 text-xs font-semibold text-ink-muted transition-colors duration-150 hover:text-ink sm:text-sm"
+          data-plans-view-btn="grid"
+          class="cursor-pointer rounded-full px-4 py-2 font-mono text-xs font-bold tracking-wider text-slate-300 uppercase transition-all hover:text-white"
         >
-          Everyday Home
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected="false"
-          data-plan-filter="power"
-          class="plan-filter-btn cursor-pointer rounded-full px-4 py-2 text-xs font-semibold text-ink-muted transition-colors duration-150 hover:text-ink sm:text-sm"
-        >
-          Power &amp; Business
+          Compare All 8
         </button>
       </div>
     </div>
 
-    <!-- Plans Grid -->
-    <div
-      id="plans-grid"
-      class="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
-    >
-      {PLANS.map((plan) => (
-        <article
-          data-plan-card
-          data-tier={plan.tier}
-          class:list={[
-            'reveal relative flex flex-col justify-between rounded-2xl border bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md',
-            plan.popular
-              ? 'border-brand-700 ring-1 ring-brand-700/20 shadow-sm'
-              : 'border-border hover:border-slate-300',
-          ]}
-        >
-          {plan.popular && (
-            <span class="absolute -top-3 left-6 inline-flex items-center gap-1.5 rounded-full bg-amber-600 px-3 py-1 font-mono text-[11px] font-semibold tracking-wide text-white uppercase shadow-xs">
-              Most Popular
-            </span>
-          )}
+    <!-- ===================================================================
+         VIEW 1: 3D HOLOGRAPHIC PRISM COVERFLOW + SPEED DIAL
+         =================================================================== -->
+    <div id="plans-view-deck" class="mt-10">
+      <div
+        id="prism-coverflow"
+        class="prism-stage relative mx-auto h-[510px] w-full max-w-6xl select-none sm:h-[530px]"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="Express Home Fiber plans 3D carousel. Use Left and Right arrow keys to switch plans."
+        tabindex="0"
+      >
+        {PLANS.map((plan, idx) => (
+          <article
+            class="prism-card"
+            data-prism-card={idx}
+            data-active={idx === DEFAULT_PLAN_INDEX ? 'true' : 'false'}
+            style={`--tier-accent: ${plan.accent}; --tier-glow: ${plan.glow};`}
+            aria-roledescription="slide"
+            aria-label={`${idx + 1} of ${PLANS.length}: ${plan.name} ${plan.speed} Mbps`}
+          >
+            <div class="prism-face p-6 sm:p-7">
+              <!-- Top Glowing Accent Bar -->
+              <div
+                class="absolute top-0 right-0 left-0 h-1.5"
+                style={`background: ${plan.gradient};`}
+                aria-hidden="true"
+              ></div>
 
-          <div>
-            <!-- Plan Header -->
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-mono text-xs font-semibold tracking-wider text-ink-subtle uppercase">
-                {plan.name}
-              </span>
-              <span
-                class:list={[
-                  'rounded-full px-2.5 py-0.5 font-mono text-[11px] font-medium',
-                  plan.popular
-                    ? 'bg-brand-50 text-brand-800'
-                    : 'bg-surface-muted text-ink-muted',
-                ]}
-              >
-                Unlimited
-              </span>
-            </div>
-
-            <!-- Speed Display -->
-            <div class="mt-4 flex items-baseline gap-1.5">
-              <span class="font-display text-4xl font-bold tracking-tight text-ink tabular-nums">
-                {plan.speed}
-              </span>
-              <span class="font-display text-lg font-semibold text-brand-700">Mbps</span>
-            </div>
-
-            <p class="mt-1.5 text-sm text-ink-muted">{plan.tagline}</p>
-
-            <!-- Price -->
-            <div class="mt-5 flex items-baseline gap-1 border-y border-border/80 py-4">
-              <span class="font-display text-2xl font-bold text-ink tabular-nums">
-                ₱{plan.price.toLocaleString('en-PH')}
-              </span>
-              <span class="text-sm text-ink-subtle">/month</span>
-            </div>
-
-            <!-- Feature Checklist -->
-            <ul class="mt-5 space-y-2.5">
-              {plan.features.map((feat) => (
-                <li class="flex items-center gap-2.5 text-sm text-ink-muted">
-                  <svg
-                    class="h-4 w-4 shrink-0 text-brand-600"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.4"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M20 6 9 17l-5-5" />
+              <!-- Card Top Bar -->
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class="inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-[11px] font-bold tracking-wider text-white uppercase"
+                  style={`background: ${plan.gradient}; box-shadow: 0 4px 16px ${plan.glow};`}
+                >
+                  <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true">
+                    <path d="M5 12.55a11 11 0 0 1 14.08 0" />
+                    <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
+                    <circle cx="12" cy="19.5" r="1.2" fill="currentColor" stroke="none" />
                   </svg>
-                  <span>{feat}</span>
-                </li>
+                  {plan.name}
+                </span>
+
+                {plan.popular ? (
+                  <span class="inline-flex items-center gap-1 rounded-full bg-electric-gold px-2.5 py-1 font-mono text-[10px] font-black tracking-wider text-cosmos-950 uppercase shadow-[0_0_16px_rgba(250,204,21,0.5)]">
+                    ★ Most Popular
+                  </span>
+                ) : (
+                  <span class="font-mono text-[11px] font-medium text-slate-300/80">
+                    {plan.devices}
+                  </span>
+                )}
+              </div>
+
+              <!-- Heroic Speed Readout -->
+              <div class="mt-5 text-center">
+                <div class="inline-flex items-baseline justify-center gap-1.5">
+                  <span
+                    class="font-display text-7xl leading-none font-black tracking-tight text-white tabular-nums sm:text-[5.25rem]"
+                    style={`text-shadow: 0 0 36px ${plan.glow};`}
+                  >
+                    {plan.speed}
+                  </span>
+                  <span
+                    class="font-display text-2xl font-extrabold"
+                    style={`color: ${plan.accentLight};`}
+                  >
+                    Mbps
+                  </span>
+                </div>
+                <p class="mt-1.5 text-sm text-slate-300">{plan.tagline}</p>
+              </div>
+
+              <!-- Price Plate -->
+              <div class="mt-5 flex items-baseline justify-center gap-1.5 rounded-2xl border border-white/10 bg-cosmos-950/65 py-3.5">
+                <span class="font-display text-3xl font-black text-white tabular-nums">
+                  ₱{plan.price.toLocaleString('en-PH')}
+                </span>
+                <span class="font-mono text-xs font-medium text-slate-400">/month</span>
+                <span class="ml-2 rounded-full bg-white/[0.07] px-2 py-0.5 font-mono text-[10px] text-sky-200">
+                  ~₱{Math.round(plan.price / 30)}/day
+                </span>
+              </div>
+
+              <!-- Features -->
+              <ul class="mt-5 space-y-2.5">
+                {plan.features.map((feat) => (
+                  <li class="flex items-center gap-2.5 text-sm text-slate-200">
+                    <span
+                      class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full"
+                      style={`background: ${plan.glow}; color: #fff;`}
+                      aria-hidden="true"
+                    >
+                      <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 6 9 17l-5-5" />
+                      </svg>
+                    </span>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <!-- CTA Button -->
+              <a
+                href="#availability"
+                data-apply-plan={idx}
+                class="mt-6 inline-flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl font-display text-sm font-extrabold tracking-wider text-white uppercase transition-transform duration-200 hover:scale-[1.02] active:scale-[0.98]"
+                style={`background: ${plan.gradient}; box-shadow: 0 12px 26px -8px ${plan.glow};`}
+              >
+                <span>Apply for {plan.name}</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m9 18 6-6-6-6" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Carousel Controls + Interactive Speed Dial Slider -->
+      <div class="mx-auto mt-2 max-w-3xl">
+        <div class="flex items-center justify-center gap-4">
+          <button
+            type="button"
+            id="prism-prev"
+            aria-label="Previous fiber plan"
+            class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-cosmos-900/80 text-white backdrop-blur-md transition-all hover:border-electric-cyan hover:bg-electric-blue/20 hover:shadow-[0_0_20px_rgba(0,212,255,0.35)]"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+
+          <div class="flex flex-1 flex-col gap-2 px-2">
+            <label for="speed-scrub-slider" class="sr-only">Scrub through Express Home Fiber speed plans</label>
+            <input
+              id="speed-scrub-slider"
+              type="range"
+              min="0"
+              max={PLANS.length - 1}
+              step="1"
+              value={DEFAULT_PLAN_INDEX}
+              class="fiber-range"
+              aria-valuetext={`${initialPlan.name} ${initialPlan.speed} Mbps ₱${initialPlan.price} per month`}
+            />
+            <div class="grid grid-cols-8 text-center">
+              {PLANS.map((plan, idx) => (
+                <button
+                  type="button"
+                  data-select-plan-idx={idx}
+                  class:list={[
+                    'speed-tick cursor-pointer rounded-md py-1 font-mono text-[10px] font-bold transition-colors sm:text-xs',
+                    idx === DEFAULT_PLAN_INDEX ? 'text-white' : 'text-slate-400 hover:text-slate-200',
+                  ]}
+                >
+                  {plan.speed}
+                </button>
               ))}
-            </ul>
+            </div>
           </div>
 
-          <!-- Action -->
-          <div class="mt-6 pt-2">
+          <button
+            type="button"
+            id="prism-next"
+            aria-label="Next fiber plan"
+            class="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-cosmos-900/80 text-white backdrop-blur-md transition-all hover:border-electric-cyan hover:bg-electric-blue/20 hover:shadow-[0_0_20px_rgba(0,212,255,0.35)]"
+          >
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- LIVE INTERACTIVE SPEED & PERFORMANCE SIMULATOR PANEL -->
+      <div class="mx-auto mt-8 max-w-5xl rounded-3xl border border-white/12 bg-cosmos-900/75 p-5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)] backdrop-blur-xl sm:p-6">
+        <div class="flex flex-col gap-4 border-b border-white/10 pb-4 sm:flex-row sm:items-center sm:justify-between">
+          <div class="flex items-center gap-3">
+            <span
+              id="sim-dot"
+              class="h-3 w-3 rounded-full shadow-[0_0_14px_currentColor]"
+              style={`background: ${initialPlan.accent}; color: ${initialPlan.accent};`}
+              aria-hidden="true"
+            ></span>
+            <div>
+              <p class="font-mono text-[11px] font-bold tracking-wider text-sky-300 uppercase">
+                Live Speed Performance Simulator
+              </p>
+              <p class="font-display text-lg font-bold text-white">
+                <span data-sim="plan-name">{initialPlan.name}</span> · <span data-sim="plan-speed" class="tabular-nums">{initialPlan.speed}</span> Mbps
+                <span class="ml-1.5 font-mono text-sm font-semibold text-electric-gold" data-sim="plan-price">₱{initialPlan.price.toLocaleString('en-PH')}/mo</span>
+              </p>
+            </div>
+          </div>
+
+          <a
+            href="#availability"
+            id="sim-apply-btn"
+            data-apply-plan={DEFAULT_PLAN_INDEX}
+            class="btn-electric-magenta inline-flex h-10 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full px-5 font-display text-xs font-extrabold tracking-wider text-white uppercase"
+          >
+            <span>Lock In This Speed</span>
+            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </a>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
+          <!-- Metric 1: 4K Movie Download Time -->
+          <div class="rounded-2xl border border-white/10 bg-cosmos-950/60 p-4">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span>5 GB 4K Movie Download</span>
+              <span class="font-mono text-[10px] text-electric-cyan">FIBER BURST</span>
+            </div>
+            <p class="mt-2 font-display text-2xl font-black text-white tabular-nums" data-sim="movie-time">
+              ~3m 25s
+            </p>
+            <div class="mt-3 h-2 overflow-hidden rounded-full bg-white/10">
+              <div
+                data-sim-bar="speed"
+                class="h-full rounded-full bg-gradient-to-r from-electric-cyan via-electric-blue to-electric-magenta transition-all duration-500"
+                style="width: 68%;"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Metric 2: Connected Devices -->
+          <div class="rounded-2xl border border-white/10 bg-cosmos-950/60 p-4">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span>Smooth Multi-Device Load</span>
+              <span class="font-mono text-[10px] text-electric-gold">WI-FI READY</span>
+            </div>
+            <p class="mt-2 font-display text-2xl font-black text-white" data-sim="devices">
+              {initialPlan.devices}
+            </p>
+            <div class="mt-3 h-2 overflow-hidden rounded-full bg-white/10">
+              <div
+                data-sim-bar="devices"
+                class="h-full rounded-full bg-gradient-to-r from-electric-gold to-electric-amber transition-all duration-500"
+                style="width: 75%;"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Metric 3: Real-World Readiness -->
+          <div class="rounded-2xl border border-white/10 bg-cosmos-950/60 p-4">
+            <div class="flex items-center justify-between text-xs text-slate-400">
+              <span>Ideal For Right Now</span>
+              <span class="font-mono text-[10px] text-emerald-400">UNLIMITED</span>
+            </div>
+            <p class="mt-2 font-display text-lg leading-snug font-bold text-white" data-sim="ideal">
+              4K Streaming · Competitive Gaming · Creators
+            </p>
+            <p class="mt-1.5 font-mono text-xs text-sky-300" data-sim="daily-cost">
+              Only ~₱67/day · Zero Lock-In
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================
+         VIEW 2: ALL-8 HOLOGRAPHIC BENTO COMPARISON GRID
+         =================================================================== -->
+    <div id="plans-view-grid" class="mt-10 hidden">
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {PLANS.map((plan, idx) => (
+          <article
+            data-tilt-card
+            data-spotlight-tile
+            style={`--card-spot: ${plan.glow}; --card-border-hover: ${plan.accent}; --card-glow: ${plan.glow};`}
+            class:list={[
+              'holo-card relative flex flex-col justify-between rounded-3xl p-6',
+              plan.popular && 'ring-2 ring-electric-magenta/75',
+            ]}
+          >
+            <div
+              class="absolute top-0 right-0 left-0 h-1.5"
+              style={`background: ${plan.gradient};`}
+              aria-hidden="true"
+            ></div>
+
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class="rounded-full px-3 py-0.5 font-mono text-[11px] font-bold text-white uppercase"
+                  style={`background: ${plan.gradient};`}
+                >
+                  {plan.name}
+                </span>
+                {plan.popular ? (
+                  <span class="rounded-full bg-electric-gold px-2.5 py-0.5 font-mono text-[10px] font-black text-cosmos-950 uppercase">
+                    ★ Popular
+                  </span>
+                ) : (
+                  <span class="font-mono text-[11px] text-slate-400">{plan.devices}</span>
+                )}
+              </div>
+
+              <div class="mt-5 flex items-baseline gap-1.5">
+                <span class="font-display text-5xl font-black text-white tabular-nums">{plan.speed}</span>
+                <span class="font-display text-lg font-bold" style={`color: ${plan.accentLight};`}>Mbps</span>
+              </div>
+              <p class="mt-1 text-xs text-slate-300">{plan.tagline}</p>
+
+              <div class="mt-4 flex items-baseline gap-1 border-y border-white/10 py-3">
+                <span class="font-display text-2xl font-black text-white tabular-nums">
+                  ₱{plan.price.toLocaleString('en-PH')}
+                </span>
+                <span class="font-mono text-xs text-slate-400">/month</span>
+              </div>
+
+              <ul class="mt-4 space-y-2">
+                {plan.features.map((feat) => (
+                  <li class="flex items-center gap-2 text-xs text-slate-200">
+                    <span class="h-1.5 w-1.5 rounded-full" style={`background: ${plan.accent};`} aria-hidden="true"></span>
+                    <span>{feat}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             <a
               href="#availability"
-              data-select-plan={`${plan.name} — ${plan.speed} Mbps (₱${plan.price.toLocaleString('en-PH')}/mo)`}
-              class:list={[
-                'inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-xl px-4 text-sm font-semibold transition-all duration-150',
-                plan.popular
-                  ? 'bg-brand-900 text-white shadow-xs hover:bg-brand-800'
-                  : 'border border-border bg-surface text-ink hover:border-brand-700 hover:bg-brand-50 hover:text-brand-900',
-              ]}
+              data-apply-plan={idx}
+              class="relative z-10 mt-6 inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-xl font-display text-xs font-extrabold tracking-wider text-white uppercase transition-transform duration-150 hover:scale-[1.02]"
+              style={`background: ${plan.gradient}; box-shadow: 0 8px 20px -6px ${plan.glow};`}
             >
               Apply for {plan.name}
             </a>
-          </div>
-        </article>
-      ))}
+          </article>
+        ))}
+      </div>
     </div>
 
     <!-- Universal Inclusions Strip -->
-    <div class="mt-10 rounded-2xl border border-border bg-surface px-6 py-5">
-      <div class="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-        <p class="font-display text-sm font-semibold text-ink">
-          Included with every Express Home Fiber plan:
-        </p>
-        <ul class="flex flex-wrap gap-x-6 gap-y-2.5">
-          {PLAN_INCLUSIONS.map((item) => (
-            <li class="flex items-center gap-2 text-sm text-ink-muted">
-              <span class="flex h-5 w-5 items-center justify-center rounded-full bg-brand-50 text-brand-700" aria-hidden="true">
-                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M20 6 9 17l-5-5" />
-                </svg>
-              </span>
-              <span>{item}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    <ul class="mt-12 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 rounded-2xl border border-white/10 bg-white/[0.03] px-6 py-4 backdrop-blur-md">
+      {PLAN_INCLUSIONS.map((item) => (
+        <li class="flex items-center gap-2 text-sm font-medium text-slate-200">
+          <span class="flex h-5 w-5 items-center justify-center rounded-full bg-electric-cyan/20 text-electric-cyan" aria-hidden="true">
+            <svg class="h-3 w-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+          </span>
+          <span>{item}</span>
+        </li>
+      ))}
+    </ul>
   </div>
 </section>
-
-<script>
-  // Category filter tabs
-  const filterButtons = document.querySelectorAll<HTMLButtonElement>('.plan-filter-btn');
-  const planCards = document.querySelectorAll<HTMLElement>('[data-plan-card]');
-
-  filterButtons.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const selected = btn.dataset.planFilter || 'all';
-
-      filterButtons.forEach((b) => {
-        const isActive = b === btn;
-        b.setAttribute('aria-selected', String(isActive));
-        b.classList.toggle('bg-brand-900', isActive);
-        b.classList.toggle('text-white', isActive);
-        b.classList.toggle('text-ink-muted', !isActive);
-      });
-
-      planCards.forEach((card) => {
-        const tier = card.dataset.tier;
-        const shouldShow = selected === 'all' || tier === selected;
-        card.classList.toggle('hidden', !shouldShow);
-      });
-    });
-  });
-
-  // Pre-fill selected plan in the availability form
-  document.querySelectorAll<HTMLAnchorElement>('[data-select-plan]').forEach((link) => {
-    link.addEventListener('click', () => {
-      const planValue = link.dataset.selectPlan;
-      const selectEl = document.getElementById('preferred-plan') as HTMLSelectElement | null;
-      if (selectEl && planValue) {
-        selectEl.value = planValue;
-        selectEl.dispatchEvent(new Event('change'));
-      }
-    });
-  });
-</script>

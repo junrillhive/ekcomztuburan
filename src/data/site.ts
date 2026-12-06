@@ -6,7 +6,12 @@ export interface FiberPlan {
   tier: 'home' | 'power';
   popular?: boolean;
   tagline: string;
+  devices: string;
   features: string[];
+  accent: string;
+  accentLight: string;
+  glow: string;
+  gradient: string;
 }
 
 export const SITE = {
@@ -27,10 +32,10 @@ export const SITE = {
 } as const;
 
 export const NAV_LINKS = [
+  { label: 'Home', href: '#top' },
   { label: 'Plans', href: '#plans' },
   { label: 'Lifestyle', href: '#lifestyle' },
   { label: 'Why Us', href: '#benefits' },
-  { label: 'How It Works', href: '#steps' },
   { label: 'Coverage', href: '#availability' },
   { label: 'FAQs', href: '#faqs' },
 ] as const;
@@ -43,7 +48,12 @@ export const PLANS: FiberPlan[] = [
     price: 499,
     tier: 'home',
     tagline: 'Essential everyday browsing',
+    devices: '2–4 Devices',
     features: ['Web Browsing', 'Social Media', 'Online Class'],
+    accent: '#10B981',
+    accentLight: '#6EE7B7',
+    glow: 'rgba(16, 185, 129, 0.48)',
+    gradient: 'linear-gradient(145deg, #059669 0%, #10B981 55%, #34D399 100%)',
   },
   {
     id: 'basic-35',
@@ -52,7 +62,12 @@ export const PLANS: FiberPlan[] = [
     price: 699,
     tier: 'home',
     tagline: 'Smooth daily home connectivity',
+    devices: '4–6 Devices',
     features: ['Web Browsing', 'Social Media', 'Online Class'],
+    accent: '#0EA5E9',
+    accentLight: '#7DD3FC',
+    glow: 'rgba(14, 165, 233, 0.5)',
+    gradient: 'linear-gradient(145deg, #0284C7 0%, #0EA5E9 55%, #38BDF8 100%)',
   },
   {
     id: 'standard-50',
@@ -61,7 +76,12 @@ export const PLANS: FiberPlan[] = [
     price: 999,
     tier: 'home',
     tagline: 'Built for family streaming & calls',
+    devices: '6–9 Devices',
     features: ['Video Calls', 'HD Streaming', 'Multiple Devices'],
+    accent: '#F97316',
+    accentLight: '#FDBA74',
+    glow: 'rgba(249, 115, 22, 0.52)',
+    gradient: 'linear-gradient(145deg, #EA580C 0%, #F97316 55%, #FB923C 100%)',
   },
   {
     id: 'premium-75',
@@ -70,7 +90,12 @@ export const PLANS: FiberPlan[] = [
     price: 1299,
     tier: 'home',
     tagline: 'Balanced speed for work & play',
+    devices: '8–12 Devices',
     features: ['HD Streaming', 'Online Work', 'Low-Latency Gaming'],
+    accent: '#F43F5E',
+    accentLight: '#FDA4AF',
+    glow: 'rgba(244, 63, 94, 0.52)',
+    gradient: 'linear-gradient(145deg, #E11D48 0%, #F43F5E 55%, #FB7185 100%)',
   },
   {
     id: 'advanced-100',
@@ -79,7 +104,12 @@ export const PLANS: FiberPlan[] = [
     price: 1499,
     tier: 'power',
     tagline: 'Dependable power for remote teams',
+    devices: '12–16 Devices',
     features: ['4K Streaming', 'Work From Home', 'Multiple Users'],
+    accent: '#8B5CF6',
+    accentLight: '#C4B5FD',
+    glow: 'rgba(139, 92, 246, 0.55)',
+    gradient: 'linear-gradient(145deg, #6D28D9 0%, #8B5CF6 55%, #A78BFA 100%)',
   },
   {
     id: 'pro-150',
@@ -88,7 +118,12 @@ export const PLANS: FiberPlan[] = [
     price: 1799,
     tier: 'power',
     tagline: 'Headroom for connected households',
+    devices: '16–22 Devices',
     features: ['Large Families', 'Heavy Streaming', 'Work From Home'],
+    accent: '#2563EB',
+    accentLight: '#93C5FD',
+    glow: 'rgba(37, 99, 235, 0.58)',
+    gradient: 'linear-gradient(145deg, #1D4ED8 0%, #2563EB 50%, #00D4FF 100%)',
   },
   {
     id: 'ultra-200',
@@ -98,7 +133,12 @@ export const PLANS: FiberPlan[] = [
     tier: 'power',
     popular: true,
     tagline: 'Best value for high-demand homes',
+    devices: '22–30 Devices',
     features: ['4K Streaming', 'Competitive Gaming', 'Content Creation'],
+    accent: '#EC22B8',
+    accentLight: '#F9A8D4',
+    glow: 'rgba(236, 34, 184, 0.65)',
+    gradient: 'linear-gradient(145deg, #C026D3 0%, #EC22B8 52%, #FF3B9A 100%)',
   },
   {
     id: 'max-300',
@@ -107,9 +147,16 @@ export const PLANS: FiberPlan[] = [
     price: 2499,
     tier: 'power',
     tagline: 'Maximum throughput for home & business',
+    devices: '30+ Devices',
     features: ['Power Users', 'Large Households', 'Business Ready'],
+    accent: '#F59E0B',
+    accentLight: '#FDE68A',
+    glow: 'rgba(245, 158, 11, 0.62)',
+    gradient: 'linear-gradient(145deg, #D97706 0%, #F59E0B 52%, #FACC15 100%)',
   },
 ];
+
+export const DEFAULT_PLAN_INDEX = 6; // Ultra 200 Mbps (Most Popular)
 
 export const PLAN_INCLUSIONS = [
   'Unlimited Internet (No Data Caps)',
@@ -120,73 +167,97 @@ export const PLAN_INCLUSIONS = [
 
 export const USE_CASES = [
   {
-    id: 'wfh',
-    label: 'Work From Home',
-    speedHint: 'Recommended: 75–150 Mbps',
-    title: 'Stay productive, without dropouts.',
-    description:
-      'Consistent upload and download speeds keep video conferences crisp, cloud storage synced, and remote tools responsive all workday long.',
-    highlights: ['Video Conferencing', 'Cloud Storage', 'Remote Access'],
-  },
-  {
     id: 'gaming',
     label: 'Gaming',
+    metric: 'Low-Latency Fiber',
+    recommendedPlanId: 'ultra-200',
     speedHint: 'Recommended: 75–200 Mbps',
-    title: 'Low-latency fiber for every match.',
+    title: 'Zero lag. Instant reflexes.',
     description:
-      'Pure fiber routing reduces ping spikes and packet loss so you can game, stream, and download updates without slowing down the rest of the house.',
-    highlights: ['Low Latency', 'Zero Throttling', 'Stable Ping'],
+      'Pure fiber routing slashes ping spikes and packet loss so you dominate ranked matches, stream live, and pull massive game patches without slowing down anyone else at home.',
+    highlights: ['Ultra-Low Ping', 'Zero Throttling', 'Multi-Player Ready'],
+    accent: '#00D4FF',
+  },
+  {
+    id: 'wfh',
+    label: 'Work From Home',
+    metric: 'Consistent Upload & Download',
+    recommendedPlanId: 'advanced-100',
+    speedHint: 'Recommended: 75–150 Mbps',
+    title: 'Stay productive, never dropped.',
+    description:
+      'Crystal-clear video conferences, instant cloud backups, and rock-solid remote desktop access all workday—even when the rest of the household is streaming.',
+    highlights: ['Video Conferencing', 'Cloud Storage', 'Remote Access'],
+    accent: '#3B82F6',
   },
   {
     id: 'students',
     label: 'Students',
+    metric: 'Smooth Daily Learning',
+    recommendedPlanId: 'standard-50',
     speedHint: 'Recommended: 35–75 Mbps',
-    title: 'Seamless learning from home.',
+    title: 'Uninterrupted online classes.',
     description:
-      'Built for uninterrupted online classes, research, project uploads, and study sessions across laptops and tablets simultaneously.',
+      'Engineered for clear live lectures, fast project uploads, collaborative research, and simultaneous study sessions across laptops and tablets.',
     highlights: ['Online Classes', 'Fast Uploads', 'Study & Research'],
+    accent: '#A78BFA',
   },
   {
     id: 'business',
     label: 'Business',
+    metric: 'Dependable Local Uptime',
+    recommendedPlanId: 'max-300',
     speedHint: 'Recommended: 150–300 Mbps',
-    title: 'Reliable uptime for local teams.',
+    title: 'Built to power local teams.',
     description:
-      'Keep your POS terminals, CCTV monitoring, cloud applications, and guest or staff devices connected smoothly every business day.',
+      'Keep your POS terminals, cloud inventory, HD CCTV cameras, and staff or customer Wi-Fi running seamlessly with responsive neighborhood support from EKCOMZ.',
     highlights: ['POS & Cloud Apps', 'CCTV Ready', 'Multi-Device Load'],
+    accent: '#FACC15',
   },
 ] as const;
 
 export const BENEFITS = [
   {
     icon: 'infinity',
+    eyebrow: '01 / NO CAPS',
     title: 'Unlimited Internet',
-    description: 'Truly unlimited data with zero caps and no bandwidth throttling—stream, download, and work freely.',
+    description: 'Truly unlimited fiber data with zero caps and zero throttling—stream, upload, and game freely every day.',
+    accent: '#00D4FF',
   },
   {
     icon: 'zap',
-    title: 'Fast & Stable Fiber',
-    description: 'Consistent fiber-optic performance engineered for smooth video calls, fast uploads, and reliable daily speed.',
+    eyebrow: '02 / PURE FIBER',
+    title: 'Fast & Stable Speeds',
+    description: 'Consistent upload and download performance built for smooth 4K video calls, large file transfers, and low-ping gaming.',
+    accent: '#FACC15',
   },
   {
     icon: 'wrench',
+    eyebrow: '03 / ZERO SETUP FEE',
     title: 'Free Installation',
-    description: 'Get connected without hidden setup charges. Our technicians handle your home fiber installation at no extra fee.',
+    description: 'Get connected without extra installation charges. Our trained EKCOMZ technicians handle your home fiber setup.',
+    accent: '#EC22B8',
   },
   {
     icon: 'unlock',
+    eyebrow: '04 / FLEXIBLE',
     title: 'No Lock-In Period',
-    description: 'Stay because you love the connection, not because of a contract. Flexible monthly service with complete peace of mind.',
+    description: 'Stay because you love the speed—never because of a rigid 24-month contract. Pure monthly freedom.',
+    accent: '#34D399',
   },
   {
     icon: 'devices',
+    eyebrow: '05 / WHOLE HOME',
     title: 'Multi-Device Ready',
-    description: 'Connect laptops, smartphones, tablets, smart TVs, and home cameras all at once without slowdowns.',
+    description: 'Connect laptops, smartphones, smart TVs, tablets, gaming consoles, and CCTV cameras simultaneously.',
+    accent: '#8B5CF6',
   },
   {
     icon: 'headset',
+    eyebrow: '06 / NEIGHBORHOOD TEAM',
     title: 'Local Tuburan Support',
-    description: 'Friendly, responsive technical assistance directly from the EKCOMZ I.T Solutions team right in your community.',
+    description: 'Real, friendly technical assistance right here in Tuburan—no endless call-center hold music.',
+    accent: '#38BDF8',
   },
 ] as const;
 
@@ -194,43 +265,60 @@ export const STEPS = [
   {
     number: '01',
     title: 'Check Availability',
-    description: 'Share your barangay and address so our team can verify fiber coverage at your location.',
+    description: 'Select your barangay or send your address so our team verifies fiber line readiness right at your door.',
   },
   {
     number: '02',
     title: 'Choose Your Plan',
-    description: 'Pick the speed tier—from 10 Mbps to 300 Mbps—that matches your household or business.',
+    description: 'Pick the speed tier—from 10 Mbps to 300 Mbps—that matches your household or business lifestyle.',
   },
   {
     number: '03',
     title: 'Schedule Installation',
-    description: 'Our local EKCOMZ installation crew coordinates a convenient time for your free setup.',
+    description: 'Our local technical crew coordinates a fast, convenient schedule for your free fiber installation.',
   },
   {
     number: '04',
     title: 'Get Connected',
-    description: 'Go online immediately with fast, unlimited Express Home Fiber and zero lock-in.',
+    description: 'Jump online immediately with fast, unlimited Express Home Fiber and zero lock-in contracts.',
   },
+] as const;
+
+export const COVERAGE_NODES = [
+  { name: 'Poblacion', x: 52, y: 48, primary: true },
+  { name: 'Daan Lungsod', x: 35, y: 34, primary: false },
+  { name: 'Carmelo', x: 68, y: 31, primary: false },
+  { name: 'Mangga', x: 74, y: 58, primary: false },
+  { name: 'Colonia', x: 27, y: 63, primary: false },
+  { name: 'Putat', x: 60, y: 74, primary: false },
+  { name: 'Alegria', x: 42, y: 22, primary: false },
+  { name: 'San Juan', x: 24, y: 44, primary: false },
 ] as const;
 
 export const TESTIMONIALS = [
   {
     quote: 'Stable connection for work and gaming. Highly recommended!',
     name: 'Mark T.',
-    role: 'Home User',
+    role: 'Home User · Tuburan',
+    planTag: 'Ultra 200 Mbps',
     initials: 'MT',
+    accent: '#00D4FF',
   },
   {
     quote: 'Perfect for online classes. No more lag!',
     name: 'Anna L.',
-    role: 'Student',
+    role: 'Student · Tuburan',
+    planTag: 'Standard 50 Mbps',
     initials: 'AL',
+    accent: '#EC22B8',
   },
   {
     quote: 'Reliable internet for our business. Great support!',
     name: 'Jun R.',
-    role: 'Business Owner',
+    role: 'Business Owner · Tuburan',
+    planTag: 'Max 300 Mbps',
     initials: 'JR',
+    accent: '#FACC15',
   },
 ] as const;
 

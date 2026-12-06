@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../../assets/express-home-fiber-logo.png';
+import { FAQS, SITE, TESTIMONIALS } from '../../data/site';
+---
+
+<section id="voices" class="relative overflow-hidden bg-night py-20 text-white sm:py-28">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <h2 class="l2-h2 l2-reveal">What our subscribers say</h2>
+  </div>
+  <div class="l2-marquee mt-12 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+    <div class="l2-marquee-track flex w-max">
+      {[0, 1, 2, 3].map((k) => (
+        <div class="flex shrink-0 gap-6 pr-6" aria-hidden={k > 0 ? 'true' : undefined}>
+          {TESTIMONIALS.map((t, i) => (
+            <figure class="w-[22rem] shrink-0 rounded-[1.6rem] bg-white/[.06] p-7 ring-1 ring-white/15 backdrop-blur sm:w-[26rem]">
+              <svg width="34" height="26" viewBox="0 0 34 26" fill="currentColor" class={['text-sun', 'text-signal', 'text-[#60A5FA]'][i % 3]} aria-hidden="true"><path d="M0 26V15C0 6 5 1 14 0v5c-5 1-7 4-7 9h7v12H0zm20 0V15c0-9 5-14 14-15v5c-5 1-7 4-7 9h7v12H20z" /></svg>
+              <blockquote class="mt-4 text-xl leading-snug font-semibold [font-stretch:108%]">{t.quote}</blockquote>
+              <figcaption class="mt-6 flex items-center gap-3">
+                <span class="flex h-11 w-11 items-center justify-center rounded-full bg-sun font-bold text-night" aria-hidden="true">{t.initials}</span>
+                <span><span class="block font-bold">{t.name}</span><span class="text-sm text-white/65">{t.role}</span></span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="bg-white py-20 sm:py-28">
+  <div class="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <h2 class="l2-h2 l2-reveal">Questions before you sign up</h2>
+      <p class="mt-5 text-lg text-slate2">
+        Something else on your mind? <a class="font-semibold text-express underline underline-offset-4" href={SITE.facebook.messengerUrl} target="_blank" rel="noopener noreferrer">Message us</a> and a local team member replies.
+      </p>
+    </div>
+    <div class="divide-y divide-line border-y border-line lg:col-span-8">
+      {FAQS.map((f) => (
+        <details class="l2-faq group py-5">
+          <summary class="flex items-center justify-between gap-6 text-lg font-bold">
+            {f.question}
+            <span class="l2-plus flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-mist text-xl" aria-hidden="true">+</span>
+          </summary>
+          <p class="mt-3 max-w-[62ch] leading-relaxed text-slate2">{f.answer}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<footer class="relative overflow-hidden bg-night text-white">
+  <svg class="l2-streaks pointer-events-none absolute -right-10 top-12 w-[60%] max-w-[640px] -scale-x-100 opacity-50" viewBox="0 0 760 200" fill="none" aria-hidden="true">
+    <g stroke-linecap="round">
+      <path d="M0 30H520" stroke="#FF8A00" stroke-width="10" />
+      <path d="M0 80H610" stroke="#1D4ED8" stroke-width="14" />
+      <path d="M0 130H380" stroke="#FFC21A" stroke-width="6" />
+      <path d="M0 175H300" stroke="#3B82F6" stroke-width="8" />
+    </g>
+  </svg>
+  <div class="relative mx-auto max-w-7xl px-5 py-20 sm:px-8 sm:py-24">
+    <h2 class="l2-display l2-reveal max-w-[14ch] text-[clamp(2.4rem,1.4rem+4vw,4.4rem)]">Ready to get connected?</h2>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a href="#availability" class="l2-btn l2-btn-sun">Check coverage at my address</a>
+      <a href={SITE.facebook.messengerUrl} target="_blank" rel="noopener noreferrer" class="l2-btn l2-btn-ghost">Message us on Facebook</a>
+    </div>
+
+    <div class="mt-16 grid gap-10 border-t border-white/15 pt-10 md:grid-cols-3">
+      <div>
+        <Image src={logo} alt={SITE.product} width={220} class="h-auto w-[190px]" />
+        <p class="mt-4 text-white/70">Operated by {SITE.companyFull}, {SITE.location}.</p>
+      </div>
+      <div>
+        <p class="font-bold">Call or text</p>
+        <ul class="mt-3 space-y-1 text-white/80">
+          {SITE.phones.map((ph) => <li><a class="hover:text-white" href={ph.href}>{ph.display}</a></li>)}
+        </ul>
+      </div>
+      <div>
+        <p class="font-bold">Facebook</p>
+        <a class="mt-3 block text-white/80 hover:text-white" href={SITE.facebook.url} target="_blank" rel="noopener noreferrer">{SITE.facebook.label}</a>
+      </div>
+    </div>
+    <p class="mt-12 text-sm text-white/50">© {new Date().getFullYear()} {SITE.companyFull}. All rights reserved.</p>
+  </div>
+</footer>

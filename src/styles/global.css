@@ -6,15 +6,28 @@
   --font-sans: "Work Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 
-  /* Semantic Color Tokens (Clean Swiss Minimalism + EKCOMZ Fiber Identity) */
+  /* Electric Fiber Cosmic Palette */
+  --color-cosmos-950: #030716;
+  --color-cosmos-900: #060E2A;
+  --color-cosmos-850: #09153D;
+  --color-cosmos-800: #0E1F57;
+
   --color-brand-950: #0B193D;
   --color-brand-900: #1E3A8A;
   --color-brand-800: #1E40AF;
   --color-brand-700: #1D4ED8;
   --color-brand-600: #2563EB;
   --color-brand-500: #3B82F6;
+  --color-brand-400: #60A5FA;
   --color-brand-100: #DBEAFE;
   --color-brand-50: #EFF6FF;
+
+  --color-electric-cyan: #00D4FF;
+  --color-electric-blue: #2F80FF;
+  --color-electric-gold: #FACC15;
+  --color-electric-amber: #FF8A00;
+  --color-electric-magenta: #EC22B8;
+  --color-electric-pink: #FF3B9A;
 
   --color-amber-600: #EA580C;
   --color-amber-500: #F97316;
@@ -35,21 +48,19 @@
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    color: var(--color-ink);
-    background-color: var(--color-surface);
+    color: #F8FAFC;
+    background-color: var(--color-cosmos-950);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
   }
 
   h1, h2, h3, h4, .font-display {
     font-family: var(--font-display);
-    letter-spacing: -0.025em;
   }
 
-  /* Accessible keyboard focus ring */
   :focus-visible {
-    outline: 2px solid var(--color-brand-600);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-electric-cyan);
+    outline-offset: 3px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -64,34 +75,427 @@
   }
 }
 
-/* Subtle architectural grid background for hero */
-.bg-architectural-grid {
-  background-image:
-    linear-gradient(to right, rgb(226 232 240 / 0.45) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(226 232 240 / 0.45) 1px, transparent 1px);
-  background-size: 56px 56px;
+/* =========================================================================
+   KEYFRAMES
+   ========================================================================= */
+@keyframes shimmer-sweep {
+  0% { transform: translateX(-140%) skewX(-24deg); }
+  100% { transform: translateX(260%) skewX(-24deg); }
 }
 
-/* Smooth reveal helper (progressive enhancement — visible by default if JS disabled) */
-.reveal {
-  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1), transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+@keyframes gold-flow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
 }
 
-.reveal.is-hidden {
+@keyframes wifi-pulse-ring {
+  0% { transform: scale(0.85); opacity: 0.75; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+@keyframes wifi-arc-glow {
+  0%, 100% {
+    opacity: 0.35;
+    filter: drop-shadow(0 0 2px rgba(0, 212, 255, 0.3));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(0, 212, 255, 0.95));
+  }
+}
+
+@keyframes ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes orbit-dash {
+  to { stroke-dashoffset: -420; }
+}
+
+@keyframes aurora-breathe {
+  0%, 100% { transform: scale(1) translate3d(0, 0, 0); opacity: 0.55; }
+  50% { transform: scale(1.12) translate3d(12px, -10px, 0); opacity: 0.8; }
+}
+
+@keyframes radar-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes node-ping {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(2.8); opacity: 0; }
+}
+
+@keyframes holo-border-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* =========================================================================
+   TYPOGRAPHY & BUTTONS
+   ========================================================================= */
+.text-fiber-gold {
+  background: linear-gradient(
+    95deg,
+    #FFF3A1 0%,
+    #FDE047 28%,
+    #FFAA00 58%,
+    #FFF3A1 85%,
+    #FACC15 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gold-flow 5.5s ease-in-out infinite;
+  filter: drop-shadow(0 6px 24px rgba(250, 204, 21, 0.25));
+}
+
+.text-fiber-cyan {
+  background: linear-gradient(95deg, #E0F7FF 0%, #38BDF8 45%, #00D4FF 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.btn-electric-magenta {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(100deg, #D91CE0 0%, #EC22B8 45%, #FF2F92 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.28) inset,
+    0 10px 30px -6px rgba(236, 34, 184, 0.65),
+    0 0 24px rgba(236, 34, 184, 0.35);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 220ms ease;
+}
+
+.btn-electric-magenta::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: shimmer-sweep 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  pointer-events: none;
+}
+
+.btn-electric-magenta:hover {
+  transform: translateY(-2px) scale(1.02);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.45) inset,
+    0 16px 38px -6px rgba(236, 34, 184, 0.85),
+    0 0 36px rgba(255, 47, 146, 0.55);
+}
+
+.btn-electric-magenta:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-cyber-glass {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, rgba(15, 31, 82, 0.72), rgba(7, 16, 46, 0.88));
+  border: 1px solid rgba(147, 197, 253, 0.35);
+  box-shadow:
+    0 0 0 1px rgba(0, 212, 255, 0.1) inset,
+    0 10px 28px -10px rgba(0, 212, 255, 0.35);
+  backdrop-filter: blur(12px);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+
+.btn-cyber-glass:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 212, 255, 0.85);
+  box-shadow:
+    0 0 24px rgba(0, 212, 255, 0.35),
+    0 0 0 1px rgba(0, 212, 255, 0.35) inset;
+}
+
+/* =========================================================================
+   HOLOGRAPHIC TILES & 3D TILT CARDS
+   ========================================================================= */
+.fiber-tile,
+.holo-card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(155deg, rgba(16, 37, 98, 0.68) 0%, rgba(7, 17, 49, 0.88) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  box-shadow:
+    0 16px 38px -16px rgba(0, 0, 0, 0.8),
+    0 0 0 1px rgba(255, 255, 255, 0.05) inset;
+  backdrop-filter: blur(16px);
+  transform-style: preserve-3d;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms ease, box-shadow 260ms ease;
+}
+
+.fiber-tile::before,
+.holo-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    260px circle at var(--mx, 50%) var(--my, 50%),
+    var(--card-spot, rgba(0, 212, 255, 0.22)),
+    rgba(236, 34, 184, 0.08) 45%,
+    transparent 74%
+  );
   opacity: 0;
-  transform: translateY(14px);
+  transition: opacity 250ms ease;
+  pointer-events: none;
+  z-index: 1;
 }
 
-.reveal.is-visible {
+.fiber-tile:hover,
+.holo-card:hover {
+  border-color: var(--card-border-hover, rgba(0, 212, 255, 0.72));
+  box-shadow:
+    0 24px 48px -16px rgba(0, 0, 0, 0.85),
+    0 0 32px var(--card-glow, rgba(0, 212, 255, 0.24));
+}
+
+.fiber-tile:hover::before,
+.holo-card:hover::before {
   opacity: 1;
-  transform: translateY(0);
 }
 
-/* Native FAQ accordion polish */
+/* =========================================================================
+   3D HOLOGRAPHIC PLAN COVERFLOW STAGE
+   ========================================================================= */
+.prism-stage {
+  perspective: 1400px;
+  perspective-origin: 50% 48%;
+  transform-style: preserve-3d;
+}
+
+.prism-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(350px, 84vw);
+  margin-left: calc(min(350px, 84vw) / -2);
+  margin-top: -242px;
+  transform-style: preserve-3d;
+  transition:
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms ease,
+    filter 420ms ease;
+  will-change: transform, opacity;
+  cursor: pointer;
+}
+
+.prism-face {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background:
+    radial-gradient(120% 80% at 50% 0%, var(--tier-glow), transparent 62%),
+    linear-gradient(165deg, rgba(14, 30, 82, 0.94) 0%, rgba(5, 11, 34, 0.98) 100%);
+  box-shadow:
+    0 32px 70px -20px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+  transform-style: preserve-3d;
+  transition: box-shadow 350ms ease, border-color 350ms ease;
+}
+
+.prism-card[data-active="true"] .prism-face {
+  border-color: var(--tier-accent);
+  box-shadow:
+    0 36px 80px -18px rgba(0, 0, 0, 0.92),
+    0 0 55px -8px var(--tier-glow),
+    0 0 0 1px rgba(255, 255, 255, 0.22) inset;
+}
+
+/* Prismatic foil specular glint on hover */
+.prism-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    320px circle at var(--gx, 50%) var(--gy, 25%),
+    rgba(255, 255, 255, 0.22),
+    rgba(0, 212, 255, 0.08) 38%,
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 280ms ease;
+  pointer-events: none;
+}
+
+.prism-card[data-active="true"]:hover .prism-face::after {
+  opacity: 1;
+}
+
+/* Custom Glowing Speed Range Slider */
+.fiber-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10B981, #0EA5E9, #F97316, #F43F5E, #8B5CF6, #2563EB, #EC22B8, #FACC15);
+  outline: none;
+  cursor: pointer;
+}
+
+.fiber-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 3px solid var(--active-tier, #EC22B8);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.14), 0 0 22px var(--active-glow, rgba(236, 34, 184, 0.8));
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.fiber-range::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+}
+
+.fiber-range::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 3px solid var(--active-tier, #EC22B8);
+  box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.14), 0 0 22px var(--active-glow, rgba(236, 34, 184, 0.8));
+}
+
+/* =========================================================================
+   CINEMATIC PINNED 3D LIFESTYLE SLIDES
+   ========================================================================= */
+.cinema-stage {
+  perspective: 1400px;
+}
+
+.cinema-slide {
+  transition:
+    opacity 600ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 600ms ease;
+}
+
+.cinema-slide[data-state="active"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotateY(0deg);
+  filter: blur(0px);
+  z-index: 20;
+  pointer-events: auto;
+}
+
+.cinema-slide[data-state="prev"] {
+  opacity: 0;
+  transform: translate3d(-9%, 0, -140px) scale(0.92) rotateY(10deg);
+  filter: blur(4px);
+  z-index: 10;
+  pointer-events: none;
+}
+
+.cinema-slide[data-state="next"] {
+  opacity: 0;
+  transform: translate3d(9%, 0, -140px) scale(0.92) rotateY(-10deg);
+  filter: blur(4px);
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* =========================================================================
+   TUBURAN FIBER RADAR
+   ========================================================================= */
+.radar-sweep {
+  background: conic-gradient(
+    from 0deg,
+    rgba(0, 212, 255, 0.42) 0deg,
+    rgba(0, 212, 255, 0.08) 45deg,
+    transparent 88deg,
+    transparent 360deg
+  );
+  animation: radar-spin 4.8s linear infinite;
+}
+
+.radar-ping {
+  animation: node-ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* =========================================================================
+   BACKDROPS, MASKS, MARQUEE & CHROME
+   ========================================================================= */
+.hero-art-mask {
+  -webkit-mask-image:
+    radial-gradient(ellipse 92% 90% at 58% 48%, #000 58%, rgba(0, 0, 0, 0.7) 78%, transparent 100%);
+  mask-image:
+    radial-gradient(ellipse 92% 90% at 58% 48%, #000 58%, rgba(0, 0, 0, 0.7) 78%, transparent 100%);
+}
+
+.bg-fiber-grid {
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.fiber-orbit-line {
+  stroke-dasharray: 90 330;
+  animation: orbit-dash 4.6s linear infinite;
+}
+
+.fiber-orbit-line-slow {
+  stroke-dasharray: 65 355;
+  animation: orbit-dash 6.4s linear infinite reverse;
+}
+
+.wifi-arc-1 { animation: wifi-arc-glow 2.1s ease-in-out infinite 0s; }
+.wifi-arc-2 { animation: wifi-arc-glow 2.1s ease-in-out infinite 0.25s; }
+.wifi-arc-3 { animation: wifi-arc-glow 2.1s ease-in-out infinite 0.5s; }
+.wifi-ripple { animation: wifi-pulse-ring 2.6s cubic-bezier(0.2, 0.8, 0.2, 1) infinite; }
+.aurora-orb { animation: aurora-breathe 7.5s ease-in-out infinite; }
+
+.ticker-track {
+  display: flex;
+  width: max-content;
+  animation: ticker-scroll 34s linear infinite;
+}
+
+.ticker-wrap:hover .ticker-track {
+  animation-play-state: paused;
+}
+
+.perspective-stage {
+  perspective: 1100px;
+}
+
+.header-scrolled {
+  background-color: rgba(4, 9, 28, 0.92) !important;
+  border-bottom-color: rgba(56, 189, 248, 0.28) !important;
+  box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(0, 212, 255, 0.2);
+}
+
+/* Dark holographic FAQ accordion */
 details summary::-webkit-details-marker {
   display: none;
 }
 
-details[open] .faq-chevron {
+details[open] .faq-plus {
   transform: rotate(45deg);
+  background-color: rgba(0, 212, 255, 0.2);
+  border-color: rgba(0, 212, 255, 0.65);
+  color: #00D4FF;
+}
+
+/* Floating Quick Action Dock */
+.floating-dock {
+  transform: translate3d(-50%, 130%, 0);
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease;
+}
+
+.floating-dock[data-visible="true"] {
+  transform: translate3d(-50%, 0, 0);
+  opacity: 1;
+  pointer-events: auto;
 }

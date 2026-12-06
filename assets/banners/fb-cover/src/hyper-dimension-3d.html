@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=820, initial-scale=1.0" />
+<title>Express Home Fiber — Hyper-Dimension 3D Facebook Cover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Outfit:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 820px;
+    height: 312px;
+    overflow: hidden;
+    background: #02081f;
+    font-family: 'Outfit', 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .canvas {
+    position: relative;
+    width: 820px;
+    height: 312px;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 68% 95% at 18% 28%, rgba(20, 74, 215, 0.52) 0%, transparent 65%),
+      radial-gradient(ellipse 52% 68% at 48% 105%, rgba(236, 34, 184, 0.34) 0%, transparent 60%),
+      radial-gradient(ellipse 46% 58% at 4% 84%, rgba(255, 132, 0, 0.25) 0%, transparent 62%),
+      linear-gradient(125deg, #020820 0%, #051447 46%, #030b2d 100%);
+  }
+
+  /* 3D perspective receding floor grid on left half */
+  .grid-floor {
+    position: absolute;
+    left: -120px;
+    bottom: -48px;
+    width: 720px;
+    height: 170px;
+    background-image:
+      linear-gradient(rgba(0, 212, 255, 0.22) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 255, 0.22) 1px, transparent 1px);
+    background-size: 28px 22px;
+    transform: perspective(260px) rotateX(70deg) rotateZ(-8deg);
+    transform-origin: bottom center;
+    mask-image: radial-gradient(ellipse 75% 75% at 45% 65%, rgba(0,0,0,0.85) 0%, transparent 72%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 75% at 45% 65%, rgba(0,0,0,0.85) 0%, transparent 72%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  /* Generated 3D Hyper-Dimension Router Hero (uncropped vertical fit on right!) */
+  .hero-3d-scene {
+    position: absolute;
+    right: -18px;
+    top: -10px;
+    height: 332px;
+    width: 595px;
+    object-fit: cover;
+    object-position: center;
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 18%, black 34%, black 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.55) 18%, black 34%, black 100%);
+    filter: contrast(1.08) saturate(1.16) brightness(1.04);
+    z-index: 2;
+  }
+
+  /* Atmospheric directional shading to guarantee 4.5:1+ contrast on left typography */
+  .contrast-scrim {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(100deg, rgba(2, 7, 28, 0.88) 0%, rgba(4, 15, 56, 0.62) 40%, rgba(4, 15, 56, 0.12) 64%, transparent 82%),
+      linear-gradient(to top, rgba(2, 6, 22, 0.72) 0%, transparent 32%);
+    z-index: 3;
+    pointer-events: none;
+  }
+
+  /* Sweeping SVG Fiber Optic Light Trails */
+  .fiber-trails-svg {
+    position: absolute;
+    inset: 0;
+    width: 820px;
+    height: 312px;
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  /* Diagonal glowing architectural slash behind cards */
+  .diagonal-prism-beam {
+    position: absolute;
+    left: 318px;
+    top: -45px;
+    width: 245px;
+    height: 410px;
+    background: linear-gradient(165deg, rgba(0, 212, 255, 0.14) 0%, rgba(124, 58, 237, 0.18) 50%, rgba(236, 34, 184, 0.12) 100%);
+    border-left: 1.5px solid rgba(0, 229, 255, 0.45);
+    border-right: 1px solid rgba(255, 255, 255, 0.14);
+    transform: skewX(-18deg);
+    backdrop-filter: blur(1.5px);
+    box-shadow: inset 0 0 38px rgba(0, 212, 255, 0.12), -14px 0 35px rgba(0, 212, 255, 0.12);
+    z-index: 4;
+    pointer-events: none;
+  }
+
+  /* Floating 3D Geometric Glass Shards (depth foreground/midground) */
+  .glass-shard {
+    position: absolute;
+    border-radius: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background: linear-gradient(135deg, rgba(255,255,255,0.22), rgba(0,212,255,0.06));
+    backdrop-filter: blur(4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255,255,255,0.45);
+    pointer-events: none;
+  }
+  .shard-1 {
+    width: 26px; height: 26px;
+    left: 22px; top: 34px;
+    transform: perspective(300px) rotateX(35deg) rotateY(40deg) rotateZ(24deg);
+    border-color: rgba(255, 179, 0, 0.65);
+    background: linear-gradient(135deg, rgba(255,180,0,0.38), rgba(255,100,0,0.08));
+    z-index: 6;
+  }
+  .shard-2 {
+    width: 18px; height: 18px;
+    left: 332px; top: 18px;
+    transform: perspective(300px) rotateX(-28deg) rotateY(42deg) rotateZ(45deg);
+    border-color: rgba(0, 229, 255, 0.75);
+    z-index: 9;
+  }
+  .shard-3 {
+    width: 22px; height: 22px;
+    left: 556px; top: 228px;
+    transform: perspective(300px) rotateX(25deg) rotateY(-38deg) rotateZ(18deg);
+    border-color: rgba(236, 34, 184, 0.78);
+    background: linear-gradient(135deg, rgba(236,34,184,0.35), rgba(124,58,237,0.1));
+    z-index: 12;
+  }
+  .shard-4 {
+    width: 34px; height: 10px;
+    left: 44px; top: 222px;
+    border-radius: 99px;
+    transform: rotate(-16deg);
+    border-color: rgba(0, 229, 255, 0.6);
+    background: linear-gradient(90deg, rgba(0, 229, 255, 0.55), transparent);
+    filter: blur(0.4px);
+    z-index: 6;
+  }
+
+  /* LEFT BRAND + 3D TYPOGRAPHY ZONE */
+  .left-zone {
+    position: absolute;
+    left: 44px;
+    top: 14px;
+    width: 268px;
+    z-index: 8;
+  }
+
+  .ekcomz-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px 3px 7px;
+    border-radius: 999px;
+    background: rgba(6, 20, 68, 0.78);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    margin-bottom: 4px;
+  }
+  .ekcomz-pill span {
+    font-size: 8.5px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+    color: #E0F2FE;
+    text-transform: uppercase;
+  }
+  .ekcomz-pill .dot {
+    color: #FACC15;
+    margin: 0 2px;
+  }
+
+  .logo-wrap {
+    position: relative;
+    width: 244px;
+    margin-left: -8px;
+    margin-bottom: 3px;
+  }
+  .logo-wrap::before {
+    content: '';
+    position: absolute;
+    left: 16px;
+    top: 10px;
+    width: 210px;
+    height: 60px;
+    background: radial-gradient(ellipse at center, rgba(0, 212, 255, 0.38) 0%, rgba(255, 145, 0, 0.22) 55%, transparent 78%);
+    filter: blur(12px);
+    z-index: -1;
+  }
+  .brand-logo {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 8px 14px rgba(0, 8, 36, 0.85)) drop-shadow(0 0 16px rgba(0, 195, 255, 0.35));
+    transform: perspective(600px) rotateY(7deg) rotateZ(-1.2deg);
+  }
+
+  /* 3D Extruded Headline Block */
+  .headline-3d-wrap {
+    transform: perspective(650px) rotateY(9deg) skewY(-2deg);
+    transform-origin: left center;
+    margin-top: 2px;
+  }
+
+  .hl-line {
+    font-family: 'Barlow Condensed', 'Impact', sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    text-transform: uppercase;
+    line-height: 0.89;
+    letter-spacing: 0.6px;
+    position: relative;
+    display: block;
+  }
+
+  .hl-top {
+    font-size: 38px;
+    color: #FFFFFF;
+    text-shadow:
+      0 1px 0 #CFEAFF,
+      0 2px 0 #7CC8FF,
+      0 3px 0 #2563EB,
+      0 4px 0 #1E3A8A,
+      0 5px 0 #132563,
+      0 6px 0 #0B1540,
+      0 12px 22px rgba(0, 0, 0, 0.85),
+      0 0 22px rgba(0, 212, 255, 0.55);
+  }
+
+  .hl-bottom {
+    font-size: 42px;
+    color: #FFE45E;
+    margin-top: 1px;
+    text-shadow:
+      0 1px 0 #FFC928,
+      0 2px 0 #F97316,
+      0 3px 0 #C2410C,
+      0 4px 0 #7C2D12,
+      0 5px 0 #451A03,
+      0 11px 22px rgba(0, 0, 0, 0.9),
+      0 0 24px rgba(255, 162, 0, 0.62);
+  }
+
+  .sub-strip {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    background: linear-gradient(90deg, rgba(14, 165, 233, 0.28) 0%, rgba(124, 58, 237, 0.24) 100%);
+    border-left: 3px solid #00E5FF;
+    font-size: 8.6px;
+    font-weight: 800;
+    letter-spacing: 0.55px;
+    color: #E2F1FF;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+  }
+  .sub-strip b {
+    color: #FDE047;
+    font-weight: 900;
+  }
+
+  /* CRAZY 3D PERSPECTIVE FLOATING PLAN CARDS DECK */
+  .cards-3d-stage {
+    position: absolute;
+    left: 304px;
+    top: 18px;
+    width: 292px;
+    height: 228px;
+    perspective: 780px;
+    transform-style: preserve-3d;
+    z-index: 10;
+  }
+
+  .plan-card-3d {
+    position: absolute;
+    border-radius: 13px;
+    padding: 9px 8px 8px;
+    text-align: center;
+    border: 1.5px solid rgba(255, 255, 255, 0.58);
+    transform-style: preserve-3d;
+    overflow: hidden;
+  }
+
+  /* Glossy diagonal reflection sheen across each 3D card */
+  .plan-card-3d::before {
+    content: '';
+    position: absolute;
+    inset: -30% -40%;
+    background: linear-gradient(120deg, transparent 36%, rgba(255,255,255,0.34) 47%, rgba(255,255,255,0.06) 54%, transparent 65%);
+    pointer-events: none;
+  }
+
+  /* Card 1: Left Back — 35 Mbps Sky Cyan */
+  .card-basic {
+    width: 88px;
+    left: 0px;
+    top: 38px;
+    background: linear-gradient(155deg, #0369A1 0%, #0EA5E9 52%, #38BDF8 100%);
+    transform: rotateY(20deg) rotateX(5deg) rotateZ(-8deg) translateZ(-22px);
+    box-shadow:
+      -4px 5px 0 #075985,
+      -7px 8px 0 #082F49,
+      -12px 18px 26px rgba(0, 0, 0, 0.72),
+      0 0 24px rgba(14, 165, 233, 0.65);
+    z-index: 1;
+  }
+
+  /* Card 3: Right Mid — 300 Mbps Molten Gold */
+  .card-max {
+    width: 92px;
+    left: 192px;
+    top: 34px;
+    background: linear-gradient(155deg, #B45309 0%, #F59E0B 50%, #FDE047 100%);
+    transform: rotateY(-18deg) rotateX(6deg) rotateZ(7deg) translateZ(-8px);
+    box-shadow:
+      4px 5px 0 #92400E,
+      7px 8px 0 #451A03,
+      14px 18px 28px rgba(0, 0, 0, 0.75),
+      0 0 28px rgba(245, 158, 11, 0.72);
+    z-index: 2;
+  }
+
+  /* Card 2: Center Hero Pop-Out — 200 Mbps Ultra Magenta */
+  .card-ultra {
+    width: 108px;
+    left: 88px;
+    top: 16px;
+    padding-top: 11px;
+    background: linear-gradient(155deg, #9D174D 0%, #EC22B8 46%, #FF4FA3 100%);
+    border: 2px solid #FFF2FA;
+    transform: rotateY(3deg) rotateX(7deg) rotateZ(-1.5deg) translateZ(34px);
+    box-shadow:
+      -3px 4px 0 #9D174D,
+      -6px 8px 0 #500724,
+      0 20px 36px rgba(0, 0, 0, 0.85),
+      0 0 36px rgba(236, 34, 184, 0.85);
+    z-index: 5;
+  }
+
+  .popular-ribbon {
+    position: absolute;
+    left: 98px;
+    top: 5px;
+    padding: 2.5px 9px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #FACC15, #FF9900);
+    color: #2B0800;
+    font-size: 7.5px;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    box-shadow: 0 3px 0 #9A3412, 0 6px 14px rgba(0, 0, 0, 0.7), 0 0 14px rgba(250, 204, 21, 0.8);
+    transform: rotate(-1.5deg) translateZ(50px);
+    z-index: 12;
+  }
+
+  .card-wifi-mini {
+    width: 20px;
+    height: 14px;
+    margin: 0 auto 2px;
+    display: block;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+  }
+
+  .card-tier {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: rgba(0, 0, 0, 0.28);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-size: 7.5px;
+    font-weight: 800;
+    letter-spacing: 0.9px;
+    color: #FFFFFF;
+    text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+
+  .card-speed {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-style: italic;
+    font-weight: 900;
+    font-size: 35px;
+    line-height: 0.88;
+    color: #FFFFFF;
+    text-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), 0 6px 12px rgba(0, 0, 0, 0.45);
+  }
+  .card-ultra .card-speed { font-size: 42px; }
+
+  .card-mbps {
+    font-size: 9.5px;
+    font-weight: 800;
+    font-style: italic;
+    color: rgba(255, 255, 255, 0.95);
+    margin-top: 1px;
+    margin-bottom: 6px;
+  }
+
+  .card-price-box {
+    background: #FFFFFF;
+    border-radius: 8px;
+    padding: 4px 4px 3px;
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.12), 0 3px 8px rgba(0,0,0,0.28);
+  }
+  .card-price {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 14.5px;
+    line-height: 1;
+    letter-spacing: -0.3px;
+  }
+  .card-ultra .card-price { font-size: 16.5px; color: #9D174D; }
+  .card-basic .card-price { color: #075985; }
+  .card-max .card-price { color: #92400E; }
+
+  .card-mo {
+    font-size: 7.5px;
+    font-weight: 700;
+    color: #475569;
+    margin-top: 1px;
+  }
+
+  /* Floating 3D Emerald Starter Burst Pill under the deck */
+  .starter-burst-3d {
+    position: absolute;
+    left: 64px;
+    top: 183px;
+    padding: 5px 13px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #059669 0%, #10B981 55%, #34D399 100%);
+    border: 1.5px solid #A7F3D0;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transform: perspective(600px) rotateX(10deg) rotateY(4deg) rotateZ(-2deg) translateZ(48px);
+    box-shadow:
+      -2px 4px 0 #065F46,
+      0 12px 22px rgba(0, 0, 0, 0.78),
+      0 0 22px rgba(16, 185, 129, 0.72);
+    z-index: 14;
+    white-space: nowrap;
+  }
+  .starter-burst-3d span {
+    color: #FEF08A;
+    font-size: 11.5px;
+  }
+
+  /* BOTTOM GLASS ACTION RIBBON (Right-biased to stay clear of FB profile avatar bottom-left!) */
+  .bottom-bar {
+    position: absolute;
+    left: 192px;
+    right: 22px;
+    bottom: 13px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px 0 14px;
+    border-radius: 11px;
+    background: linear-gradient(95deg, rgba(6, 18, 62, 0.9) 0%, rgba(12, 28, 86, 0.86) 60%, rgba(28, 16, 76, 0.9) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    box-shadow:
+      0 3px 0 rgba(2, 10, 38, 0.95),
+      0 10px 24px rgba(0, 0, 0, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    z-index: 15;
+  }
+
+  .perks-group {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .perk-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 9px;
+    font-weight: 800;
+    color: #E0F2FE;
+    letter-spacing: 0.45px;
+    text-transform: uppercase;
+  }
+  .perk-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #00E5FF;
+    box-shadow: 0 0 8px #00E5FF;
+  }
+  .perk-dot.gold { background: #FACC15; box-shadow: 0 0 8px #FACC15; }
+  .perk-dot.pink { background: #F472B6; box-shadow: 0 0 8px #F472B6; }
+
+  .divider-v {
+    width: 1px;
+    height: 20px;
+    background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.35), transparent);
+  }
+
+  .contact-block {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.12;
+  }
+  .contact-phones {
+    font-size: 11px;
+    font-weight: 900;
+    color: #FFFFFF;
+    letter-spacing: 0.3px;
+  }
+  .contact-fb {
+    font-size: 8.5px;
+    font-weight: 600;
+    color: #7DD3FC;
+    letter-spacing: 0.25px;
+  }
+
+  .cta-btn-3d {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 7px 14px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #EC22B8 0%, #9333EA 100%);
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    color: #FFFFFF;
+    font-size: 10.5px;
+    font-weight: 900;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    box-shadow:
+      0 3px 0 #6B21A8,
+      0 6px 16px rgba(236, 34, 184, 0.55),
+      inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    white-space: nowrap;
+  }
+
+  /* Subtle top/bottom neon hairline frame */
+  .edge-glow-top {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent 0%, #FF9900 18%, #00E5FF 52%, #EC22B8 82%, transparent 100%);
+    opacity: 0.85;
+    z-index: 20;
+  }
+</style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="edge-glow-top"></div>
+    <div class="grid-floor"></div>
+
+    <!-- Full uncropped 3D Router & Floating Props Scene -->
+    <img class="hero-3d-scene" src="../raw/bg-hyper-dimension.jpg" alt="" />
+    <div class="contrast-scrim"></div>
+    <div class="diagonal-prism-beam"></div>
+
+    <!-- Glowing SVG Fiber Optic Streaks Weaving Through Depth -->
+    <svg class="fiber-trails-svg" viewBox="0 0 820 312" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="gCyan" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#00E5FF" stop-opacity="0" />
+          <stop offset="45%" stop-color="#00E5FF" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#3B82F6" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="gOrange" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#FF7A00" stop-opacity="0" />
+          <stop offset="35%" stop-color="#FFD000" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#FF5E00" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="gPink" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#EC22B8" stop-opacity="0" />
+          <stop offset="50%" stop-color="#FF4FD8" stop-opacity="0.9" />
+          <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0" />
+        </linearGradient>
+        <filter id="neonBlur" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3.2" result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
+      </defs>
+      <path d="M-20 264 C 130 250, 260 218, 430 140 C 560 80, 680 34, 845 12" stroke="url(#gCyan)" stroke-width="2.6" filter="url(#neonBlur)" />
+      <path d="M-15 280 C 160 265, 310 232, 470 162 C 600 105, 710 62, 840 42" stroke="url(#gPink)" stroke-width="2" filter="url(#neonBlur)" />
+      <path d="M-10 92 C 115 88, 220 62, 345 24" stroke="url(#gOrange)" stroke-width="2.2" filter="url(#neonBlur)" />
+      <path d="M-20 106 C 100 104, 195 84, 300 44" stroke="url(#gOrange)" stroke-width="1.2" opacity="0.7" />
+      <!-- Sparkling energy particles -->
+      <circle cx="322" cy="30" r="2.2" fill="#00E5FF" filter="url(#neonBlur)" />
+      <circle cx="304" cy="212" r="2.5" fill="#FFAA00" filter="url(#neonBlur)" />
+      <circle cx="584" cy="48" r="2" fill="#F472B6" filter="url(#neonBlur)" />
+      <circle cx="152" cy="242" r="1.8" fill="#38BDF8" filter="url(#neonBlur)" />
+    </svg>
+
+    <!-- Floating 3D Glass Shards -->
+    <div class="glass-shard shard-1"></div>
+    <div class="glass-shard shard-2"></div>
+    <div class="glass-shard shard-3"></div>
+    <div class="glass-shard shard-4"></div>
+
+    <!-- LEFT BRAND & 3D TYPOGRAPHY -->
+    <div class="left-zone">
+      <div class="ekcomz-pill">
+        <!-- Crisp EKCOMZ Circuit-K Mark -->
+        <svg width="16" height="12" viewBox="0 0 28 20" fill="none">
+          <path d="M2 2H7V18H2V2ZM7 10L16 2H22L12.5 10L22 18H16L7 10Z" fill="#FFFFFF"/>
+          <circle cx="24" cy="4" r="2" fill="#00E5FF"/>
+          <circle cx="25" cy="10" r="1.6" fill="#FACC15"/>
+          <circle cx="24" cy="16" r="2" fill="#00E5FF"/>
+          <path d="M18 4H22M17 10H23.5M18 16H22" stroke="#00E5FF" stroke-width="1.5"/>
+        </svg>
+        <span>EKCOMZ I.T Solutions <b class="dot">•</b> Tuburan, Cebu</span>
+      </div>
+
+      <div class="logo-wrap">
+        <img class="brand-logo" src="../raw/express-home-fiber-logo.png" alt="Express Home Fiber" />
+      </div>
+
+      <div class="headline-3d-wrap">
+        <span class="hl-line hl-top">UNLIMITED FIBER.</span>
+        <span class="hl-line hl-bottom">ZERO LIMITS.</span>
+      </div>
+
+      <div class="sub-strip">
+        <span>Gaming • Streaming • WFH • <b>Up to 300 Mbps</b></span>
+      </div>
+    </div>
+
+    <!-- CRAZY 3D PERSPECTIVE FLOATING PLAN DECK -->
+    <div class="cards-3d-stage">
+      <div class="popular-ribbon">★ Most Popular</div>
+
+      <!-- Back Left Card: 35 Mbps -->
+      <div class="plan-card-3d card-basic">
+        <svg class="card-wifi-mini" viewBox="0 0 24 18" fill="none">
+          <path d="M2 6.5C7.5 1.5 16.5 1.5 22 6.5" stroke="#FFF" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M5.5 10.5C9.2 7.2 14.8 7.2 18.5 10.5" stroke="#FFF" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="12" cy="15" r="2.1" fill="#FFF"/>
+        </svg>
+        <div class="card-tier">Basic</div>
+        <div class="card-speed">35</div>
+        <div class="card-mbps">Mbps</div>
+        <div class="card-price-box">
+          <div class="card-price">₱699</div>
+          <div class="card-mo">/month</div>
+        </div>
+      </div>
+
+      <!-- Back Right Card: 300 Mbps -->
+      <div class="plan-card-3d card-max">
+        <svg class="card-wifi-mini" viewBox="0 0 24 18" fill="none">
+          <path d="M2 6.5C7.5 1.5 16.5 1.5 22 6.5" stroke="#FFF" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M5.5 10.5C9.2 7.2 14.8 7.2 18.5 10.5" stroke="#FFF" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="12" cy="15" r="2.1" fill="#FFF"/>
+        </svg>
+        <div class="card-tier">Max</div>
+        <div class="card-speed">300</div>
+        <div class="card-mbps">Mbps</div>
+        <div class="card-price-box">
+          <div class="card-price">₱2,499</div>
+          <div class="card-mo">/month</div>
+        </div>
+      </div>
+
+      <!-- Hero Pop-Out Center Card: 200 Mbps -->
+      <div class="plan-card-3d card-ultra">
+        <svg class="card-wifi-mini" viewBox="0 0 24 18" fill="none">
+          <path d="M2 6.5C7.5 1.5 16.5 1.5 22 6.5" stroke="#FFF" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M5.5 10.5C9.2 7.2 14.8 7.2 18.5 10.5" stroke="#FFF" stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="12" cy="15" r="2.2" fill="#FFF"/>
+        </svg>
+        <div class="card-tier">Ultra</div>
+        <div class="card-speed">200</div>
+        <div class="card-mbps">Mbps</div>
+        <div class="card-price-box">
+          <div class="card-price">₱1,999</div>
+          <div class="card-mo">/month</div>
+        </div>
+      </div>
+
+      <!-- Floating 3D Starter Burst Pill -->
+      <div class="starter-burst-3d">Plans start at <span>₱499/mo</span></div>
+    </div>
+
+    <!-- BOTTOM GLASS CONTACT & CTA RIBBON -->
+    <div class="bottom-bar">
+      <div class="perks-group">
+        <div class="perk-item"><span class="perk-dot"></span>Unlimited Data</div>
+        <div class="perk-item"><span class="perk-dot gold"></span>Free Install</div>
+        <div class="perk-item"><span class="perk-dot pink"></span>No Lock-In</div>
+      </div>
+
+      <div class="divider-v"></div>
+
+      <div class="contact-block">
+        <div class="contact-phones">0966 248 2651 · 0977 802 9938</div>
+        <div class="contact-fb">facebook.com/ekcomztuburan</div>
+      </div>
+
+      <div class="cta-btn-3d">Apply Now ▸</div>
+    </div>
+  </div>
+</body>
+</html>

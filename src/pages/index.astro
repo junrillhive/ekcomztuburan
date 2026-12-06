@@ -10,9 +10,40 @@ import CoverageForm from '../components/CoverageForm.astro';
 import Testimonials from '../components/Testimonials.astro';
 import FAQ from '../components/FAQ.astro';
 import Footer from '../components/Footer.astro';
+import { PLANS, SITE } from '../data/site';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  name: `${SITE.product} by ${SITE.companyFull}`,
+  description: `Fast, stable, unlimited fiber internet for homes and businesses in ${SITE.location}.`,
+  telephone: SITE.phones.map((p) => p.href.replace('tel:', '')),
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Tuburan',
+    addressRegion: 'Cebu',
+    addressCountry: 'PH',
+  },
+  areaServed: SITE.location,
+  sameAs: [SITE.facebook.url],
+  priceRange: '₱499–₱2,499/month',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Express Home Fiber Plans',
+    itemListElement: PLANS.map((p) => ({
+      '@type': 'Offer',
+      name: `${p.name} ${p.speed} Mbps`,
+      price: p.price,
+      priceCurrency: 'PHP',
+      description: `${p.speed} Mbps unlimited fiber internet — ${p.tagline}`,
+    })),
+  },
+};
 ---
 
 <Layout>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
+
   <Header />
   <main id="main-content">
     <Hero />
@@ -25,4 +56,10 @@ import Footer from '../components/Footer.astro';
     <FAQ />
   </main>
   <Footer />
+
+  <script is:inline type="application/json" id="ek-plans-json" set:html={JSON.stringify(PLANS)}></script>
 </Layout>
+
+<script>
+  import '../scripts/home-motion.ts';
+</script>

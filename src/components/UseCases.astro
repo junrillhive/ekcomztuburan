@@ -1,86 +1,348 @@
 ---
-import { USE_CASES } from '../data/site';
+import { PLANS, USE_CASES } from '../data/site';
+
+const planIndexById = (id: string) => {
+  const i = PLANS.findIndex((p) => p.id === id);
+  return i >= 0 ? i : 0;
+};
 ---
 
-<section id="lifestyle" class="border-b border-border bg-surface py-20 sm:py-24 lg:py-28">
-  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-    <div class="max-w-2xl">
-      <p class="font-mono text-xs font-semibold tracking-widest text-brand-700 uppercase">
-        Internet for Your Life
-      </p>
-      <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-        One fiber connection. Built for every screen at home.
-      </h2>
-      <p class="mt-3 text-base text-ink-muted">
-        Whether your household is joining back-to-back Zoom calls, grinding ranked matches, or running a local storefront, Express Home Fiber keeps everyone moving smoothly.
-      </p>
-    </div>
+<section
+  id="lifestyle"
+  class="relative border-t border-white/10 bg-[#050C26]"
+>
+  <div id="cinema-pin" class="relative flex min-h-screen flex-col justify-center overflow-hidden py-16 sm:py-20">
+    <!-- Reactive Slide Glow Backdrop -->
+    <div
+      id="cinema-aura"
+      class="pointer-events-none absolute top-1/2 left-1/2 h-[36rem] w-[62rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-35 blur-[140px] transition-colors duration-700"
+      style={`background: radial-gradient(circle, ${USE_CASES[0].accent}, transparent 68%);`}
+      aria-hidden="true"
+    ></div>
 
-    <!-- Clean 2x2 Editorial Grid -->
-    <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-      {USE_CASES.map((item) => (
-        <article class="reveal group flex flex-col justify-between rounded-2xl border border-border bg-surface-subtle/60 p-7 transition-all duration-200 hover:border-brand-100 hover:bg-surface hover:shadow-md sm:p-8">
-          <div>
-            <div class="flex flex-wrap items-center justify-between gap-3">
-              <div class="flex items-center gap-3">
-                <span class="flex h-11 w-11 items-center justify-center rounded-xl border border-brand-100 bg-brand-50 text-brand-800 transition-colors duration-200 group-hover:bg-brand-900 group-hover:text-white" aria-hidden="true">
-                  {item.id === 'wfh' && (
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <rect width="18" height="12" x="3" y="4" rx="2" />
-                      <line x1="2" x2="22" y1="20" y2="20" />
+    <div class="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Top Bar: Section Title + Slide Pills + Progress Counter -->
+      <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+        <div>
+          <p class="inline-flex items-center gap-2 font-mono text-xs font-semibold tracking-[0.2em] text-electric-cyan uppercase">
+            <span class="h-1.5 w-1.5 rounded-full bg-electric-cyan shadow-[0_0_8px_#00D4FF]"></span>
+            Internet For Every Lifestyle
+          </p>
+          <h2 class="mt-2.5 font-display text-3xl leading-[1.03] font-black tracking-tight text-white uppercase sm:text-5xl">
+            Built for how <span class="text-fiber-gold">you connect.</span>
+          </h2>
+        </div>
+
+        <!-- Interactive Slide Switcher Pills + Scroll Progress -->
+        <div class="flex flex-wrap items-center gap-2">
+          {USE_CASES.map((u, idx) => (
+            <button
+              type="button"
+              data-cinema-tab={idx}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class:list={[
+                'cinema-tab cursor-pointer rounded-full border px-3.5 py-2 font-mono text-xs font-bold tracking-wider uppercase transition-all duration-200',
+                idx === 0
+                  ? 'border-electric-cyan bg-electric-cyan/15 text-white shadow-[0_0_20px_rgba(0,212,255,0.3)]'
+                  : 'border-white/15 bg-white/[0.04] text-slate-300 hover:border-white/30 hover:text-white',
+              ]}
+            >
+              <span class="mr-1.5 opacity-60">0{idx + 1}</span>
+              {u.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <!-- Thin Glowing Progress Track -->
+      <div class="mt-6 flex items-center gap-4">
+        <span id="cinema-counter" class="font-mono text-xs font-bold text-electric-cyan tabular-nums">
+          01 / 04
+        </span>
+        <div class="relative h-1 flex-1 overflow-hidden rounded-full bg-white/10">
+          <div
+            id="cinema-progress-bar"
+            class="h-full w-full origin-left scale-x-25 rounded-full bg-gradient-to-r from-electric-cyan via-electric-blue to-electric-magenta transition-transform duration-300"
+          ></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button
+            type="button"
+            id="cinema-prev"
+            aria-label="Previous lifestyle slide"
+            class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white transition-colors hover:border-electric-cyan hover:bg-electric-blue/20"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            id="cinema-next"
+            aria-label="Next lifestyle slide"
+            class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-white transition-colors hover:border-electric-cyan hover:bg-electric-blue/20"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- 3D CINEMA STAGE (Grid-stacked 3D Perspective Slides — auto-heights cleanly on mobile!) -->
+      <div class="cinema-stage relative mt-7 grid">
+        {USE_CASES.map((u, idx) => {
+          const pIdx = planIndexById(u.recommendedPlanId);
+          const recPlan = PLANS[pIdx];
+          return (
+            <article
+              data-cinema-slide={idx}
+              data-state={idx === 0 ? 'active' : 'next'}
+              class="cinema-slide col-start-1 row-start-1 grid grid-cols-1 items-center gap-6 overflow-hidden rounded-[2rem] border border-white/15 bg-gradient-to-br from-cosmos-900/95 via-cosmos-950/95 to-[#061136] p-6 shadow-[0_32px_90px_-24px_rgba(0,0,0,0.9)] backdrop-blur-2xl sm:p-9 lg:grid-cols-12 lg:gap-8 lg:p-11"
+            >
+              <!-- Accent Glow Corner -->
+              <div
+                class="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full opacity-25 blur-[90px]"
+                style={`background: ${u.accent};`}
+                aria-hidden="true"
+              ></div>
+
+              <!-- Left Copy & Recommendation -->
+              <div class="relative z-10 lg:col-span-6">
+                <div class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 font-mono text-[11px] font-bold tracking-wider uppercase" style={`color: ${u.accent};`}>
+                  <span class="h-1.5 w-1.5 rounded-full" style={`background: ${u.accent}; box-shadow: 0 0 10px ${u.accent};`}></span>
+                  0{idx + 1} · {u.label} · {u.metric}
+                </div>
+
+                <h3 class="mt-5 font-display text-3xl leading-[1.06] font-black tracking-tight text-white sm:text-4xl lg:text-[2.65rem]">
+                  {u.title}
+                </h3>
+
+                <p class="mt-4 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                  {u.description}
+                </p>
+
+                <!-- Highlight Tags -->
+                <div class="mt-5 flex flex-wrap gap-2">
+                  {u.highlights.map((tag) => (
+                    <span class="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold text-white">
+                      <span class="h-1.5 w-1.5 rounded-full" style={`background: ${u.accent};`} aria-hidden="true"></span>
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                <!-- Recommended Plan Action Bar -->
+                <div class="mt-7 flex flex-wrap items-center gap-4 border-t border-white/10 pt-5">
+                  <div>
+                    <span class="block font-mono text-[10px] font-semibold tracking-wider text-slate-400 uppercase">
+                      Recommended Fiber Tier
+                    </span>
+                    <span class="font-display text-lg font-extrabold text-white">
+                      {recPlan.name} {recPlan.speed} Mbps
+                      <span class="ml-1.5 font-mono text-sm font-bold text-electric-gold">
+                        ₱{recPlan.price.toLocaleString('en-PH')}/mo
+                      </span>
+                    </span>
+                  </div>
+
+                  <button
+                    type="button"
+                    data-jump-plan={pIdx}
+                    class="inline-flex h-11 cursor-pointer items-center gap-2 rounded-full px-5 font-display text-xs font-extrabold tracking-wider text-white uppercase transition-transform duration-200 hover:scale-105"
+                    style={`background: ${recPlan.gradient}; box-shadow: 0 10px 24px -6px ${recPlan.glow};`}
+                  >
+                    <span>Inspect {recPlan.name}</span>
+                    <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="m9 18 6-6-6-6" />
                     </svg>
-                  )}
-                  {item.id === 'gaming' && (
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <line x1="6" x2="10" y1="12" y2="12" />
-                      <line x1="8" x2="8" y1="10" y2="14" />
-                      <line x1="15" x2="15.01" y1="13" y2="13" />
-                      <line x1="18" x2="18.01" y1="11" y2="11" />
-                      <rect width="20" height="12" x="2" y="6" rx="2" />
-                    </svg>
-                  )}
-                  {item.id === 'students' && (
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
-                      <path d="M6 12v5c3 3 9 3 12 0v-5" />
-                    </svg>
-                  )}
-                  {item.id === 'business' && (
-                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
-                      <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-                      <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
-                      <path d="M2 7h20" />
-                    </svg>
-                  )}
-                </span>
-                <span class="font-mono text-xs font-semibold tracking-wider text-brand-800 uppercase">
-                  {item.label}
-                </span>
+                  </button>
+                </div>
               </div>
-              <span class="rounded-full border border-border bg-surface px-3 py-1 font-mono text-[11px] font-medium text-ink-subtle">
-                {item.speedHint}
-              </span>
-            </div>
 
-            <h3 class="mt-6 font-display text-2xl font-bold tracking-tight text-ink">
-              {item.title}
-            </h3>
-            <p class="mt-3 text-sm leading-relaxed text-ink-muted sm:text-base">
-              {item.description}
-            </p>
-          </div>
+              <!-- Right Interactive 3D Holographic Visual Telemetry Stage -->
+              <div class="relative z-10 lg:col-span-6">
+                <div
+                  data-tilt-card
+                  class="relative overflow-hidden rounded-3xl border border-white/15 bg-cosmos-950/85 p-5 shadow-[0_24px_60px_-20px_rgba(0,0,0,0.85)] sm:p-6"
+                  style={`box-shadow: 0 24px 60px -20px rgba(0,0,0,0.9), 0 0 40px -16px ${u.accent}66;`}
+                >
+                  <!-- Subtle grid inside HUD -->
+                  <div class="bg-fiber-grid pointer-events-none absolute inset-0 opacity-60" aria-hidden="true"></div>
 
-          <div class="mt-6 flex flex-wrap gap-2 border-t border-border/80 pt-5">
-            {item.highlights.map((tag) => (
-              <span class="inline-flex items-center gap-1.5 rounded-full bg-surface px-3 py-1 text-xs font-medium text-ink-muted ring-1 ring-border">
-                <span class="h-1.5 w-1.5 rounded-full bg-brand-600" aria-hidden="true"></span>
-                {tag}
-              </span>
-            ))}
-          </div>
-        </article>
-      ))}
+                  {u.id === 'gaming' && (
+                    <div class="relative z-10 space-y-4">
+                      <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-2 font-mono text-xs font-bold text-electric-cyan">
+                          <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
+                          FIBER GAMING ROUTING
+                        </span>
+                        <span class="rounded-full bg-emerald-400/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-emerald-300">
+                          0% PACKET LOSS
+                        </span>
+                      </div>
+
+                      <!-- Live Latency Waveform SVG -->
+                      <div class="rounded-2xl border border-electric-cyan/25 bg-cosmos-900/90 p-4">
+                        <div class="flex items-baseline justify-between">
+                          <div>
+                            <span class="font-mono text-[10px] text-slate-400 uppercase">Fiber Latency</span>
+                            <p class="font-display text-4xl font-black text-white tabular-nums">
+                              11 <span class="font-mono text-sm font-bold text-electric-cyan">ms</span>
+                            </p>
+                          </div>
+                          <div class="text-right">
+                            <span class="font-mono text-[10px] text-slate-400 uppercase">Jitter</span>
+                            <p class="font-mono text-lg font-bold text-emerald-400">±1 ms</p>
+                          </div>
+                        </div>
+                        <svg class="mt-3 h-20 w-full overflow-visible" viewBox="0 0 360 72" fill="none" aria-hidden="true">
+                          <defs>
+                            <linearGradient id="ping-fill" x1="0" y1="0" x2="0" y2="1">
+                              <stop offset="0%" stop-color="#00D4FF" stop-opacity="0.38" />
+                              <stop offset="100%" stop-color="#00D4FF" stop-opacity="0" />
+                            </linearGradient>
+                          </defs>
+                          <path d="M0 52 Q30 48, 60 50 T120 46 T180 49 T240 44 T300 47 T360 45 L360 72 L0 72 Z" fill="url(#ping-fill)" />
+                          <path d="M0 52 Q30 48, 60 50 T120 46 T180 49 T240 44 T300 47 T360 45" stroke="#00D4FF" stroke-width="2.6" stroke-linecap="round" />
+                          <circle cx="300" cy="47" r="4.5" fill="#FACC15" />
+                        </svg>
+                      </div>
+
+                      <div class="grid grid-cols-3 gap-3 text-center">
+                        <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                          <span class="block font-mono text-[10px] text-slate-400">DOWNLOAD</span>
+                          <span class="mt-1 block font-display text-lg font-black text-white">200 Mbps</span>
+                        </div>
+                        <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                          <span class="block font-mono text-[10px] text-slate-400">STREAMING</span>
+                          <span class="mt-1 block font-display text-lg font-black text-electric-pink">4K Live</span>
+                        </div>
+                        <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                          <span class="block font-mono text-[10px] text-slate-400">THROTTLING</span>
+                          <span class="mt-1 block font-display text-lg font-black text-emerald-400">None</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {u.id === 'wfh' && (
+                    <div class="relative z-10 space-y-4">
+                      <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-2 font-mono text-xs font-bold text-sky-300">
+                          <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
+                          REMOTE STUDIO SYNC
+                        </span>
+                        <span class="rounded-full bg-electric-blue/20 px-2.5 py-0.5 font-mono text-[11px] font-bold text-sky-200">
+                          1080P / 4K VIDEO READY
+                        </span>
+                      </div>
+
+                      <!-- Multi-tile Video Conference Hologram -->
+                      <div class="grid grid-cols-2 gap-3 rounded-2xl border border-white/12 bg-cosmos-900/90 p-3.5">
+                        {[
+                          { role: 'Team Lead', status: 'HD Audio · Crisp', color: '#38BDF8' },
+                          { role: 'Client Call', status: 'Zero Freeze', color: '#FACC15' },
+                          { role: 'Screen Share', status: '60fps Smooth', color: '#EC22B8' },
+                          { role: 'Cloud Drive', status: 'Synced · Fast Up', color: '#34D399' },
+                        ].map((tile) => (
+                          <div class="rounded-xl border border-white/10 bg-cosmos-950/80 p-3">
+                            <div class="flex items-center justify-between">
+                              <span class="h-7 w-7 rounded-full border border-white/15 bg-white/[0.07]" style={`box-shadow: 0 0 14px ${tile.color}55;`}></span>
+                              <span class="h-2 w-2 rounded-full" style={`background: ${tile.color};`}></span>
+                            </div>
+                            <p class="mt-2.5 font-display text-sm font-bold text-white">{tile.role}</p>
+                            <p class="font-mono text-[10px] text-slate-400">{tile.status}</p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div class="flex items-center justify-between rounded-xl border border-electric-blue/30 bg-electric-blue/10 px-4 py-3">
+                        <span class="font-mono text-xs font-semibold text-white">Fast Upload &amp; Cloud Sync</span>
+                        <span class="font-display text-sm font-black text-electric-gold">100–150 Mbps</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {u.id === 'students' && (
+                    <div class="relative z-10 space-y-4">
+                      <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-2 font-mono text-xs font-bold text-violet-300">
+                          <span class="h-2 w-2 animate-pulse rounded-full bg-violet-400"></span>
+                          STUDY &amp; CLASS HUB
+                        </span>
+                        <span class="rounded-full bg-violet-500/20 px-2.5 py-0.5 font-mono text-[11px] font-bold text-violet-200">
+                          NO MORE LAG
+                        </span>
+                      </div>
+
+                      <div class="space-y-3 rounded-2xl border border-white/12 bg-cosmos-900/90 p-4">
+                        {[
+                          { label: 'Live Online Class (Zoom / Meet)', pct: 98, color: '#A78BFA' },
+                          { label: 'Research & Video Lectures', pct: 95, color: '#38BDF8' },
+                          { label: 'Homework & Project Uploads', pct: 92, color: '#FACC15' },
+                        ].map((row) => (
+                          <div>
+                            <div class="flex items-center justify-between text-xs">
+                              <span class="font-medium text-white">{row.label}</span>
+                              <span class="font-mono text-[11px] font-bold" style={`color: ${row.color};`}>SMOOTH</span>
+                            </div>
+                            <div class="mt-1.5 h-2 overflow-hidden rounded-full bg-white/10">
+                              <div class="h-full rounded-full" style={`width: ${row.pct}%; background: ${row.color};`}></div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div class="grid grid-cols-2 gap-3">
+                        <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                          <span class="font-mono text-[10px] text-slate-400 uppercase">Starting Price</span>
+                          <p class="mt-0.5 font-display text-xl font-black text-white">₱499<span class="text-xs font-normal text-slate-400">/mo</span></p>
+                        </div>
+                        <div class="rounded-xl border border-white/10 bg-white/[0.04] p-3">
+                          <span class="font-mono text-[10px] text-slate-400 uppercase">Data Limit</span>
+                          <p class="mt-0.5 font-display text-xl font-black text-electric-cyan">Unlimited</p>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+
+                  {u.id === 'business' && (
+                    <div class="relative z-10 space-y-4">
+                      <div class="flex items-center justify-between">
+                        <span class="inline-flex items-center gap-2 font-mono text-xs font-bold text-electric-gold">
+                          <span class="h-2 w-2 animate-pulse rounded-full bg-emerald-400"></span>
+                          BUSINESS OPERATIONS NODE
+                        </span>
+                        <span class="rounded-full bg-electric-gold/15 px-2.5 py-0.5 font-mono text-[11px] font-bold text-electric-gold">
+                          30+ DEVICES
+                        </span>
+                      </div>
+
+                      <div class="grid grid-cols-2 gap-3">
+                        {[
+                          { title: 'Cloud POS', desc: 'Instant card & QR checkout', badge: 'ONLINE', color: '#34D399' },
+                          { title: 'HD CCTV Feed', desc: '24/7 remote camera view', badge: 'LIVE', color: '#00D4FF' },
+                          { title: 'Staff & Guest Wi-Fi', desc: 'High multi-user headroom', badge: '300 Mbps', color: '#FACC15' },
+                          { title: 'Local Support', desc: 'Direct EKCOMZ tech crew', badge: 'TUBURAN', color: '#EC22B8' },
+                        ].map((box) => (
+                          <div class="rounded-2xl border border-white/10 bg-cosmos-900/90 p-3.5">
+                            <span class="inline-block rounded-md px-2 py-0.5 font-mono text-[10px] font-bold" style={`background: ${box.color}22; color: ${box.color};`}>
+                              {box.badge}
+                            </span>
+                            <p class="mt-2 font-display text-base font-bold text-white">{box.title}</p>
+                            <p class="mt-0.5 text-xs text-slate-400">{box.desc}</p>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
     </div>
   </div>
 </section>

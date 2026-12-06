@@ -1,141 +1,190 @@
 ---
-import { NAV_LINKS, SITE } from '../data/site';
+import { Image } from 'astro:assets';
+import brandLogo from '../assets/express-home-fiber-logo.png';
+import { DEFAULT_PLAN_INDEX, NAV_LINKS, PLANS, SITE } from '../data/site';
+
 const year = new Date().getFullYear();
+const defaultPlan = PLANS[DEFAULT_PLAN_INDEX];
 ---
 
-<footer class="bg-ink text-slate-300">
-  <!-- High-Contrast Minimal CTA Band -->
-  <div class="border-b border-slate-800/80">
-    <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
-      <div class="relative overflow-hidden rounded-3xl border border-slate-800 bg-brand-950 px-6 py-12 sm:px-12 sm:py-16">
-        <div
-          class="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full bg-brand-600/20 blur-3xl"
-          aria-hidden="true"
-        ></div>
-        <div class="relative flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-          <div class="max-w-2xl">
-            <p class="font-mono text-xs font-semibold tracking-widest text-brand-500 uppercase">
-              Fast. Stable. Affordable.
-            </p>
-            <h2 class="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              Ready to upgrade to Express Home Fiber?
-            </h2>
-            <p class="mt-3 text-base text-slate-300">
-              Unlimited fiber internet with free installation, no lock-in period, and friendly local support from {SITE.companyFull}.
-            </p>
-          </div>
-          <div class="flex flex-wrap gap-3">
-            <a
-              href="#availability"
-              class="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-slate-100"
-            >
-              <span>Apply Now</span>
-              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14" />
-                <path d="m12 5 7 7-7 7" />
-              </svg>
-            </a>
-            <a
-              href={SITE.phones[0].href}
-              class="inline-flex h-12 cursor-pointer items-center justify-center gap-2 rounded-full border border-slate-700 bg-slate-900/60 px-6 font-mono text-sm font-medium text-white transition-colors duration-150 hover:border-slate-500 hover:bg-slate-800"
-            >
-              {SITE.phones[0].display}
-            </a>
-          </div>
+<footer id="contact" class="relative overflow-hidden border-t border-white/10 bg-[#020512] text-slate-300">
+  <!-- FINAL HYPERDRIVE CTA PORTAL -->
+  <div class="relative mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+    <div class="relative overflow-hidden rounded-[2.25rem] border border-electric-cyan/30 bg-gradient-to-br from-[#0A1A52] via-cosmos-950 to-[#1C0B3B] px-6 py-14 shadow-[0_32px_90px_-24px_rgba(0,0,0,0.95)] sm:px-12 sm:py-20">
+      <!-- Sweeping Light Streaks & Radial Glows -->
+      <div
+        class="pointer-events-none absolute -top-24 -left-24 h-80 w-80 rounded-full bg-electric-cyan/25 blur-[110px]"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="pointer-events-none absolute -right-20 -bottom-24 h-80 w-80 rounded-full bg-electric-magenta/30 blur-[110px]"
+        aria-hidden="true"
+      ></div>
+      <div
+        class="bg-fiber-grid pointer-events-none absolute inset-0 opacity-60"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative z-10 flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs font-bold tracking-[0.22em] text-electric-gold uppercase">
+            Fast · Stable · Affordable
+          </p>
+          <h2 class="mt-3 font-display text-4xl leading-[1.02] font-black tracking-tight text-white uppercase sm:text-5xl">
+            Ready to get <span class="text-fiber-gold">connected?</span>
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-slate-200/90 sm:text-lg">
+            Experience unlimited Express Home Fiber with free installation, zero lock-in contracts, and friendly local support across {SITE.location}.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3.5">
+          <a
+            href="#availability"
+            data-magnetic
+            class="btn-electric-magenta inline-flex h-13 cursor-pointer items-center justify-center gap-2.5 rounded-full px-8 font-display text-sm font-extrabold tracking-wider text-white uppercase"
+          >
+            <span>Apply Now</span>
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </a>
+          <a
+            href={SITE.phones[0].href}
+            class="btn-cyber-glass inline-flex h-13 cursor-pointer items-center justify-center gap-2 rounded-full px-6 font-mono text-sm font-bold text-white"
+          >
+            <svg class="h-4 w-4 text-electric-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            {SITE.phones[0].display}
+          </a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Structured Footer Links & Contact -->
-  <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-    <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
-      <!-- Brand Column -->
-      <div class="md:col-span-5">
-        <div class="flex items-center gap-3">
-          <span
-            class="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-800 text-white"
-            aria-hidden="true"
-          >
-            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M5 12.55a11 11 0 0 1 14.08 0" />
-              <path d="M8.53 16.11a6 6 0 0 1 6.95 0" />
-              <circle cx="12" cy="19.5" r="1.2" fill="#F97316" stroke="none" />
-            </svg>
-          </span>
-          <div>
-            <p class="font-display text-lg font-bold text-white">{SITE.product}</p>
-            <p class="font-mono text-[11px] tracking-wider text-slate-400 uppercase">
-              by {SITE.companyFull}
-            </p>
-          </div>
+  <!-- FOOTER COLUMNS (Featuring EKCOMZ I.T Solutions) -->
+  <div class="border-t border-white/10">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 gap-10 md:grid-cols-12">
+        <!-- Brand Column -->
+        <div class="md:col-span-5">
+          <a href="#top" class="inline-block">
+            <Image
+              src={brandLogo}
+              alt={SITE.product}
+              width={420}
+              height={138}
+              class="h-12 w-auto object-contain drop-shadow-[0_0_16px_rgba(37,99,235,0.4)]"
+            />
+          </a>
+          <p class="mt-3 inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/[0.04] px-3.5 py-1 font-mono text-[11px] font-bold tracking-wider text-sky-200 uppercase">
+            <span class="h-1.5 w-1.5 rounded-full bg-electric-cyan"></span>
+            Powered by {SITE.companyFull}
+          </p>
+          <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+            {SITE.tagline} Bringing reliable, truly unlimited home and business fiber broadband to {SITE.location}.
+          </p>
         </div>
-        <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
-          {SITE.tagline} Bringing clean, reliable, and unlimited home and business fiber connectivity to {SITE.location}.
-        </p>
-      </div>
 
-      <!-- Navigation Column -->
-      <div class="md:col-span-3">
-        <h3 class="font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase">
-          Explore
-        </h3>
-        <ul class="mt-4 space-y-2.5">
-          {NAV_LINKS.map((link) => (
+        <!-- Quick Links -->
+        <div class="md:col-span-3">
+          <h3 class="font-mono text-xs font-bold tracking-[0.18em] text-slate-400 uppercase">
+            Navigation
+          </h3>
+          <ul class="mt-4 space-y-2.5">
+            {NAV_LINKS.map((link) => (
+              <li>
+                <a
+                  href={link.href}
+                  class="text-sm text-slate-300 transition-colors hover:text-electric-cyan"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Direct Contact & Support -->
+        <div class="md:col-span-4">
+          <h3 class="font-mono text-xs font-bold tracking-[0.18em] text-slate-400 uppercase">
+            Contact &amp; Local Support
+          </h3>
+          <ul class="mt-4 space-y-3 text-sm">
+            {SITE.phones.map((phone) => (
+              <li>
+                <a
+                  href={phone.href}
+                  class="inline-flex items-center gap-2.5 font-mono font-semibold text-white transition-colors hover:text-electric-cyan"
+                >
+                  <svg class="h-4 w-4 text-electric-cyan" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                  </svg>
+                  {phone.display}
+                </a>
+              </li>
+            ))}
             <li>
               <a
-                href={link.href}
-                class="text-sm text-slate-300 transition-colors hover:text-white"
+                href={SITE.facebook.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2.5 font-medium text-white transition-colors hover:text-electric-pink"
               >
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <!-- Contact Column -->
-      <div class="md:col-span-4">
-        <h3 class="font-mono text-xs font-semibold tracking-wider text-slate-400 uppercase">
-          Contact &amp; Support
-        </h3>
-        <ul class="mt-4 space-y-3 text-sm">
-          {SITE.phones.map((phone) => (
-            <li>
-              <a
-                href={phone.href}
-                class="inline-flex items-center gap-2.5 font-mono text-slate-200 transition-colors hover:text-white"
-              >
-                <svg class="h-4 w-4 text-brand-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                <svg class="h-4 w-4 text-electric-pink" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
                 </svg>
-                {phone.display}
+                {SITE.facebook.label}
               </a>
             </li>
-          ))}
-          <li>
-            <a
-              href={SITE.facebook.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex items-center gap-2.5 text-slate-200 transition-colors hover:text-white"
-            >
-              <svg class="h-4 w-4 text-brand-500" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-              </svg>
-              {SITE.facebook.label}
-            </a>
-          </li>
-          <li class="pt-1 text-xs text-slate-400">
-            Service Area: {SITE.location}
-          </li>
-        </ul>
+            <li class="pt-1 font-mono text-xs text-slate-400">
+              Service Area: {SITE.location}
+            </li>
+          </ul>
+        </div>
       </div>
-    </div>
 
-    <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-slate-800/80 pt-6 text-xs text-slate-400 sm:flex-row">
-      <p>&copy; {year} {SITE.companyFull}. All rights reserved.</p>
-      <p>{SITE.product} — Unlimited Fiber Broadband</p>
+      <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-6 text-xs text-slate-400 sm:flex-row">
+        <p>&copy; {year} {SITE.companyFull}. All rights reserved.</p>
+        <p>{SITE.product} · Unlimited Home &amp; Business Fiber</p>
+      </div>
     </div>
   </div>
 </footer>
+
+<!-- FLOATING QUICK-ACTION GLASS DOCK (Appears smoothly after Hero, hides at Coverage) -->
+<aside
+  id="floating-dock"
+  data-visible="false"
+  aria-label="Quick apply bar"
+  class="floating-dock fixed bottom-5 left-1/2 z-40 flex w-[calc(100%-2rem)] max-w-xl items-center justify-between gap-3 rounded-full border border-electric-cyan/35 bg-cosmos-900/90 py-2 pr-2 pl-4 shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_28px_rgba(0,212,255,0.2)] backdrop-blur-2xl"
+>
+  <div class="flex min-w-0 items-center gap-2.5">
+    <span
+      id="dock-dot"
+      class="h-2.5 w-2.5 shrink-0 rounded-full"
+      style={`background: ${defaultPlan.accent}; box-shadow: 0 0 12px ${defaultPlan.accent};`}
+      aria-hidden="true"
+    ></span>
+    <p class="truncate font-display text-xs font-bold text-white sm:text-sm">
+      <span id="dock-plan-name">{defaultPlan.name} {defaultPlan.speed} Mbps</span>
+      <span class="ml-1.5 font-mono text-electric-gold" id="dock-plan-price">₱{defaultPlan.price.toLocaleString('en-PH')}/mo</span>
+    </p>
+  </div>
+
+  <div class="flex shrink-0 items-center gap-2">
+    <a
+      href={SITE.phones[0].href}
+      class="hidden h-9 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] px-3.5 font-mono text-xs font-semibold text-white transition-colors hover:border-electric-cyan sm:inline-flex"
+    >
+      Call
+    </a>
+    <a
+      href="#availability"
+      class="btn-electric-magenta inline-flex h-9 cursor-pointer items-center justify-center rounded-full px-4 font-display text-xs font-extrabold tracking-wider text-white uppercase"
+    >
+      Apply Now
+    </a>
+  </div>
+</aside>
