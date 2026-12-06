@@ -14,21 +14,21 @@ import { L2_PLANS, DEFAULT_INDEX, peso } from '../../data/landing3';
         Send us your barangay and address. Our team in {SITE.location} checks fiber readiness and replies with your free installation schedule.
       </p>
 
-      <!-- Interactive Tuburan Barangay Quick-Selector (replaces repeated photo) -->
+      <!-- Interactive Tuburan Barangay Quick-Selector -->
       <div class="mt-7 rounded-[1.5rem] border border-line bg-white p-5 shadow-[0_14px_34px_-22px_rgba(10,26,74,.3)]">
         <div class="flex items-center justify-between gap-2">
           <span class="inline-flex items-center gap-2 text-xs font-extrabold tracking-wider text-night uppercase">
             <span class="h-2 w-2 rounded-full bg-[#15803D]"></span>
-            Active Tuburan Areas
+            Active Areas ({COVERAGE_NODES.length})
           </span>
           <span class="text-xs font-medium text-slate2">Tap to fill barangay</span>
         </div>
-        <div class="mt-3.5 flex flex-wrap gap-2">
+        <div class="mt-3.5 flex flex-wrap gap-1.5">
           {COVERAGE_NODES.map((node) => (
             <button
               type="button"
               data-l2-brgy={node.name}
-              class="l2-brgy-chip cursor-pointer rounded-full border border-line bg-mist px-3.5 py-1.5 text-sm font-semibold text-night transition-colors hover:border-express hover:bg-express hover:text-white"
+              class="l2-brgy-chip cursor-pointer rounded-full border border-line bg-mist px-3 py-1.5 text-[13px] font-semibold text-night transition-colors hover:border-express hover:bg-express hover:text-white"
             >
               {node.name}
             </button>

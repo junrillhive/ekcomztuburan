@@ -285,14 +285,24 @@ export const STEPS = [
 ] as const;
 
 export const COVERAGE_NODES = [
-  { name: 'Poblacion', x: 52, y: 48, primary: true },
   { name: 'Daan Lungsod', x: 35, y: 34, primary: false },
-  { name: 'Carmelo', x: 68, y: 31, primary: false },
-  { name: 'Mangga', x: 74, y: 58, primary: false },
-  { name: 'Colonia', x: 27, y: 63, primary: false },
+  { name: 'Apalan', x: 54, y: 20, primary: false },
+  { name: 'Bagasawe', x: 26, y: 52, primary: false },
   { name: 'Putat', x: 60, y: 74, primary: false },
+  { name: 'Tominjao', x: 44, y: 78, primary: false },
+  { name: 'Sandayung', x: 74, y: 40, primary: false },
+  { name: 'Kabkaban', x: 68, y: 26, primary: false },
+  { name: 'Siotes', x: 20, y: 38, primary: false },
+  { name: 'Macupa', x: 78, y: 54, primary: false },
+  { name: 'Lusong', x: 66, y: 66, primary: false },
+  { name: 'Poblacion', x: 50, y: 48, primary: true },
+  { name: 'Cogon', x: 32, y: 66, primary: false },
   { name: 'Alegria', x: 42, y: 22, primary: false },
-  { name: 'San Juan', x: 24, y: 44, primary: false },
+  { name: 'Gemama', x: 62, y: 36, primary: false },
+  { name: 'Mangga', x: 72, y: 58, primary: false },
+  { name: 'Jagbuaya', x: 28, y: 24, primary: false },
+  { name: 'Caridad', x: 38, y: 58, primary: false },
+  { name: 'Fortalisa', x: 50, y: 64, primary: false },
 ] as const;
 
 export const TESTIMONIALS = [

@@ -77,8 +77,8 @@
   filter: drop-shadow(0 6px 22px rgba(255, 138, 0, 0.34));
 }
 .l2-title-accent-light {
-  background-image: linear-gradient(95deg, #0A1A4A 0%, #1D4ED8 32%, #EA580C 64%, #1D4ED8 90%, #0A1A4A 100%);
-  filter: drop-shadow(0 4px 14px rgba(29, 78, 216, 0.16));
+  background-image: linear-gradient(95deg, #0A1A4A 0%, #1D4ED8 35%, #0284C7 62%, #1D4ED8 85%, #0A1A4A 100%);
+  filter: drop-shadow(0 4px 12px rgba(29, 78, 216, 0.14));
 }
 .l2-title-swoosh-wrap {
   position: relative;
@@ -422,34 +422,18 @@
   border-color: var(--color-sun);
 }
 
-/* ---------- 3D benefit tiles ---------- */
-.l2-icon3d {
-  display: grid;
-  place-items: center;
-  width: 3.6rem;
-  height: 3.6rem;
-  border-radius: 1.05rem;
-  color: #fff;
-  background: linear-gradient(150deg, color-mix(in srgb, var(--c) 55%, white), var(--c) 55%, color-mix(in srgb, var(--c) 70%, black));
-  box-shadow: 0 16px 26px -12px var(--c), inset 0 1px 0 rgba(255, 255, 255, 0.5);
-}
+/* ---------- Benefit bento cards ---------- */
 .l2-benefit {
-  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 240ms ease, border-color 240ms ease;
 }
 .l2-benefit:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 28px 54px -26px rgba(10, 26, 74, 0.45);
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--color-express) 38%, var(--color-line));
+  box-shadow: 0 28px 56px -28px rgba(10, 26, 74, 0.38);
 }
-.l2-benefit::after {
-  content: "";
-  position: absolute;
-  right: -3rem;
-  top: -3rem;
-  width: 9rem;
-  height: 9rem;
-  border-radius: 50%;
-  background: radial-gradient(closest-side, color-mix(in srgb, var(--c) 26%, transparent), transparent);
-  pointer-events: none;
+.l2-benefit-hero:hover {
+  border-color: transparent;
+  box-shadow: 0 34px 72px -28px rgba(10, 26, 74, 0.78);
 }
 
 /* ================= Picker card: living details ================= */
