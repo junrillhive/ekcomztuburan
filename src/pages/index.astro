@@ -1,65 +1,53 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import Header from '../components/Header.astro';
-import Hero from '../components/Hero.astro';
-import Plans from '../components/Plans.astro';
-import UseCases from '../components/UseCases.astro';
-import Benefits from '../components/Benefits.astro';
-import Steps from '../components/Steps.astro';
-import CoverageForm from '../components/CoverageForm.astro';
-import Testimonials from '../components/Testimonials.astro';
-import FAQ from '../components/FAQ.astro';
-import Footer from '../components/Footer.astro';
-import { PLANS, SITE } from '../data/site';
+import Landing3Layout from '../layouts/Landing3Layout.astro';
+import Header from '../components/landing3/Header.astro';
+import Hero from '../components/landing3/Hero.astro';
+import Plans from '../components/landing3/Plans.astro';
+import Uses from '../components/landing3/Uses.astro';
+import Included from '../components/landing3/Included.astro';
+import Coverage from '../components/landing3/Coverage.astro';
+import Closing from '../components/landing3/Closing.astro';
+import { L2_PLANS } from '../data/landing3';
+import { SITE } from '../data/site';
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
   name: `${SITE.product} by ${SITE.companyFull}`,
-  description: `Fast, stable, unlimited fiber internet for homes and businesses in ${SITE.location}.`,
+  description: `Unlimited fiber internet for homes and businesses in ${SITE.location}.`,
   telephone: SITE.phones.map((p) => p.href.replace('tel:', '')),
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Tuburan',
-    addressRegion: 'Cebu',
-    addressCountry: 'PH',
-  },
+  address: { '@type': 'PostalAddress', addressLocality: 'Tuburan', addressRegion: 'Cebu', addressCountry: 'PH' },
   areaServed: SITE.location,
   sameAs: [SITE.facebook.url],
-  priceRange: '₱499–₱2,499/month',
+  priceRange: '₱499–₱2,499 per month',
   hasOfferCatalog: {
     '@type': 'OfferCatalog',
-    name: 'Express Home Fiber Plans',
-    itemListElement: PLANS.map((p) => ({
+    name: 'Fiber internet plans',
+    itemListElement: L2_PLANS.map((p) => ({
       '@type': 'Offer',
       name: `${p.name} ${p.speed} Mbps`,
       price: p.price,
       priceCurrency: 'PHP',
-      description: `${p.speed} Mbps unlimited fiber internet — ${p.tagline}`,
+      description: `${p.speed} Mbps unlimited fiber internet, billed monthly`,
     })),
   },
 };
 ---
 
-<Layout>
-  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
-
+<Landing3Layout>
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(schema)}></script>
   <Header />
-  <main id="main-content">
+  <main id="main">
     <Hero />
     <Plans />
-    <UseCases />
-    <Benefits />
-    <Steps />
-    <CoverageForm />
-    <Testimonials />
-    <FAQ />
+    <Uses />
+    <Included />
+    <Coverage />
   </main>
-  <Footer />
-
-  <script is:inline type="application/json" id="ek-plans-json" set:html={JSON.stringify(PLANS)}></script>
-</Layout>
+  <Closing />
+  <script is:inline type="application/json" id="l2-plans" set:html={JSON.stringify(L2_PLANS)}></script>
+</Landing3Layout>
 
 <script>
-  import '../scripts/home-motion.ts';
+  import '../scripts/landing3.ts';
 </script>
