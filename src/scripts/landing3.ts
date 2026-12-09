@@ -385,9 +385,12 @@ function initPicker() {
         dest.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
     }
-    if (target.closest('[data-apply]') && planSelect) {
-      planSelect.value = plans[current].id;
-      planSelect.dispatchEvent(new Event('change'));
+    if (target.closest('[data-apply]')) {
+      if (planSelect) {
+        planSelect.value = plans[current].id;
+        planSelect.dispatchEvent(new Event('change'));
+      }
+      window.dispatchEvent(new CustomEvent('ek:select-plan', { detail: { index: current } }));
     }
   });
 
@@ -491,6 +494,9 @@ function initHorizontal() {
     tabs.forEach((tab, k) => {
       if (k === idx) tab.setAttribute('aria-current', 'true');
       else tab.removeAttribute('aria-current');
+    });
+    panels.forEach((panel, k) => {
+      panel.toggleAttribute('data-focus', k === idx);
     });
   };
 

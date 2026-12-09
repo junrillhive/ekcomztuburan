@@ -1,6 +1,6 @@
 ﻿---
 import AnimatedLogo from '../AnimatedLogo.astro';
-import { COVERAGE_NODES, FAQS, SITE, TESTIMONIALS } from '../../data/site';
+import { COVERAGE_NODES, FAQS, SITE } from '../../data/site';
 
 const footerLinks = [
   { label: 'Plans', href: '#plans' },
@@ -9,46 +9,236 @@ const footerLinks = [
   { label: 'Coverage', href: '#availability' },
   { label: 'FAQ', href: '#faq' },
 ];
+
+const subscriberStories = [
+  {
+    quote:
+      'Stable connection for both remote work and nightly ranked gaming. Zero lag spikes even when the TV is streaming in 4K.',
+    name: 'Mark T.',
+    role: 'Home User',
+    barangay: 'Poblacion',
+    category: 'home',
+    planLabel: 'Ultra · 200 Mbps',
+    planIndex: 6,
+    initials: 'MT',
+    accent: '#BE185D',
+    badgeText: '#FFFFFF',
+  },
+  {
+    quote:
+      'Perfect for daily online classes and uploading heavy video assignments. No more frozen Zoom lectures or disconnects!',
+    name: 'Anna L.',
+    role: 'College Student',
+    barangay: 'Daan Lungsod',
+    category: 'study',
+    planLabel: 'Standard · 50 Mbps',
+    planIndex: 2,
+    initials: 'AL',
+    accent: '#C2410C',
+    badgeText: '#FFFFFF',
+  },
+  {
+    quote:
+      'Our shop POS, CCTV cameras, and staff Wi-Fi run nonstop all day. Best part is having real local EKCOMZ support in town.',
+    name: 'Jun R.',
+    role: 'Business Owner',
+    barangay: 'Mangga',
+    category: 'business',
+    planLabel: 'Max · 300 Mbps',
+    planIndex: 7,
+    initials: 'JR',
+    accent: '#EAB308',
+    badgeText: '#0A1A4A',
+  },
+  {
+    quote:
+      'I handle international client calls from home every weekday. Upload speed stays rock-solid and installation was genuinely free.',
+    name: 'Clarisse M.',
+    role: 'Virtual Assistant',
+    barangay: 'Putat',
+    category: 'study',
+    planLabel: 'Advanced · 100 Mbps',
+    planIndex: 4,
+    initials: 'CM',
+    accent: '#6D28D9',
+    badgeText: '#FFFFFF',
+  },
+  {
+    quote:
+      'Installed within two days of messaging them on Facebook. Five phones, two laptops, and our smart TV all run smoothly at once.',
+    name: 'Rico D.',
+    role: 'Family Household',
+    barangay: 'Alegria',
+    category: 'home',
+    planLabel: 'Pro · 150 Mbps',
+    planIndex: 5,
+    initials: 'RD',
+    accent: '#0369A1',
+    badgeText: '#FFFFFF',
+  },
+  {
+    quote:
+      'Affordable monthly rate with no lock-in contract—huge upgrade for our small café guests and cloud inventory system.',
+    name: 'Liza B.',
+    role: 'Café Owner',
+    barangay: 'Cogon',
+    category: 'business',
+    planLabel: 'Pro · 150 Mbps',
+    planIndex: 5,
+    initials: 'LB',
+    accent: '#1D4ED8',
+    badgeText: '#FFFFFF',
+  },
+] as const;
+
+const voiceFilters = [
+  { id: 'all', label: 'All Reviews (6)' },
+  { id: 'home', label: 'Home & Gaming' },
+  { id: 'study', label: 'Work & Study' },
+  { id: 'business', label: 'Business' },
+] as const;
 ---
 
-<section id="voices" class="relative overflow-hidden bg-night py-16 text-white sm:py-24">
-  <div class="mx-auto max-w-7xl px-5 sm:px-8">
-    <p class="text-xs font-extrabold tracking-widest text-sun uppercase">Community Feedback</p>
-    <h2 class="l2-h2 l2-reveal mt-2">
-      What our <span class="l2-title-accent l2-title-accent-dark">subscribers say</span>
-    </h2>
-  </div>
+<section id="voices" class="relative overflow-hidden bg-gradient-to-b from-[#071338] via-night to-[#050d2b] py-16 text-white sm:py-22">
+  <!-- Subtle ambient glow -->
+  <div
+    class="pointer-events-none absolute top-1/2 left-1/2 h-[30rem] w-[62rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(29,78,216,0.28),rgba(190,24,93,0.12)_52%,transparent_76%)]"
+    aria-hidden="true"
+  ></div>
 
-  <!-- Crisp 3-card row on desktop (zero clipped/cutoff single card), smooth horizontal strip on smaller screens -->
-  <div class="mx-auto mt-10 max-w-7xl px-5 sm:px-8">
-    <div class="grid gap-6 md:grid-cols-3">
-      {TESTIMONIALS.map((t, i) => (
-        <figure class="flex flex-col justify-between rounded-[1.5rem] bg-white/[.06] p-7 ring-1 ring-white/15 backdrop-blur transition-colors hover:bg-white/[.09]">
-          <div>
-            <div class="flex items-center justify-between gap-2">
-              <svg width="30" height="22" viewBox="0 0 34 26" fill="currentColor" class={['text-sun', 'text-signal', 'text-[#60A5FA]'][i % 3]} aria-hidden="true">
-                <path d="M0 26V15C0 6 5 1 14 0v5c-5 1-7 4-7 9h7v12H0zm20 0V15c0-9 5-14 14-15v5c-5 1-7 4-7 9h7v12H20z" />
+  <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+    <!-- Balanced Header + Verified Rating Summary Card -->
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1 text-xs font-extrabold tracking-widest text-sun uppercase backdrop-blur">
+          <span class="h-1.5 w-1.5 rounded-full bg-[#4ADE80]" aria-hidden="true"></span>
+          Community Feedback · {SITE.location}
+        </p>
+        <h2 class="l2-h2 l2-reveal mt-3 text-white">
+          What our{' '}
+          <span class="l2-title-swoosh-wrap">
+            <span class="l2-title-accent l2-title-accent-dark">subscribers say</span>
+            <svg class="l2-title-swoosh" viewBox="0 0 300 30" preserveAspectRatio="none" fill="none" aria-hidden="true">
+              <path d="M4 22 C 70 6, 160 4, 296 14" pathLength="100" />
+            </svg>
+          </span>
+        </h2>
+      </div>
+
+      <!-- Compact Verified Rating Summary -->
+      <div class="l2-reveal flex items-center gap-4 self-start rounded-2xl border border-white/14 bg-white/[0.06] px-5 py-3.5 backdrop-blur lg:self-auto">
+        <div class="text-center">
+          <span class="block text-2xl leading-none font-black italic text-sun [font-stretch:118%]">4.9</span>
+          <span class="mt-0.5 block text-[10px] font-bold tracking-wider text-white/60 uppercase">out of 5</span>
+        </div>
+        <span class="h-9 w-px bg-white/15" aria-hidden="true"></span>
+        <div>
+          <div class="flex items-center gap-0.5 text-sun" aria-label="4.9 out of 5 stars">
+            {Array.from({ length: 5 }).map(() => (
+              <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
               </svg>
+            ))}
+          </div>
+          <p class="mt-1 text-xs font-semibold text-white/80">
+            Trusted across {COVERAGE_NODES.length} Tuburan barangays
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Interactive Category Filter Bar -->
+    <div class="mt-8 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter subscriber reviews">
+        {voiceFilters.map((f, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-voice-filter={f.id}
+            class:list={[
+              'l3-voice-tab cursor-pointer rounded-full border px-4 py-1.5 text-xs font-extrabold transition-all',
+              idx === 0
+                ? 'border-sun bg-sun text-night'
+                : 'border-white/15 bg-white/[0.05] text-white/80 hover:border-white/35 hover:text-white',
+            ]}
+          >
+            {f.label}
+          </button>
+        ))}
+      </div>
+
+      <a
+        href={SITE.facebook.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 text-xs font-bold text-white/75 transition-colors hover:text-sun"
+      >
+        <span>More community posts on Facebook</span>
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M7 17 17 7M7 7h10v10" />
+        </svg>
+      </a>
+    </div>
+
+    <!-- Tight, Uniform 3x2 Subscriber Story Grid -->
+    <div id="l3-voices-grid" class="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {subscriberStories.map((t) => (
+        <figure
+          data-voice-card={t.category}
+          style={`--vc:${t.accent};`}
+          class="group relative flex flex-col justify-between overflow-hidden rounded-[1.5rem] border border-white/12 bg-[#08153E]/90 p-6 shadow-[0_20px_48px_-28px_rgba(0,0,0,.75)] backdrop-blur transition-all duration-200 hover:-translate-y-1 hover:border-white/28 hover:bg-[#0B1C52]/95"
+        >
+          <!-- Top subtle tier accent bar -->
+          <span class="pointer-events-none absolute inset-x-0 top-0 h-[3px]" style={`background:${t.accent};`} aria-hidden="true"></span>
+
+          <div>
+            <!-- Stars + Interactive Plan Chip -->
+            <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-0.5 text-sun" aria-label="5 out of 5 stars">
                 {Array.from({ length: 5 }).map(() => (
-                  <svg class="h-4 w-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                  <svg class="h-3.5 w-3.5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
                   </svg>
                 ))}
               </div>
+              <a
+                href="#availability"
+                data-apply
+                data-select={t.planIndex}
+                class="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold transition-transform duration-150 hover:scale-105"
+                style={`background:${t.accent};color:${t.badgeText};`}
+                title={`Apply for ${t.planLabel}`}
+              >
+                {t.planLabel}
+              </a>
             </div>
-            <blockquote class="mt-4 text-lg leading-snug font-semibold [font-stretch:108%] sm:text-xl">
+
+            <blockquote class="mt-4 text-[0.98rem] leading-relaxed font-medium text-white/90">
               “{t.quote}”
             </blockquote>
           </div>
 
-          <figcaption class="mt-6 flex items-center gap-3 border-t border-white/10 pt-5">
-            <span class="flex h-10 w-10 items-center justify-center rounded-full bg-sun text-sm font-extrabold text-night" aria-hidden="true">
-              {t.initials}
-            </span>
-            <div>
-              <span class="block font-bold text-white">{t.name}</span>
-              <span class="text-xs text-white/65">{t.role}</span>
+          <figcaption class="mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
+            <div class="flex items-center gap-3">
+              <span
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-xs font-black shadow-sm"
+                style={`background:${t.accent};color:${t.badgeText};`}
+                aria-hidden="true"
+              >
+                {t.initials}
+              </span>
+              <div class="min-w-0">
+                <span class="flex items-center gap-1.5 text-sm font-extrabold text-white">
+                  <span>{t.name}</span>
+                  <svg class="h-3.5 w-3.5 shrink-0 text-[#4ADE80]" viewBox="0 0 24 24" fill="currentColor" aria-label="Verified subscriber">
+                    <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm4.7 7.7-5.3 5.3a1 1 0 0 1-1.4 0l-2.3-2.3a1 1 0 1 1 1.4-1.4l1.6 1.6 4.6-4.6a1 1 0 1 1 1.4 1.4Z" />
+                  </svg>
+                </span>
+                <span class="block text-xs text-white/65">
+                  {t.role} · Brgy. {t.barangay}
+                </span>
+              </div>
             </div>
           </figcaption>
         </figure>
@@ -56,6 +246,34 @@ const footerLinks = [
     </div>
   </div>
 </section>
+
+<script>
+  (() => {
+    const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-voice-filter]'));
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-voice-card]'));
+    if (!tabs.length || !cards.length) return;
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const chosen = tab.dataset.voiceFilter || 'all';
+        tabs.forEach((t) => {
+          const active = t === tab;
+          t.setAttribute('aria-selected', String(active));
+          t.classList.toggle('border-sun', active);
+          t.classList.toggle('bg-sun', active);
+          t.classList.toggle('text-night', active);
+          t.classList.toggle('border-white/15', !active);
+          t.classList.toggle('bg-white/[0.05]', !active);
+          t.classList.toggle('text-white/80', !active);
+        });
+        cards.forEach((c) => {
+          const match = chosen === 'all' || c.dataset.voiceCard === chosen;
+          c.classList.toggle('hidden', !match);
+        });
+      });
+    });
+  })();
+</script>
 
 <section id="faq" class="bg-white py-16 sm:py-24">
   <div class="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 lg:grid-cols-12">

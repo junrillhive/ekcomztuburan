@@ -5,7 +5,7 @@ import Hero from '../components/landing3/Hero.astro';
 import Plans from '../components/landing3/Plans.astro';
 import Uses from '../components/landing3/Uses.astro';
 import Included from '../components/landing3/Included.astro';
-import Coverage from '../components/landing3/Coverage.astro';
+import ApplicationSection from '../components/landing3/ApplicationSection.astro';
 import Closing from '../components/landing3/Closing.astro';
 import { L2_PLANS } from '../data/landing3';
 import { SITE } from '../data/site';
@@ -42,7 +42,7 @@ const schema = {
     <Plans />
     <Uses />
     <Included />
-    <Coverage />
+    <ApplicationSection />
   </main>
   <Closing />
   <script is:inline type="application/json" id="l2-plans" set:html={JSON.stringify(L2_PLANS)}></script>

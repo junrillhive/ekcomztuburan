@@ -1,5 +1,5 @@
 ﻿---
-import { BENEFITS, SITE, STEPS } from '../../data/site';
+import { SITE, STEPS } from '../../data/site';
 
 const icons: Record<string, string> = {
   infinity: 'M18.2 8.4c2.6 0 4.3 1.6 4.3 3.6s-1.7 3.6-4.3 3.6c-3.9 0-8.5-7.2-12.4-7.2-2.6 0-4.3 1.6-4.3 3.6s1.7 3.6 4.3 3.6c3.9 0 8.5-7.2 12.4-7.2z',
@@ -10,21 +10,79 @@ const icons: Record<string, string> = {
   headset: 'M4 15v-3a8 8 0 0 1 16 0v3M4 15h3v5H4zM17 15h3v5h-3z',
 };
 
-const [unlimited, speeds, install, noLockIn, multiDevice, support] = BENEFITS;
-const middleCards = [
-  { item: install, stat: '₱0', unit: 'Setup fee', accentClass: 'text-express' },
-  { item: noLockIn, stat: '0 mo', unit: 'Contract', accentClass: 'text-signal' },
-  { item: multiDevice, stat: '30+', unit: 'Devices', accentClass: 'text-night' },
-];
+const includedCards = [
+  {
+    icon: 'infinity',
+    accent: '#15803D',
+    stat: 'Unlimited',
+    title: 'True Unlimited Data',
+    description: 'Stream, download, work, and game all day with zero monthly data caps or speed throttling.',
+    perk: 'No peak-hour slowdowns',
+  },
+  {
+    icon: 'zap',
+    accent: '#1D4ED8',
+    stat: '10–300 Mbps',
+    title: 'Pure Fiber Stability',
+    description: 'Consistent fiber-to-the-home speeds engineered for low-ping gaming and crisp HD video calls.',
+    perk: 'Fast upload & download',
+  },
+  {
+    icon: 'wrench',
+    accent: '#C2410C',
+    stat: '₱0 Setup',
+    title: 'Free Installation',
+    description: 'Skip upfront setup charges—our local technicians handle your home fiber drop and router setup.',
+    perk: 'Fiber modem/ONU included',
+  },
+  {
+    icon: 'unlock',
+    accent: '#6D28D9',
+    stat: '0 mo',
+    title: 'No Lock-In Period',
+    description: 'Enjoy flexible monthly fiber with zero 24-month contracts and zero early termination fees.',
+    perk: 'Upgrade speed anytime',
+  },
+  {
+    icon: 'devices',
+    accent: '#0369A1',
+    stat: '30+ Devices',
+    title: 'Multi-Device Ready',
+    description: 'Connect laptops, phones, smart TVs, tablets, POS terminals, and CCTV cameras simultaneously.',
+    perk: 'Whole-home Wi-Fi ready',
+  },
+  {
+    icon: 'headset',
+    accent: '#BE185D',
+    stat: 'Tuburan',
+    title: 'Local Technical Support',
+    description: 'Talk straight to our neighborhood EKCOMZ crew—fast responses without call-center hold queues.',
+    perk: 'Direct phone & Messenger',
+  },
+] as const;
+
+const bonusPerks = [
+  'Free Wi-Fi Fiber Modem (ONU)',
+  '1–3 Day Local Activation',
+  'Free Plan Upgrades',
+  'No Hidden Monthly Fees',
+] as const;
+
+const stepOrbs = [
+  { bg: 'linear-gradient(135deg, #1D4ED8 0%, #38BDF8 100%)', glow: 'rgba(56, 189, 248, 0.55)' },
+  { bg: 'linear-gradient(135deg, #4F46E5 0%, #8B5CF6 100%)', glow: 'rgba(139, 92, 246, 0.55)' },
+  { bg: 'linear-gradient(135deg, #A21CAF 0%, #EC4899 100%)', glow: 'rgba(236, 72, 153, 0.55)' },
+  { bg: 'linear-gradient(135deg, #F97316 0%, #FFC21A 100%)', glow: 'rgba(255, 194, 26, 0.55)' },
+] as const;
 ---
 
-<section id="included" class="relative overflow-hidden bg-mist py-16 sm:py-24">
+<section id="included" class="relative overflow-hidden bg-mist py-14 sm:py-20">
   <div class="mx-auto max-w-7xl px-5 sm:px-8">
-    <!-- Balanced Header + Zero-Surprise Proof Ledger -->
-    <div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+    <!-- Tight Header + Compact 3-Stat Ledger -->
+    <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
       <div class="max-w-2xl">
         <p class="text-xs font-extrabold tracking-widest text-express uppercase">Every Plan Includes</p>
-        <h2 class="l2-h2 l2-reveal mt-2 max-w-[22ch]">
+        <h2 class="l2-h2 l2-reveal mt-1.5 max-w-[22ch]">
           What comes with{' '}
           <span class="l2-title-swoosh-wrap">
             <span class="l2-title-accent l2-title-accent-light">every plan</span>
@@ -35,196 +93,174 @@ const middleCards = [
         </h2>
       </div>
 
-      <dl class="l2-reveal grid grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-white px-2 py-4 shadow-[0_14px_32px_-24px_rgba(10,26,74,.28)] sm:min-w-[23rem]">
-        <div class="px-4 text-center">
-          <dt class="text-[11px] font-bold tracking-wider text-slate2 uppercase">Install Fee</dt>
-          <dd class="mt-0.5 text-2xl font-black italic text-express [font-stretch:120%] sm:text-3xl">₱0</dd>
+      <dl class="l2-reveal grid grid-cols-3 divide-x divide-line rounded-2xl border border-line bg-white px-2 py-3 shadow-[0_12px_28px_-22px_rgba(10,26,74,.28)] sm:min-w-[22rem]">
+        <div class="px-3.5 text-center">
+          <dt class="text-[10px] font-bold tracking-wider text-slate2 uppercase">Install Fee</dt>
+          <dd class="mt-0.5 text-xl font-black italic text-express [font-stretch:120%] sm:text-2xl">₱0</dd>
         </div>
-        <div class="px-4 text-center">
-          <dt class="text-[11px] font-bold tracking-wider text-slate2 uppercase">Data Caps</dt>
-          <dd class="mt-0.5 text-2xl font-black italic text-night [font-stretch:120%] sm:text-3xl">None</dd>
+        <div class="px-3.5 text-center">
+          <dt class="text-[10px] font-bold tracking-wider text-slate2 uppercase">Data Caps</dt>
+          <dd class="mt-0.5 text-xl font-black italic text-night [font-stretch:120%] sm:text-2xl">None</dd>
         </div>
-        <div class="px-4 text-center">
-          <dt class="text-[11px] font-bold tracking-wider text-slate2 uppercase">Lock-In</dt>
-          <dd class="mt-0.5 text-2xl font-black italic text-signal [font-stretch:120%] sm:text-3xl">0 mo</dd>
+        <div class="px-3.5 text-center">
+          <dt class="text-[10px] font-bold tracking-wider text-slate2 uppercase">Lock-In</dt>
+          <dd class="mt-0.5 text-xl font-black italic text-signal [font-stretch:120%] sm:text-2xl">0 mo</dd>
         </div>
       </dl>
     </div>
 
-    <!-- Asymmetric 12-Column Editorial Bento -->
-    <div class="l2-benefits mt-12 grid grid-cols-1 gap-5 lg:grid-cols-12">
-      <!-- 01 · Hero Dark Anchor Card (7 cols): Unlimited Internet -->
-      <article class="l2-benefit l2-benefit-hero relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] bg-night p-7 text-white shadow-[0_28px_64px_-28px_rgba(10,26,74,.65)] sm:p-9 lg:col-span-7">
-        <!-- Subtle architectural fiber lines tucked cleanly on the right edge -->
-        <svg class="pointer-events-none absolute -right-12 -bottom-6 h-48 w-56 opacity-20" viewBox="0 0 240 200" fill="none" aria-hidden="true">
-          <path d="M55 36 H240" stroke="#FFC21A" stroke-width="6" stroke-linecap="round" />
-          <path d="M25 84 H240" stroke="#1D4ED8" stroke-width="10" stroke-linecap="round" />
-          <path d="M75 132 H240" stroke="#FF8A00" stroke-width="5" stroke-linecap="round" />
-          <path d="M40 176 H240" stroke="#60A5FA" stroke-width="7" stroke-linecap="round" />
-        </svg>
+    <!-- Uniform, Tight 3x2 Precision Feature Grid -->
+    <ul class="l2-benefits mt-9 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {includedCards.map((card) => (
+        <li
+          class="l2-benefit relative flex flex-col justify-between overflow-hidden rounded-[1.35rem] border border-line bg-white p-5 shadow-[0_14px_34px_-26px_rgba(10,26,74,.32)] sm:p-6"
+          style={`--c:${card.accent}`}
+        >
+          <!-- Consistent top accent bar -->
+          <span class="pointer-events-none absolute inset-x-0 top-0 h-[3px]" style={`background:${card.accent}`} aria-hidden="true"></span>
 
-        <div class="relative flex items-start justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <span class="grid h-11 w-11 place-items-center rounded-xl bg-white/10 text-sun ring-1 ring-white/15" aria-hidden="true">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d={icons[unlimited.icon]} />
-              </svg>
-            </span>
-            <span class="text-xs font-extrabold tracking-widest text-sun uppercase">{unlimited.eyebrow}</span>
-          </div>
-          <span class="rounded-full bg-sun/15 px-3 py-1 text-xs font-bold text-sun ring-1 ring-sun/30">
-            Zero Throttling
-          </span>
-        </div>
-
-        <div class="relative mt-8">
-          <h3 class="text-2xl font-black tracking-tight text-white [font-stretch:118%] sm:text-[1.85rem]">
-            {unlimited.title}
-          </h3>
-          <p class="mt-3 max-w-[46ch] text-base leading-relaxed text-white/75">
-            {unlimited.description}
-          </p>
-        </div>
-
-        <div class="relative mt-7 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-white/12 pt-5 text-sm font-semibold text-white/90">
-          <span class="inline-flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-sun" aria-hidden="true"></span>
-            Unlimited daily downloads
-          </span>
-          <span class="inline-flex items-center gap-2">
-            <span class="h-2 w-2 rounded-full bg-signal" aria-hidden="true"></span>
-            No peak-hour slowdowns
-          </span>
-        </div>
-      </article>
-
-      <!-- 02 · High-Contrast Speed Card (5 cols): Fast & Stable Speeds -->
-      <article class="l2-benefit relative flex flex-col justify-between overflow-hidden rounded-[1.75rem] border border-line bg-white p-7 shadow-[0_20px_48px_-30px_rgba(10,26,74,.32)] sm:p-9 lg:col-span-5">
-        <div class="flex items-start justify-between gap-4">
-          <div class="flex items-center gap-3">
-            <span class="grid h-11 w-11 place-items-center rounded-xl bg-mist text-express ring-1 ring-line" aria-hidden="true">
-              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d={icons[speeds.icon]} />
-              </svg>
-            </span>
-            <span class="text-xs font-extrabold tracking-widest text-express uppercase">{speeds.eyebrow}</span>
-          </div>
-        </div>
-
-        <div class="mt-6">
-          <p class="flex items-baseline gap-2">
-            <span class="l2-speed text-5xl text-night sm:text-[3.5rem]">10–300</span>
-            <span class="text-lg font-extrabold text-express [font-stretch:115%]">Mbps</span>
-          </p>
-          <h3 class="mt-4 text-xl font-extrabold text-night [font-stretch:114%] sm:text-2xl">
-            {speeds.title}
-          </h3>
-          <p class="mt-2.5 max-w-[38ch] leading-relaxed text-slate2">
-            {speeds.description}
-          </p>
-        </div>
-      </article>
-
-      <!-- 03–05 · Clean Three-Column Metric Row (4 + 4 + 4 cols) -->
-      {middleCards.map(({ item, stat, unit, accentClass }) => (
-        <article class="l2-benefit relative flex flex-col justify-between rounded-[1.5rem] border border-line bg-white p-7 shadow-[0_18px_40px_-28px_rgba(10,26,74,.28)] lg:col-span-4">
           <div>
-            <div class="flex items-center justify-between gap-3 border-b border-line/80 pb-5">
-              <span class="grid h-10 w-10 place-items-center rounded-xl bg-mist text-night ring-1 ring-line" aria-hidden="true">
+            <!-- Identical Top Icon + Key Stat Row -->
+            <div class="flex items-center justify-between gap-3">
+              <span
+                class="grid h-10 w-10 shrink-0 place-items-center rounded-xl text-white shadow-[0_10px_20px_-10px_var(--c)]"
+                style={`background:${card.accent}`}
+                aria-hidden="true"
+              >
                 <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d={icons[item.icon]} />
+                  <path d={icons[card.icon]} />
                 </svg>
               </span>
-              <div class="text-right">
-                <span class:list={['block pr-1 text-3xl leading-none font-black italic [font-stretch:120%]', accentClass]}>
-                  {stat}
-                </span>
-                <span class="mt-1 block text-[11px] font-bold tracking-wider text-slate2 uppercase">{unit}</span>
-              </div>
+              <span
+                class="rounded-full px-3 py-1 text-xs font-extrabold italic [font-stretch:115%]"
+                style={`background:color-mix(in srgb, ${card.accent} 10%, white); color:${card.accent}`}
+              >
+                {card.stat}
+              </span>
             </div>
 
-            <p class="mt-5 text-[11px] font-extrabold tracking-widest text-slate2 uppercase">{item.eyebrow}</p>
-            <h3 class="mt-1.5 text-xl font-extrabold text-night [font-stretch:114%]">{item.title}</h3>
-            <p class="mt-2.5 leading-relaxed text-slate2">{item.description}</p>
+            <!-- Uniform Title + Tight 2-Line Description -->
+            <h3 class="mt-4 text-lg font-extrabold text-night [font-stretch:112%] sm:text-[1.2rem]">
+              {card.title}
+            </h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-slate2">
+              {card.description}
+            </p>
           </div>
-        </article>
+
+          <!-- Uniform Bottom Check Guarantee -->
+          <p class="mt-4 flex items-center gap-2 border-t border-line/75 pt-3 text-xs font-bold text-night/85">
+            <svg class="h-3.5 w-3.5 shrink-0" style={`color:${card.accent}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 6 9 17l-5-5" />
+            </svg>
+            <span>{card.perk}</span>
+          </p>
+        </li>
       ))}
+    </ul>
 
-      <!-- 06 · Full-Width Signature Local Support Bar (12 cols) -->
-      <article class="l2-benefit relative overflow-hidden rounded-[1.75rem] border border-line bg-white p-7 shadow-[0_20px_48px_-30px_rgba(10,26,74,.3)] sm:p-8 lg:col-span-12">
-        <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div class="flex items-start gap-4 sm:gap-5">
-            <span class="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-express text-white shadow-[0_12px_24px_-10px_rgba(29,78,216,.6)]" aria-hidden="true">
-              <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <path d={icons[support.icon]} />
-              </svg>
-            </span>
-            <div>
-              <div class="flex flex-wrap items-center gap-2.5">
-                <span class="text-xs font-extrabold tracking-widest text-express uppercase">{support.eyebrow}</span>
-                <span class="inline-flex items-center gap-1.5 rounded-full bg-mist px-2.5 py-0.5 text-xs font-bold text-night">
-                  <span class="h-1.5 w-1.5 rounded-full bg-[#15803D]" aria-hidden="true"></span>
-                  Based in {SITE.location}
-                </span>
-              </div>
-              <h3 class="mt-1.5 text-xl font-extrabold text-night [font-stretch:114%] sm:text-2xl">
-                {support.title}
-              </h3>
-              <p class="mt-1.5 max-w-[58ch] leading-relaxed text-slate2">
-                {support.description}
-              </p>
-            </div>
-          </div>
+    <!-- Compact Bonus Inclusions & Direct Local Support Strip -->
+    <div class="mt-5 flex flex-col gap-4 rounded-2xl bg-night px-5 py-4 text-white shadow-[0_20px_44px_-24px_rgba(10,26,74,.65)] lg:flex-row lg:items-center lg:justify-between lg:px-6">
+      <ul class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold text-white/90 sm:text-sm">
+        {bonusPerks.map((perk) => (
+          <li class="inline-flex items-center gap-2">
+            <span class="h-1.5 w-1.5 rounded-full bg-sun" aria-hidden="true"></span>
+            <span>{perk}</span>
+          </li>
+        ))}
+      </ul>
 
-          <div class="flex flex-wrap items-center gap-3 lg:shrink-0">
-            <a href={SITE.phones[0].href} class="l2-btn l2-btn-night !min-h-11 !px-5 text-sm">
-              Call {SITE.phones[0].display}
-            </a>
-            <a
-              href={SITE.facebook.messengerUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="l2-btn !min-h-11 bg-mist !px-5 text-sm text-night ring-1 ring-line hover:bg-express hover:text-white hover:ring-express"
-            >
-              Message on Facebook
-            </a>
-          </div>
-        </div>
-      </article>
+      <div class="flex shrink-0 flex-wrap items-center gap-2.5">
+        <a href={SITE.phones[0].href} class="l2-btn l2-btn-sun !min-h-9 !px-4 text-xs whitespace-nowrap">
+          Call {SITE.phones[0].display}
+        </a>
+        <a
+          href={SITE.facebook.messengerUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="l2-btn l2-btn-ghost !min-h-9 !px-4 text-xs whitespace-nowrap"
+        >
+          Message Us
+        </a>
+      </div>
     </div>
   </div>
 </section>
 
-<section id="steps" class="relative overflow-hidden border-t border-line bg-white py-16 sm:py-24">
-  <div class="mx-auto max-w-7xl px-5 sm:px-8">
-    <p class="text-xs font-extrabold tracking-widest text-express uppercase">Fast Local Setup</p>
-    <h2 class="l2-h2 l2-reveal mt-2 max-w-[24ch]">
-      From message to online in{' '}
-      <span class="l2-title-swoosh-wrap">
-        <span class="l2-title-accent l2-title-accent-light">four steps</span>
-        <svg class="l2-title-swoosh" viewBox="0 0 300 30" preserveAspectRatio="none" fill="none" aria-hidden="true">
-          <path d="M4 22 C 70 6, 160 4, 296 14" pathLength="100" />
-        </svg>
-      </span>
-    </h2>
-    <p class="l2-reveal mt-3 max-w-[38rem] text-base text-slate2 sm:text-lg">
-      Most homes are connected within 1 to 3 days of confirming coverage.
-    </p>
+<section id="steps" class="relative overflow-hidden bg-gradient-to-b from-[#071338] via-night to-[#050d2b] py-16 text-white sm:py-22">
+  <!-- Subtle luminous spectrum aurora behind the centered timeline -->
+  <div
+    class="pointer-events-none absolute top-1/2 left-1/2 h-[28rem] w-[62rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(closest-side,rgba(29,78,216,0.34),rgba(124,58,237,0.18)_45%,transparent_75%)]"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent"
+    aria-hidden="true"
+  ></div>
 
-    <ol id="l2-steps" class="relative mt-14 grid gap-8 md:grid-cols-4 md:gap-6">
-      <span class="absolute top-8 right-[12%] left-[12%] hidden h-2 rounded-full bg-line md:block" aria-hidden="true"></span>
-      <span id="l2-steps-line" class="absolute top-8 right-[12%] left-[12%] hidden h-2 origin-left rounded-full bg-gradient-to-r from-express via-signal to-sun md:block" aria-hidden="true"></span>
-      {STEPS.map((s, i) => (
-        <li class="l2-step relative flex gap-5 md:flex-col md:items-center md:text-center">
-          <span class="l2-step-num relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-night text-2xl font-black text-white ring-8 ring-white [font-stretch:115%]">
-            {i + 1}
-          </span>
-          <div>
-            <h3 class="text-xl font-bold [font-stretch:112%]">{s.title}</h3>
-            <p class="mt-2 max-w-[30ch] leading-relaxed text-slate2">{s.description}</p>
-          </div>
-        </li>
-      ))}
+  <div class="relative mx-auto max-w-6xl px-5 text-center sm:px-8">
+    <!-- Centered Header Block -->
+    <div class="mx-auto flex max-w-2xl flex-col items-center text-center">
+      <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-1 text-xs font-extrabold tracking-widest text-sun uppercase backdrop-blur">
+        <span class="h-1.5 w-1.5 rounded-full bg-sun shadow-[0_0_8px_#FFC21A]" aria-hidden="true"></span>
+        Fast Local Setup
+      </p>
+      <h2 class="l2-h2 l2-reveal mt-3 text-white">
+        From message to online in{' '}
+        <span class="l2-title-swoosh-wrap">
+          <span class="l2-title-accent l2-title-accent-dark">four steps</span>
+          <svg class="l2-title-swoosh" viewBox="0 0 300 30" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path d="M4 22 C 70 6, 160 4, 296 14" pathLength="100" />
+          </svg>
+        </span>
+      </h2>
+      <p class="l2-reveal mt-3 max-w-[36rem] text-base text-white/75 sm:text-lg">
+        Most homes are connected within 1 to 3 days of confirming coverage.
+      </p>
+    </div>
+
+    <!-- Centered 4-Step Timeline with Seamless Glowing Spectrum Rail -->
+    <ol id="l2-steps" class="relative mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      <span
+        class="pointer-events-none absolute top-8 right-[12.5%] left-[12.5%] hidden h-1.5 -translate-y-1/2 rounded-full bg-white/15 lg:block"
+        aria-hidden="true"
+      ></span>
+      <span
+        id="l2-steps-line"
+        class="pointer-events-none absolute top-8 right-[12.5%] left-[12.5%] hidden h-1.5 -translate-y-1/2 origin-left rounded-full lg:block"
+        style="background: linear-gradient(90deg, #38BDF8 0%, #3B82F6 22%, #8B5CF6 48%, #EC4899 74%, #F97316 89%, #FFC21A 100%); box-shadow: 0 0 18px rgba(139, 92, 246, 0.55);"
+        aria-hidden="true"
+      ></span>
+
+      {STEPS.map((s, i) => {
+        const orb = stepOrbs[i % stepOrbs.length];
+        return (
+          <li class="l2-step relative flex flex-col items-center text-center">
+            <span
+              class="l2-step-num relative z-10 flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-2xl font-black text-white ring-[6px] ring-night [font-stretch:115%]"
+              style={`background: ${orb.bg}; box-shadow: 0 0 28px -4px ${orb.glow};`}
+            >
+              {i + 1}
+            </span>
+            <h3 class="mt-5 text-lg font-extrabold text-white [font-stretch:112%] sm:text-xl">
+              {s.title}
+            </h3>
+            <p class="mx-auto mt-2 max-w-[26ch] text-sm leading-relaxed text-white/75 sm:text-[0.95rem]">
+              {s.description}
+            </p>
+          </li>
+        );
+      })}
     </ol>
+
+    <!-- Centered CTA Anchor -->
+    <div class="l2-reveal mt-10 flex justify-center">
+      <a href="#availability" class="l2-btn l2-btn-sun l2-shine !min-h-11 !px-6 text-sm">
+        Check coverage at your address
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 5v14M5 12l7 7 7-7" />
+        </svg>
+      </a>
+    </div>
   </div>
 </section>

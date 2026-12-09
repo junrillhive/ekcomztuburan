@@ -1,0 +1,953 @@
+---
+import { COVERAGE_NODES, SITE } from '../../data/site';
+import { L2_PLANS, DEFAULT_INDEX, peso, daily } from '../../data/landing3';
+
+const defaultPlan = L2_PLANS[DEFAULT_INDEX];
+const timeSlots = [
+  { id: 'ASAP (Next Available)', label: 'ASAP', sub: 'Next open slot' },
+  { id: 'Morning (8 AM – 12 PM)', label: 'Morning', sub: '8 AM – 12 PM' },
+  { id: 'Afternoon (1 PM – 5 PM)', label: 'Afternoon', sub: '1 PM – 5 PM' },
+  { id: 'Weekend', label: 'Weekend', sub: 'Sat or Sun' },
+] as const;
+---
+
+<section id="availability" class="relative overflow-hidden bg-white py-16 sm:py-22">
+  <!-- Delicate architectural ambient accents -->
+  <div
+    class="pointer-events-none absolute -top-32 right-0 h-[28rem] w-[28rem] rounded-full bg-[radial-gradient(closest-side,rgba(29,78,216,0.08),transparent_70%)]"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute bottom-0 -left-24 h-[26rem] w-[26rem] rounded-full bg-[radial-gradient(closest-side,rgba(255,138,0,0.08),transparent_70%)]"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative z-10 mx-auto max-w-7xl px-5 sm:px-8">
+    <!-- Centered Editorial Heading -->
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="inline-flex items-center gap-2 rounded-full border border-line bg-mist px-3.5 py-1 text-xs font-extrabold tracking-widest text-express uppercase">
+        <span class="l2-live relative h-2 w-2 rounded-full bg-[#15803D]" aria-hidden="true"></span>
+        Interactive Online Application · 60 Seconds
+      </p>
+      <h2 class="l2-h2 l2-reveal mt-3">
+        Apply for{' '}
+        <span class="l2-title-swoosh-wrap">
+          <span class="l2-title-accent l2-title-accent-light">Express Fiber</span>
+          <svg class="l2-title-swoosh" viewBox="0 0 300 30" preserveAspectRatio="none" fill="none" aria-hidden="true">
+            <path d="M4 22 C 70 6, 160 4, 296 14" pathLength="100" />
+          </svg>
+        </span>
+      </h2>
+      <p class="l2-reveal mt-3 text-base text-slate2 sm:text-lg">
+        Build your home or business fiber application in three quick steps—see your exact monthly rate and ₱0 setup summary live.
+      </p>
+    </div>
+
+    <!-- Main 12-Column Interactive Application Studio -->
+    <div
+      id="l3-app-root"
+      style={`--app-c:${defaultPlan.bg};--app-on:${defaultPlan.on};`}
+      class="mt-8 grid items-start gap-6 lg:grid-cols-12"
+    >
+      <!-- LEFT (7 cols): Interactive 3-Step Guided Application Form -->
+      <div class="overflow-hidden rounded-[2rem] border border-line bg-[#F8FAFF] shadow-[0_24px_64px_-34px_rgba(10,26,74,.3)] lg:col-span-7">
+        <!-- Interactive Stepper Progress Header -->
+        <div class="border-b border-line bg-white px-5 py-4 sm:px-7">
+          <ol class="grid grid-cols-3 gap-2" aria-label="Application steps">
+            {[
+              { n: 1, title: 'Choose Plan' },
+              { n: 2, title: 'Location' },
+              { n: 3, title: 'Your Details' },
+            ].map((st) => (
+              <li>
+                <button
+                  type="button"
+                  data-app-goto={st.n}
+                  aria-current={st.n === 1 ? 'step' : undefined}
+                  class:list={[
+                    'l3-step-tab flex w-full cursor-pointer items-center gap-2.5 rounded-xl px-3 py-2 text-left transition-all',
+                    st.n === 1
+                      ? 'bg-night text-white shadow-sm'
+                      : 'bg-mist/80 text-slate2 hover:bg-mist hover:text-night',
+                  ]}
+                >
+                  <span
+                    data-step-badge={st.n}
+                    class:list={[
+                      'flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-black',
+                      st.n === 1 ? 'bg-sun text-night' : 'bg-white text-night ring-1 ring-line',
+                    ]}
+                  >
+                    {st.n}
+                  </span>
+                  <span class="truncate text-xs font-extrabold sm:text-sm">{st.title}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+          <!-- Animated thin step progress bar -->
+          <div class="mt-3 h-1 overflow-hidden rounded-full bg-line">
+            <div
+              id="l3-step-bar"
+              class="h-full w-full origin-left rounded-full transition-transform duration-300"
+              style="transform: scaleX(0.333); background: linear-gradient(90deg, #1D4ED8, #7C3AED, #EC4899, #FF8A00);"
+            ></div>
+          </div>
+        </div>
+
+        <form id="l3-app-form" novalidate class="p-5 sm:p-7">
+          <!-- ==================== STEP 1: PLAN & ACCOUNT TYPE ==================== -->
+          <div data-app-panel="1" class="space-y-6">
+            <!-- Account Type Toggle -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="text-lg font-extrabold text-night [font-stretch:112%]">1. Select your fiber speed</h3>
+                <p class="text-sm text-slate2">Tap any tier below—your pass updates live on the right.</p>
+              </div>
+              <div class="inline-flex rounded-full border border-line bg-white p-1" role="group" aria-label="Account type">
+                <button
+                  type="button"
+                  data-app-type="Home / Residential"
+                  aria-pressed="true"
+                  class="l3-type-btn cursor-pointer rounded-full bg-night px-3.5 py-1.5 text-xs font-extrabold text-white transition-colors"
+                >
+                  Home
+                </button>
+                <button
+                  type="button"
+                  data-app-type="Business / Shop"
+                  aria-pressed="false"
+                  class="l3-type-btn cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-extrabold text-slate2 transition-colors hover:text-night"
+                >
+                  Business
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive 8-Plan Tactile Tile Selector -->
+            <div class="grid grid-cols-2 gap-2.5 sm:grid-cols-4" role="radiogroup" aria-label="Express Home Fiber plans">
+              {L2_PLANS.map((plan, idx) => (
+                <button
+                  type="button"
+                  role="radio"
+                  aria-checked={idx === DEFAULT_INDEX ? 'true' : 'false'}
+                  data-app-plan={idx}
+                  style={`--pc:${plan.bg};--pon:${plan.on};`}
+                  class:list={[
+                    'l3-plan-tile group relative flex cursor-pointer flex-col items-start rounded-2xl border-2 p-3.5 text-left transition-all duration-150',
+                    idx === DEFAULT_INDEX
+                      ? 'border-[var(--pc)] bg-white ring-2 ring-[var(--pc)]/20'
+                      : 'border-line bg-white/90 hover:border-slate2/40 hover:bg-white',
+                  ]}
+                >
+                  <span class="pointer-events-none absolute inset-x-0 top-0 h-1 rounded-t-xl" style={`background:${plan.bg};`} aria-hidden="true"></span>
+                  <div class="flex w-full items-center justify-between gap-1">
+                    <span class="text-[11px] font-extrabold tracking-wide text-slate2 uppercase">{plan.name}</span>
+                    {plan.popular && (
+                      <span class="rounded-full bg-sun px-1.5 py-0.5 text-[9px] font-black text-night uppercase">Top</span>
+                    )}
+                  </div>
+                  <p class="mt-1.5 flex items-baseline gap-1">
+                    <span class="l2-speed text-2xl text-night">{plan.speed}</span>
+                    <span class="text-[11px] font-extrabold text-slate2">Mbps</span>
+                  </p>
+                  <p class="mt-1 text-xs font-extrabold" style={`color:${plan.on === '#0A1A4A' ? '#B45309' : plan.bg};`}>
+                    {peso(plan.price)}<span class="font-semibold text-slate2">/mo</span>
+                  </p>
+                </button>
+              ))}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+              <p class="text-xs font-semibold text-slate2">
+                Selected: <strong id="l3-step1-recap" class="text-night">{defaultPlan.name} · {defaultPlan.speed} Mbps ({peso(defaultPlan.price)}/mo)</strong>
+              </p>
+              <button
+                type="button"
+                data-app-next="2"
+                class="l2-btn l2-btn-night !min-h-11 !px-6 text-sm"
+              >
+                Continue to Location
+                <svg class="h-4 w-4 text-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- ==================== STEP 2: LIVE COVERAGE & SCHEDULE ==================== -->
+          <div data-app-panel="2" hidden class="space-y-5">
+            <div>
+              <h3 class="text-lg font-extrabold text-night [font-stretch:112%]">2. Verify your Tuburan location</h3>
+              <p class="text-sm text-slate2">Search or tap your barangay for instant fiber readiness status.</p>
+            </div>
+
+            <!-- Live Searchable Barangay Input -->
+            <div>
+              <div class="mb-1.5 flex items-center justify-between gap-2">
+                <label for="l3-barangay" class="text-xs font-extrabold tracking-wider text-night/80 uppercase">
+                  Barangay in Tuburan <span class="text-[#B91C1C]">*</span>
+                </label>
+                <span class="text-[11px] font-bold text-slate2">{COVERAGE_NODES.length} active fiber areas</span>
+              </div>
+              <div class="relative">
+                <svg class="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-slate2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8" />
+                  <path d="m21 21-4.3-4.3" />
+                </svg>
+                <input
+                  id="l3-barangay"
+                  name="barangay"
+                  type="text"
+                  class="l2-input !pl-10"
+                  placeholder="Type to search (e.g., Poblacion, Mangga, Putat...)"
+                  autocomplete="address-level3"
+                  required
+                />
+              </div>
+              <p class="mt-1.5 hidden text-sm text-[#B91C1C]" data-l3-error="l3-barangay">
+                Please select or enter your barangay.
+              </p>
+
+              <!-- Live Coverage Status Feedback Banner -->
+              <div
+                id="l3-coverage-status"
+                hidden
+                class="mt-2.5 flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs font-bold"
+              ></div>
+
+              <!-- Searchable Live Barangay Pills -->
+              <div id="l3-brgy-list" class="mt-3 flex flex-wrap gap-1.5" role="group" aria-label="Quick select Tuburan barangay">
+                {COVERAGE_NODES.map((node) => (
+                  <button
+                    type="button"
+                    data-l3-brgy={node.name}
+                    class="l3-brgy-pill cursor-pointer rounded-full border border-line bg-white px-3 py-1 text-xs font-bold text-night transition-colors hover:border-express hover:bg-express hover:text-white"
+                  >
+                    {node.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <!-- Street / Sitio / Landmark -->
+            <div>
+              <label for="l3-address" class="mb-1.5 block text-xs font-extrabold tracking-wider text-night/80 uppercase">
+                Street, Purok / Sitio &amp; Nearest Landmark <span class="text-[#B91C1C]">*</span>
+              </label>
+              <input
+                id="l3-address"
+                name="address"
+                type="text"
+                class="l2-input"
+                placeholder="e.g., Sitio Centro, green gate across barangay hall"
+                autocomplete="street-address"
+                required
+              />
+              <p class="mt-1.5 hidden text-sm text-[#B91C1C]" data-l3-error="l3-address">
+                Please add your street, sitio, or nearest landmark.
+              </p>
+            </div>
+
+            <!-- Preferred Installation Window Selector -->
+            <div>
+              <span class="mb-2 block text-xs font-extrabold tracking-wider text-night/80 uppercase">
+                Preferred Install Window
+              </span>
+              <div class="grid grid-cols-2 gap-2 sm:grid-cols-4" role="radiogroup" aria-label="Preferred installation window">
+                {timeSlots.map((slot, i) => (
+                  <button
+                    type="button"
+                    role="radio"
+                    aria-checked={i === 0 ? 'true' : 'false'}
+                    data-app-slot={slot.id}
+                    class:list={[
+                      'l3-slot-btn cursor-pointer rounded-xl border px-3 py-2.5 text-left transition-all',
+                      i === 0
+                        ? 'border-night bg-night text-white'
+                        : 'border-line bg-white text-night hover:border-express',
+                    ]}
+                  >
+                    <span class="block text-xs font-extrabold">{slot.label}</span>
+                    <span class:list={['block text-[10px] font-semibold', i === 0 ? 'text-white/75' : 'text-slate2']}>
+                      {slot.sub}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+              <button
+                type="button"
+                data-app-prev="1"
+                class="l2-btn !min-h-11 bg-white !px-5 text-sm text-night ring-1 ring-line hover:bg-mist"
+              >
+                ← Back
+              </button>
+              <button
+                type="button"
+                data-app-next="3"
+                class="l2-btn l2-btn-night !min-h-11 !px-6 text-sm"
+              >
+                Continue to Details
+                <svg class="h-4 w-4 text-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14m-6-6 6 6-6 6" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- ==================== STEP 3: APPLICANT DETAILS ==================== -->
+          <div data-app-panel="3" hidden class="space-y-5">
+            <div>
+              <h3 class="text-lg font-extrabold text-night [font-stretch:112%]">3. Applicant contact details</h3>
+              <p class="text-sm text-slate2">Our local installation coordinator will contact you to confirm your free setup.</p>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label for="l3-name" class="mb-1.5 block text-xs font-extrabold tracking-wider text-night/80 uppercase">
+                  Full Name <span class="text-[#B91C1C]">*</span>
+                </label>
+                <input
+                  id="l3-name"
+                  name="name"
+                  type="text"
+                  class="l2-input"
+                  placeholder="Juan Dela Cruz"
+                  autocomplete="name"
+                  required
+                />
+                <p class="mt-1.5 hidden text-sm text-[#B91C1C]" data-l3-error="l3-name">
+                  Please enter your full name.
+                </p>
+              </div>
+
+              <div>
+                <div class="mb-1.5 flex items-center justify-between gap-2">
+                  <label for="l3-mobile" class="text-xs font-extrabold tracking-wider text-night/80 uppercase">
+                    Mobile Number <span class="text-[#B91C1C]">*</span>
+                  </label>
+                  <span id="l3-mobile-ok" hidden class="text-[11px] font-extrabold text-[#15803D]">✓ Valid PH mobile</span>
+                </div>
+                <input
+                  id="l3-mobile"
+                  name="mobile"
+                  type="tel"
+                  inputmode="tel"
+                  class="l2-input"
+                  placeholder="09XX XXX XXXX"
+                  autocomplete="tel"
+                  required
+                />
+                <p class="mt-1.5 hidden text-sm text-[#B91C1C]" data-l3-error="l3-mobile">
+                  Enter an 11-digit PH mobile starting with 09.
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <label for="l3-notes" class="mb-1.5 block text-xs font-extrabold tracking-wider text-night/80 uppercase">
+                Optional Notes <span class="font-semibold text-slate2 normal-case">(secondary contact, router room, gate instructions)</span>
+              </label>
+              <input
+                id="l3-notes"
+                name="notes"
+                type="text"
+                class="l2-input"
+                placeholder="Optional: e.g., Call 15 mins before arrival"
+              />
+            </div>
+
+            <div class="rounded-2xl border border-line bg-white p-4 text-xs leading-relaxed text-slate2">
+              <strong class="text-night">Zero upfront payment required.</strong> Submitting prepares your verified fiber application slip so you can send it straight to our Tuburan crew on Messenger or SMS.
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
+              <button
+                type="button"
+                data-app-prev="2"
+                class="l2-btn !min-h-11 bg-white !px-5 text-sm text-night ring-1 ring-line hover:bg-mist"
+              >
+                ← Back
+              </button>
+              <button
+                type="submit"
+                class="l2-btn l2-btn-sun l2-shine !min-h-11 !px-7 text-sm"
+              >
+                Complete My Application
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- ==================== STEP 4: READY-TO-SEND APPLICATION SLIP ==================== -->
+          <div data-app-panel="done" hidden class="space-y-5" aria-live="polite">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#15803D] text-white shadow-sm" aria-hidden="true">
+                  <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="text-xl font-extrabold text-night [font-stretch:112%]">Application Ready to Send!</h3>
+                  <p class="text-sm text-slate2">Choose Messenger or SMS below to dispatch immediately.</p>
+                </div>
+              </div>
+              <span id="l3-ref-code" class="rounded-full bg-night px-3 py-1 font-mono text-xs font-extrabold text-sun">
+                REF #EHF-0000
+              </span>
+            </div>
+
+            <pre
+              id="l3-final-slip"
+              class="overflow-x-auto rounded-2xl border border-line bg-white p-4 font-mono text-xs leading-relaxed whitespace-pre-wrap text-night"
+            ></pre>
+
+            <div class="flex flex-wrap gap-2.5">
+              <a
+                id="l3-dispatch-fb"
+                href={SITE.facebook.messengerUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="l2-btn !min-h-11 bg-express !px-5 text-sm text-white hover:bg-[#1E40AF]"
+              >
+                Copy &amp; Open Messenger
+              </a>
+              <a
+                id="l3-dispatch-sms"
+                href={SITE.phones[0].sms}
+                class="l2-btn l2-btn-night !min-h-11 !px-5 text-sm"
+              >
+                Send via SMS
+              </a>
+              <button
+                id="l3-dispatch-copy"
+                type="button"
+                class="l2-btn !min-h-11 bg-white !px-5 text-sm text-night ring-1 ring-line hover:bg-mist"
+              >
+                Copy Slip
+              </button>
+            </div>
+
+            <button
+              type="button"
+              id="l3-edit-again"
+              class="cursor-pointer text-xs font-extrabold text-express underline underline-offset-4 hover:text-night"
+            >
+              ← Edit application details
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- RIGHT (5 cols): LIVE REAL-TIME EXPRESS FIBER APPLICATION PASS -->
+      <aside class="lg:sticky lg:top-24 lg:col-span-5">
+        <div class="overflow-hidden rounded-[2rem] bg-night text-white shadow-[0_32px_70px_-28px_rgba(10,26,74,.7)]">
+          <!-- Dynamic Tier-Colored Header Band -->
+          <div
+            id="l3-pass-banner"
+            class="relative overflow-hidden px-6 pt-5 pb-4 transition-colors duration-300"
+            style={`background: linear-gradient(145deg, color-mix(in srgb, ${defaultPlan.bg} 78%, white 18%), ${defaultPlan.bg} 55%, color-mix(in srgb, ${defaultPlan.bg} 68%, black)); color:${defaultPlan.on};`}
+          >
+            <div class="flex items-center justify-between gap-2 text-current">
+              <span id="l3-pass-pill-left" class="rounded-full bg-black/20 px-3 py-1 text-[11px] font-extrabold tracking-wider uppercase">
+                Live Application Pass
+              </span>
+              <span id="l3-pass-type" class="rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold">
+                Home / Residential
+              </span>
+            </div>
+
+            <div class="mt-3.5 flex items-end justify-between gap-3 text-current">
+              <div>
+                <p id="l3-pass-plan" class="text-sm font-extrabold tracking-wider italic uppercase opacity-90 [font-stretch:115%]">
+                  {defaultPlan.name} Plan
+                </p>
+                <p class="mt-0.5 flex items-baseline gap-1.5">
+                  <span id="l3-pass-speed" class="l2-speed text-5xl">{defaultPlan.speed}</span>
+                  <span class="text-lg font-extrabold">Mbps</span>
+                </p>
+              </div>
+              <div class="text-right">
+                <span id="l3-pass-price" class="block text-2xl leading-none font-black [font-stretch:112%]">
+                  {peso(defaultPlan.price)}
+                </span>
+                <span id="l3-pass-daily" class="mt-1 block text-xs font-bold opacity-85">
+                  /mo · ~{daily(defaultPlan.price)}/day
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Updating Summary Details -->
+          <div class="space-y-3.5 p-5 sm:p-6">
+            <dl class="space-y-3 text-sm">
+              <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-2.5">
+                <dt class="text-xs font-bold tracking-wider text-white/55 uppercase">Barangay</dt>
+                <dd id="l3-pass-brgy" class="text-right font-bold text-white/50">Select in Step 2</dd>
+              </div>
+              <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-2.5">
+                <dt class="text-xs font-bold tracking-wider text-white/55 uppercase">Landmark</dt>
+                <dd id="l3-pass-addr" class="max-w-[22ch] truncate text-right font-semibold text-white/50">Not entered yet</dd>
+              </div>
+              <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-2.5">
+                <dt class="text-xs font-bold tracking-wider text-white/55 uppercase">Install Window</dt>
+                <dd id="l3-pass-slot" class="text-right font-bold text-sun">ASAP (Next Available)</dd>
+              </div>
+              <div class="flex items-start justify-between gap-3 border-b border-white/10 pb-2.5">
+                <dt class="text-xs font-bold tracking-wider text-white/55 uppercase">Applicant</dt>
+                <dd id="l3-pass-name" class="text-right font-semibold text-white/50">Enter in Step 3</dd>
+              </div>
+            </dl>
+
+            <!-- Zero-Surprise Cost Ledger -->
+            <div class="rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/10">
+              <div class="space-y-2 text-xs">
+                <div class="flex justify-between text-white/75">
+                  <span>Standard Installation</span>
+                  <span class="font-extrabold text-[#4ADE80]">FREE (₱0)</span>
+                </div>
+                <div class="flex justify-between text-white/75">
+                  <span>Wi-Fi Fiber Modem (ONU)</span>
+                  <span class="font-extrabold text-white">Included</span>
+                </div>
+                <div class="flex justify-between text-white/75">
+                  <span>Lock-In Contract</span>
+                  <span class="font-extrabold text-white">None (0 mo)</span>
+                </div>
+              </div>
+              <div class="mt-3 flex items-baseline justify-between border-t border-white/12 pt-3">
+                <span class="text-xs font-extrabold tracking-wider text-white/80 uppercase">Due Today</span>
+                <span class="text-2xl font-black italic text-sun [font-stretch:118%]">₱0</span>
+              </div>
+            </div>
+
+            <!-- Direct Tuburan Support Links -->
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs text-white/70">
+              <span>Need help applying?</span>
+              <div class="flex items-center gap-3 font-extrabold text-white">
+                <a href={SITE.phones[0].href} class="hover:text-sun">{SITE.phones[0].display}</a>
+                <span class="text-white/30">·</span>
+                <a href={SITE.facebook.url} target="_blank" rel="noopener noreferrer" class="text-sun hover:text-white">Facebook</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script is:inline type="application/json" id="l3-app-plans" set:html={JSON.stringify(L2_PLANS)}></script>
+  <script is:inline type="application/json" id="l3-app-brgys" set:html={JSON.stringify(COVERAGE_NODES.map((n) => n.name))}></script>
+</section>
+
+<script>
+  (() => {
+    const root = document.getElementById('l3-app-root');
+    const form = document.getElementById('l3-app-form') as HTMLFormElement | null;
+    if (!root || !form) return;
+
+    type AppPlan = {
+      id: string;
+      name: string;
+      speed: number;
+      price: number;
+      bg: string;
+      on: string;
+      popular?: boolean;
+    };
+
+    const plansData: AppPlan[] = JSON.parse(document.getElementById('l3-app-plans')?.textContent || '[]');
+    const brgysData: string[] = JSON.parse(document.getElementById('l3-app-brgys')?.textContent || '[]');
+    const peso = (n: number) => '₱' + n.toLocaleString('en-PH');
+    const daily = (n: number) => '₱' + Math.round(n / 30);
+
+    let step = 1;
+    let planIdx = Math.max(0, plansData.findIndex((p) => p.popular));
+    let accountType = 'Home / Residential';
+    let installSlot = 'ASAP (Next Available)';
+    let latestSlip = '';
+
+    const panels = Array.from(form.querySelectorAll<HTMLElement>('[data-app-panel]'));
+    const stepTabs = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-app-goto]'));
+    const stepBar = document.getElementById('l3-step-bar');
+    const planTiles = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-app-plan]'));
+    const typeBtns = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-app-type]'));
+    const slotBtns = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-app-slot]'));
+    const brgyInput = document.getElementById('l3-barangay') as HTMLInputElement | null;
+    const addrInput = document.getElementById('l3-address') as HTMLInputElement | null;
+    const nameInput = document.getElementById('l3-name') as HTMLInputElement | null;
+    const mobileInput = document.getElementById('l3-mobile') as HTMLInputElement | null;
+    const notesInput = document.getElementById('l3-notes') as HTMLInputElement | null;
+    const brgyPills = Array.from(form.querySelectorAll<HTMLButtonElement>('[data-l3-brgy]'));
+    const covStatus = document.getElementById('l3-coverage-status');
+    const mobileOk = document.getElementById('l3-mobile-ok');
+
+    // Pass summary nodes
+    const passBanner = document.getElementById('l3-pass-banner');
+    const passType = document.getElementById('l3-pass-type');
+    const passPlan = document.getElementById('l3-pass-plan');
+    const passSpeed = document.getElementById('l3-pass-speed');
+    const passPrice = document.getElementById('l3-pass-price');
+    const passDaily = document.getElementById('l3-pass-daily');
+    const passBrgy = document.getElementById('l3-pass-brgy');
+    const passAddr = document.getElementById('l3-pass-addr');
+    const passSlot = document.getElementById('l3-pass-slot');
+    const passName = document.getElementById('l3-pass-name');
+    const step1Recap = document.getElementById('l3-step1-recap');
+
+    const setErr = (id: string, bad: boolean) => {
+      const input = document.getElementById(id);
+      const err = form.querySelector(`[data-l3-error="${id}"]`);
+      input?.setAttribute('aria-invalid', String(bad));
+      err?.classList.toggle('hidden', !bad);
+    };
+
+    const showStep = (next: number | 'done') => {
+      panels.forEach((p) => {
+        p.hidden = p.dataset.appPanel !== String(next);
+      });
+
+      const numericStep = next === 'done' ? 4 : next;
+      if (typeof next === 'number') step = next;
+
+      stepTabs.forEach((tab) => {
+        const n = Number(tab.dataset.appGoto);
+        const active = next === n;
+        const done = numericStep > n;
+        if (active) tab.setAttribute('aria-current', 'step');
+        else tab.removeAttribute('aria-current');
+
+        tab.classList.toggle('bg-night', active);
+        tab.classList.toggle('text-white', active);
+        tab.classList.toggle('shadow-sm', active);
+        tab.classList.toggle('bg-mist/80', !active);
+        tab.classList.toggle('text-slate2', !active && !done);
+        tab.classList.toggle('text-night', done && !active);
+
+        const badge = tab.querySelector<HTMLElement>('[data-step-badge]');
+        if (badge) {
+          badge.textContent = done ? '✓' : String(n);
+          badge.classList.toggle('bg-sun', active);
+          badge.classList.toggle('text-night', active || (!active && !done));
+          badge.classList.toggle('bg-[#15803D]', done && !active);
+          badge.classList.toggle('text-white', done && !active);
+          badge.classList.toggle('bg-white', !active && !done);
+        }
+      });
+
+      if (stepBar) {
+        const frac = next === 'done' ? 1 : numericStep / 3;
+        stepBar.style.transform = `scaleX(${frac})`;
+      }
+    };
+
+    const updatePlanUI = (idx: number) => {
+      const p = plansData[idx];
+      if (!p) return;
+      planIdx = idx;
+
+      root.style.setProperty('--app-c', p.bg);
+      root.style.setProperty('--app-on', p.on);
+
+      planTiles.forEach((tile, i) => {
+        const on = i === idx;
+        tile.setAttribute('aria-checked', String(on));
+        tile.classList.toggle('border-[var(--pc)]', on);
+        tile.classList.toggle('bg-white', on);
+        tile.classList.toggle('ring-2', on);
+        tile.classList.toggle('ring-[var(--pc)]/20', on);
+        tile.classList.toggle('border-line', !on);
+        tile.classList.toggle('bg-white/90', !on);
+        tile.style.boxShadow = on ? '0 12px 28px -14px var(--pc)' : '';
+      });
+
+      if (step1Recap) step1Recap.textContent = `${p.name} · ${p.speed} Mbps (${peso(p.price)}/mo)`;
+      if (passBanner) {
+        const isDarkInk = p.on.toUpperCase() !== '#FFFFFF';
+        passBanner.style.background = isDarkInk
+          ? 'linear-gradient(145deg, #FDE047 0%, #FACC15 55%, #EAB308 100%)'
+          : `linear-gradient(145deg, color-mix(in srgb, ${p.bg} 78%, white 18%), ${p.bg} 55%, color-mix(in srgb, ${p.bg} 68%, black))`;
+        passBanner.style.color = p.on;
+        const leftPill = document.getElementById('l3-pass-pill-left');
+        if (leftPill) {
+          leftPill.style.background = isDarkInk ? 'rgba(10, 26, 74, 0.14)' : 'rgba(0, 0, 0, 0.2)';
+        }
+        if (passType) {
+          passType.style.background = isDarkInk ? 'rgba(10, 26, 74, 0.12)' : 'rgba(255, 255, 255, 0.2)';
+        }
+      }
+      if (passPlan) passPlan.textContent = `${p.name} Plan`;
+      if (passSpeed) passSpeed.textContent = String(p.speed);
+      if (passPrice) passPrice.textContent = peso(p.price);
+      if (passDaily) passDaily.textContent = `/mo · ~${daily(p.price)}/day`;
+    };
+
+    const updateBarangayUI = (rawVal: string) => {
+      const val = rawVal.trim();
+      const lower = val.toLowerCase();
+
+      // Filter pills live as user types
+      brgyPills.forEach((pill) => {
+        const name = pill.dataset.l3Brgy || '';
+        const exact = lower === name.toLowerCase() || lower === `${name.toLowerCase()}, tuburan`;
+        const matchesFilter = !lower || name.toLowerCase().includes(lower.replace(', tuburan', '').trim()) || exact;
+        pill.classList.toggle('hidden', !matchesFilter);
+        pill.classList.toggle('bg-express', exact);
+        pill.classList.toggle('text-white', exact);
+        pill.classList.toggle('border-express', exact);
+        pill.classList.toggle('bg-white', !exact);
+        pill.classList.toggle('text-night', !exact);
+      });
+
+      const cleanBase = lower.replace(/,\s*tuburan$/i, '').trim();
+      const matched = brgysData.find((b) => b.toLowerCase() === cleanBase);
+
+      if (covStatus) {
+        if (!val) {
+          covStatus.hidden = true;
+        } else if (matched) {
+          covStatus.hidden = false;
+          covStatus.className = 'mt-2.5 flex items-center gap-2 rounded-xl border border-[#15803D]/25 bg-[#15803D]/10 px-3.5 py-2.5 text-xs font-bold text-[#14532D]';
+          covStatus.textContent = `✓ Fiber Active in ${matched}, Tuburan — Estimated install: 1–3 days (₱0 setup fee).`;
+        } else {
+          covStatus.hidden = false;
+          covStatus.className = 'mt-2.5 flex items-center gap-2 rounded-xl border border-express/25 bg-mist px-3.5 py-2.5 text-xs font-bold text-night';
+          covStatus.textContent = `Our Tuburan engineering team will check line reach for "${val}" as soon as you submit.`;
+        }
+      }
+
+      if (passBrgy) {
+        if (val) {
+          passBrgy.textContent = matched ? `${matched}, Tuburan ✓` : val;
+          passBrgy.className = matched ? 'text-right font-bold text-[#4ADE80]' : 'text-right font-bold text-white';
+        } else {
+          passBrgy.textContent = 'Select in Step 2';
+          passBrgy.className = 'text-right font-bold text-white/50';
+        }
+      }
+    };
+
+    const validateStep2 = () => {
+      const bOk = (brgyInput?.value.trim().length ?? 0) >= 2;
+      const aOk = (addrInput?.value.trim().length ?? 0) >= 3;
+      setErr('l3-barangay', !bOk);
+      setErr('l3-address', !aOk);
+      if (!bOk) {
+        brgyInput?.focus();
+        return false;
+      }
+      if (!aOk) {
+        addrInput?.focus();
+        return false;
+      }
+      return true;
+    };
+
+    const validateStep3 = () => {
+      const nOk = (nameInput?.value.trim().length ?? 0) >= 2;
+      const cleanedMobile = (mobileInput?.value || '').replace(/[\s-]/g, '');
+      const mOk = /^(09\d{9}|\+639\d{9})$/.test(cleanedMobile);
+      setErr('l3-name', !nOk);
+      setErr('l3-mobile', !mOk);
+      if (!nOk) {
+        nameInput?.focus();
+        return false;
+      }
+      if (!mOk) {
+        mobileInput?.focus();
+        return false;
+      }
+      return true;
+    };
+
+    // Event bindings
+    planTiles.forEach((tile) => {
+      tile.addEventListener('click', () => updatePlanUI(Number(tile.dataset.appPlan || 0)));
+    });
+
+    typeBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        accountType = btn.dataset.appType || 'Home / Residential';
+        typeBtns.forEach((b) => {
+          const on = b === btn;
+          b.setAttribute('aria-pressed', String(on));
+          b.classList.toggle('bg-night', on);
+          b.classList.toggle('text-white', on);
+          b.classList.toggle('text-slate2', !on);
+        });
+        if (passType) passType.textContent = accountType;
+      });
+    });
+
+    brgyPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        const b = pill.dataset.l3Brgy || '';
+        if (brgyInput) brgyInput.value = `${b}, Tuburan`;
+        setErr('l3-barangay', false);
+        updateBarangayUI(`${b}, Tuburan`);
+      });
+    });
+
+    brgyInput?.addEventListener('input', () => {
+      setErr('l3-barangay', false);
+      updateBarangayUI(brgyInput.value);
+    });
+
+    addrInput?.addEventListener('input', () => {
+      setErr('l3-address', false);
+      const val = addrInput.value.trim();
+      if (passAddr) {
+        passAddr.textContent = val || 'Not entered yet';
+        passAddr.className = val
+          ? 'max-w-[22ch] truncate text-right font-semibold text-white'
+          : 'max-w-[22ch] truncate text-right font-semibold text-white/50';
+      }
+    });
+
+    slotBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        installSlot = btn.dataset.appSlot || 'ASAP (Next Available)';
+        slotBtns.forEach((b) => {
+          const on = b === btn;
+          b.setAttribute('aria-checked', String(on));
+          b.classList.toggle('border-night', on);
+          b.classList.toggle('bg-night', on);
+          b.classList.toggle('text-white', on);
+          b.classList.toggle('border-line', !on);
+          b.classList.toggle('bg-white', !on);
+          b.classList.toggle('text-night', !on);
+          const sub = b.querySelector('span:last-child');
+          if (sub) {
+            sub.classList.toggle('text-white/75', on);
+            sub.classList.toggle('text-slate2', !on);
+          }
+        });
+        if (passSlot) passSlot.textContent = installSlot;
+      });
+    });
+
+    const syncApplicantPass = () => {
+      const n = nameInput?.value.trim() || '';
+      const m = mobileInput?.value.trim() || '';
+      const cleaned = m.replace(/[\s-]/g, '');
+      const validMobile = /^(09\d{9}|\+639\d{9})$/.test(cleaned);
+      if (mobileOk) mobileOk.hidden = !validMobile;
+      if (passName) {
+        if (n || m) {
+          passName.textContent = [n, m].filter(Boolean).join(' · ');
+          passName.className = 'text-right font-semibold text-white';
+        } else {
+          passName.textContent = 'Enter in Step 3';
+          passName.className = 'text-right font-semibold text-white/50';
+        }
+      }
+    };
+
+    nameInput?.addEventListener('input', () => {
+      setErr('l3-name', false);
+      syncApplicantPass();
+    });
+    mobileInput?.addEventListener('input', () => {
+      setErr('l3-mobile', false);
+      syncApplicantPass();
+    });
+
+    // Step navigation
+    form.querySelectorAll<HTMLButtonElement>('[data-app-next]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = Number(btn.dataset.appNext);
+        if (step === 2 && target > 2 && !validateStep2()) return;
+        showStep(target);
+      });
+    });
+
+    form.querySelectorAll<HTMLButtonElement>('[data-app-prev]').forEach((btn) => {
+      btn.addEventListener('click', () => showStep(Number(btn.dataset.appPrev)));
+    });
+
+    stepTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = Number(tab.dataset.appGoto);
+        if (target === 3 && step === 2 && !validateStep2()) return;
+        showStep(target);
+      });
+    });
+
+    // Final Submit
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!validateStep2()) {
+        showStep(2);
+        return;
+      }
+      if (!validateStep3()) {
+        showStep(3);
+        return;
+      }
+
+      const p = plansData[planIdx];
+      const refNum = `EHF-${Math.floor(1000 + Math.random() * 9000)}`;
+      const notes = notesInput?.value.trim();
+
+      latestSlip = [
+        `EXPRESS HOME FIBER APPLICATION (${refNum})`,
+        `• Account Type: ${accountType}`,
+        `• Plan: ${p.name} — ${p.speed} Mbps (${peso(p.price)}/mo)`,
+        `• Barangay: ${brgyInput?.value.trim()}`,
+        `• Address / Landmark: ${addrInput?.value.trim()}`,
+        `• Preferred Schedule: ${installSlot}`,
+        `• Applicant: ${nameInput?.value.trim()}`,
+        `• Mobile: ${mobileInput?.value.trim()}`,
+        ...(notes ? [`• Notes: ${notes}`] : []),
+        `• Promo: Free Installation (₱0) · No Lock-In`,
+      ].join('\n');
+
+      const refEl = document.getElementById('l3-ref-code');
+      const slipEl = document.getElementById('l3-final-slip');
+      const smsEl = document.getElementById('l3-dispatch-sms') as HTMLAnchorElement | null;
+      if (refEl) refEl.textContent = `REF #${refNum}`;
+      if (slipEl) slipEl.textContent = latestSlip;
+      if (smsEl) smsEl.href = `sms:+639662482651?&body=${encodeURIComponent(latestSlip)}`;
+
+      showStep('done');
+    });
+
+    const copyBtn = document.getElementById('l3-dispatch-copy');
+    const fbBtn = document.getElementById('l3-dispatch-fb');
+    const copySlip = async (btn?: HTMLElement | null) => {
+      if (!latestSlip) return;
+      try {
+        await navigator.clipboard.writeText(latestSlip);
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = 'Copied!';
+          setTimeout(() => {
+            btn.textContent = orig;
+          }, 2200);
+        }
+      } catch {
+        // Ignore clipboard denial cleanly
+      }
+    };
+
+    copyBtn?.addEventListener('click', () => copySlip(copyBtn));
+    fbBtn?.addEventListener('click', () => copySlip());
+    document.getElementById('l3-edit-again')?.addEventListener('click', () => showStep(3));
+
+    // Sync when visitor clicks "Apply for <Plan>" in Hero or Plans Coverflow/Grid
+    window.addEventListener('ek:select-plan', (ev) => {
+      const idx = (ev as CustomEvent<{ index: number }>).detail?.index;
+      if (typeof idx === 'number' && idx >= 0 && idx < plansData.length) {
+        updatePlanUI(idx);
+      }
+    });
+
+    updatePlanUI(planIdx);
+  })();
+</script>

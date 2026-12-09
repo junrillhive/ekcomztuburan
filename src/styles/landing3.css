@@ -479,7 +479,7 @@
   box-shadow: 0 22px 44px -18px var(--c);
 }
 
-/* ---------- Horizontal sliding panels ---------- */
+/* ---------- Horizontal sliding panels (tight, cohesive, consistent) ---------- */
 .l2-hs-track {
   position: relative;
   overflow-x: auto;
@@ -490,7 +490,40 @@
 .l2-hs-track::-webkit-scrollbar { display: none; }
 .l2-hs-track.l2-hs-js { overflow: visible; scroll-snap-type: none; will-change: transform; }
 .l2-hs-panel { width: calc(100vw - 2.5rem); scroll-snap-align: center; }
-@media (min-width: 768px) { .l2-hs-panel { width: min(76vw, 66rem); } }
+@media (min-width: 768px) { .l2-hs-panel { width: min(78vw, 58rem); } }
+
+.l2-use-slide {
+  transition: border-color 320ms ease, opacity 320ms ease, transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms ease;
+  opacity: 0.72;
+}
+.l2-use-slide[data-focus] {
+  opacity: 1;
+  border-color: color-mix(in srgb, var(--c) 65%, white);
+  box-shadow: 0 30px 70px -24px rgba(0, 0, 0, 0.88), 0 0 42px -18px var(--c);
+}
+@media (max-width: 767px) {
+  .l2-use-slide { opacity: 1; }
+}
+
+.l2-use-tier-card {
+  color: var(--on);
+  background-color: var(--c);
+  background-image: linear-gradient(
+    160deg,
+    color-mix(in srgb, var(--c) 58%, white) 0%,
+    var(--c) 45%,
+    color-mix(in srgb, var(--c) 70%, black) 100%
+  );
+  border: 2px solid color-mix(in srgb, var(--c) 38%, white);
+  box-shadow:
+    0 24px 54px -20px var(--c),
+    0 18px 36px -18px rgba(0, 0, 0, 0.8),
+    inset 0 2px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.l2-use-slide:hover .l2-use-tier-card {
+  transform: translateY(-4px);
+}
 
 .l2-use-tab {
   cursor: pointer;
